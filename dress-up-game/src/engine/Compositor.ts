@@ -3,6 +3,7 @@ import type { LayerDef } from './types'
 
 const SWEEP_MS = 760
 const SOFT = 0.16
+const BOING_MS = 1900
 
 interface Sweep {
   start: number
@@ -47,6 +48,9 @@ export class Compositor {
   private tmp = document.createElement('canvas')
   private raf = 0
   private ticket = 0
+  private boing = -1e9
+  private nap = 0
+  private calm = matchMedia('(prefers-reduced-motion: reduce)').matches
   onSweep?: (yFraction: number, top: number, bottom: number) => void
 
   constructor(
@@ -67,7 +71,7 @@ export class Compositor {
   async setLayers(defs: LayerDef[], animate: boolean) {
     const ticket = ++this.ticket
     const hidden = new Set(defs.flatMap((d) => d.hides ?? []))
-    const visible = defs.filter((d) => !d.tag || !hidden.has(d.tag))
+    const visible = defs.filter((d) => !d.tag?.split(' ').some((t) => hidden.has(t)))
     const imgs = await Promise.all(visible.map((d) => loadImage(d.src)))
     if (ticket !== this.ticket) return
 
@@ -82,6 +86,7 @@ export class Compositor {
       this.nodes = [...next.values()].map((n) => ({ ...n, state: 'idle' as const }))
       this.sort()
       this.draw(performance.now())
+      this.hop(400)
       return
     }
     // The body underneath never sweeps, only what is worn.
@@ -96,6 +101,20 @@ export class Compositor {
     for (const n of entering) this.nodes.push({ ...n, state: 'in', sweep })
     this.sort()
     this.start()
+    this.hop(SWEEP_MS)
+  }
+
+  /** Springy hair clips give a little jump once they are on, and again every few seconds. */
+  private hop(wait: number) {
+    clearTimeout(this.nap)
+    if (this.calm || !this.nodes.some((n) => n.def.bounce)) return
+    this.nap = window.setTimeout(() => {
+      if (!document.hidden) {
+        this.boing = performance.now()
+        this.start()
+      }
+      this.hop(BOING_MS + 3200)
+    }, wait)
   }
 
   private sort() {
@@ -117,16 +136,32 @@ export class Compositor {
       const t = ease(Math.min((now - s.start) / SWEEP_MS, 1))
       this.onSweep?.((s.top + (s.bottom - s.top) * t) / this.height, s.top / this.height, s.bottom / this.height)
       this.start()
-    }
+    } else if (now - this.boing < BOING_MS) this.start()
   }
 
   private draw(now: number) {
     const { ctx } = this
     ctx.clearRect(0, 0, this.width, this.height)
     for (const n of this.nodes) {
-      if (n.state === 'idle') ctx.drawImage(n.img, n.def.x, n.def.y, n.def.w, n.def.h)
-      else this.drawSwept(n, now)
+      const t = (now - this.boing) / 1000
+      if (n.state !== 'idle') this.drawSwept(n, now)
+      else if (n.def.bounce && t >= 0 && t * 1000 < BOING_MS) this.drawSprung(n, t)
+      else ctx.drawImage(n.img, n.def.x, n.def.y, n.def.w, n.def.h)
     }
+  }
+
+  /** Squash, stretch and sway around the foot of the coil, dying away. */
+  private drawSprung({ img, def }: Node, t: number) {
+    const { ctx } = this
+    const [px, py] = def.bounce!
+    const lean = def.x < this.width / 2 ? -1 : 1
+    const fade = Math.exp(-2.6 * t) * Math.min(1, (BOING_MS / 1000 - t) * 5)
+    ctx.save()
+    ctx.translate(def.x + def.w * px, def.y + def.h * py)
+    ctx.rotate(lean * 0.2 * fade * Math.sin(t * 15))
+    ctx.scale(1 + 0.05 * fade * Math.sin(t * 21), 1 - 0.24 * fade * Math.sin(t * 21))
+    ctx.drawImage(img, -def.w * px, -def.h * py, def.w, def.h)
+    ctx.restore()
   }
 
   private drawSwept(n: Node, now: number) {
@@ -167,12 +202,14 @@ export class Compositor {
   settle() {
     this.nodes = this.nodes.filter((n) => n.state !== 'out')
     for (const n of this.nodes) n.state = 'idle'
+    this.boing = -1e9
     this.draw(performance.now())
     return this.canvas
   }
 
   destroy() {
     cancelAnimationFrame(this.raf)
+    clearTimeout(this.nap)
     this.ticket++
     this.canvas.removeEventListener('contextrestored', this.repaint)
     document.removeEventListener('visibilitychange', this.repaint)

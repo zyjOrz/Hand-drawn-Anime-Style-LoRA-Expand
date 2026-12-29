@@ -1,0 +1,80 @@
+[
+ {
+  "id": "shoes/loafer1",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, dark brown hair, hair slicked back, low bun, forehead, strapless white short slip dress, wearing navy blue knee-high socks, brown leather loafers, polished school shoes, neat, feet, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "barefoot, toes, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "w": 832,
+  "h": 1216,
+  "seed": 1,
+  "steps": 22,
+  "cfg": 5.0,
+  "init": "out/base/c.png",
+  "mask": "masks/shoes_loafer.png",
+  "strength": 1.0
+ },
+ {
+  "id": "shoes/loafer2",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, dark brown hair, hair slicked back, low bun, forehead, strapless white short slip dress, wearing navy blue knee-high socks, brown leather loafers, polished school shoes, neat, feet, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "barefoot, toes, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "w": 832,
+  "h": 1216,
+  "seed": 2,
+  "steps": 22,
+  "cfg": 5.0,
+  "init": "out/base/c.png",
+  "mask": "masks/shoes_loafer.png",
+  "strength": 1.0
+ },
+ {
+  "id": "shoes/loafer3",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, dark brown hair, hair slicked back, low bun, forehead, strapless white short slip dress, wearing navy blue knee-high socks, brown leather loafers, polished school shoes, neat, feet, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "barefoot, toes, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "w": 832,
+  "h": 1216,
+  "seed": 3,
+  "steps": 22,
+  "cfg": 5.0,
+  "init": "out/base/c.png",
+  "mask": "masks/shoes_loafer.png",
+  "strength": 1.0
+ },
+ {
+  "id": "shoes/sandal1",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, dark brown hair, hair slicked back, low bun, forehead, strapless white short slip dress, bare legs, wearing gold gladiator sandals, knee-high laced sandals, golden straps wrapped around calves, leaf ornament, flat sandals, feet, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "barefoot, toes, socks, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "w": 832,
+  "h": 1216,
+  "seed": 1,
+  "steps": 22,
+  "cfg": 5.0,
+  "init": "out/base/c.png",
+  "mask": "masks/shoes_sandal.png",
+  "strength": 1.0
+ },
+ {
+  "id": "shoes/sandal2",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, dark brown hair, hair slicked back, low bun, forehead, strapless white short slip dress, bare legs, wearing gold gladiator sandals, knee-high laced sandals, golden straps wrapped around calves, leaf ornament, flat sandals, feet, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "barefoot, toes, socks, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "w": 832,
+  "h": 1216,
+  "seed": 2,
+  "steps": 22,
+  "cfg": 5.0,
+  "init": "out/base/c.png",
+  "mask": "masks/shoes_sandal.png",
+  "strength": 1.0
+ },
+ {
+  "id": "shoes/sandal3",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, dark brown hair, hair slicked back, low bun, forehead, strapless white short slip dress, bare legs, wearing gold gladiator sandals, knee-high laced sandals, golden straps wrapped around calves, leaf ornament, flat sandals, feet, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "barefoot, toes, socks, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "w": 832,
+  "h": 1216,
+  "seed": 3,
+  "steps": 22,
+  "cfg": 5.0,
+  "init": "out/base/c.png",
+  "mask": "masks/shoes_sandal.png",
+  "strength": 1.0
+ }
+]

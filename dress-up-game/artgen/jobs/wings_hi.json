@@ -1,16 +1,28 @@
 [
  {
-  "id": "hi/acc_wings",
+  "id": "hi/acc_angelwings",
   "mode": "tile",
-  "init": "out/worn/wings3.png",
-  "prompt": "1girl, solo, adult woman, mature female, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, dark brown hair, hair slicked back, low bun, forehead, bare shoulders, full body, standing, white strapless short dress, fairy, large fairy wings, translucent iridescent butterfly wings on back, spread wings, pink and pale blue glowing wings, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
-  "neg": "child, loli, frame, border, animal ears, horns, halo, hat, veil, multiple views, text, holding, hands, feathered wings, two girls, ",
+  "init": "out/worn/angelwings3.png",
+  "prompt": "1girl, solo, adult woman, mature female, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, dark brown hair, hair slicked back, low bun, forehead, bare shoulders, full body, standing, white strapless short dress, angel, huge white feathered angel wings on back, spread wings, long layered feathers, soft pale gold light on feather tips, symmetrical, majestic, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "child, loli, frame, border, veil, multiple views, text, holding, hands, animal ears, halo, two girls, extra arms, animal, ",
   "scale": 1.5,
-  
   "tile": 1024,
-  "strength": 0.3,
-  "seed": 3,
+  "strength": 0.28,
+  "seed": 7,
   "steps": 26,
-  "cfg": 5.0
+  "cfg": 4.5
+ },
+ {
+  "id": "hi/acc_demonwings",
+  "mode": "tile",
+  "init": "out/worn/demonwings2.png",
+  "prompt": "1girl, solo, adult woman, mature female, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, dark brown hair, hair slicked back, low bun, forehead, bare shoulders, full body, standing, white strapless short dress, demon, huge black bat wings on back, spread dragon wings, dark crimson red membrane, black bony frame, sharp claws at tips, symmetrical, majestic, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "child, loli, frame, border, veil, multiple views, text, holding, hands, animal ears, halo, two girls, extra arms, animal, ",
+  "scale": 1.5,
+  "tile": 1024,
+  "strength": 0.28,
+  "seed": 7,
+  "steps": 26,
+  "cfg": 4.5
  }
 ]

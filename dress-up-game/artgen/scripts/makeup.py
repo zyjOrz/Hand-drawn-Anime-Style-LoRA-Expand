@@ -88,6 +88,55 @@ def paint(face, L):
     return np.clip(out, 0, 1)
 
 
+# faces with an expression of their own: painted anew inside the outline of her features, then laid over the original
+FACES = json.loads((ROOT / "artgen/jobs/faces.json").read_text(encoding="utf-8")) if (ROOT / "artgen/jobs/faces.json").exists() else {}
+BOX = (450, 90, 810, 525)  # the close-up on the figure canvas
+EDGE = [(566, 300), (690, 300), (697, 318), (699, 357), (683, 389), (656, 412), (631, 420), (605, 412), (579, 389), (560, 357), (561, 318)]
+
+
+def expression(body, c):
+    """The new features, their skin brought to exactly the tone around them."""
+    x0, y0, x1, y1 = BOX
+    new = np.asarray(Image.open(ROOT / f"artgen/out/face/{c['src']}.png").convert("RGB").resize((x1 - x0, y1 - y0), Image.LANCZOS)).astype("f4") / 255
+    old = body[y0:y1, x0:x1]
+    here = lambda q: np.array([(x - x0, y - y0) for x, y in q], "i4")
+    if c.get("clean"):  # stray strands across the cheek: the skin around them closes over
+        w = np.zeros(new.shape[:2], "f4")
+        cv2.fillPoly(w, [here(q) for q in c["clean"]], 1.0)
+        smooth = cv2.GaussianBlur(cv2.medianBlur(np.round(new * 255).astype("u1"), 21).astype("f4") / 255, (0, 0), 2)
+        w = cv2.GaussianBlur(w, (0, 0), 1.2)[..., None]
+        new = new * (1 - w) + smooth * w
+    for x, y, rx, ry in c.get("crimson", []):  # pink irises turn red
+        yy, xx = np.mgrid[0:new.shape[0], 0:new.shape[1]]
+        L = cv2.cvtColor(new, cv2.COLOR_RGB2LAB)
+        w = np.clip((1.12 - np.hypot((xx + x0 - x) / rx, (yy + y0 - y) / ry)) * 6, 0, 1) * np.clip((L[..., 1] - 8) / 14, 0, 1)
+        L[..., 2] = L[..., 2] * (1 - w) + L[..., 1] * .62 * w
+        L[..., 0] *= 1 - .16 * w
+        new = np.clip(cv2.cvtColor(L.astype("f4"), cv2.COLOR_LAB2RGB), 0, 1)
+    for x, y, h in c.get("tears", []):  # a tear on its way down: a wet trail and a drop with a point of light
+        k = 8
+        trail, drop, light = (np.zeros((new.shape[0] * k, new.shape[1] * k), "f4") for _ in range(3))
+        at = lambda u, v: (round((u - x0) * k), round((v - y0) * k))
+        cv2.fillPoly(trail, [np.array([at(x - 1.3, y), at(x + 1.3, y), at(x + .8, y + h), at(x - .8, y + h)], "i4")], 1.0)
+        cv2.fillPoly(drop, [np.array([at(x + 3.1 * np.sin(t) * np.sin(t / 2) ** 1.3, y + h + 3.6 - 5.2 * np.cos(t)) for t in np.linspace(0, 2 * np.pi, 60)], "i4")], 1.0)
+        cv2.ellipse(light, at(x - 1, y + h + 5), (round(.8 * k), round(1.3 * k)), 0, 0, 360, 1.0, -1)
+        rim = np.clip(drop - cv2.erode(drop, np.ones((7, 7), "u1")), 0, 1)
+        for g, tone, o in ((trail, (1, 1, 1), .42), (drop, (.86, .94, 1), .55), (rim, (.55, .66, .84), .62), (light, (1, 1, 1), .95)):
+            w = cv2.resize(cv2.GaussianBlur(g, (0, 0), 2.6), new.shape[1::-1], interpolation=cv2.INTER_AREA)[..., None] * o
+            new = new * (1 - w) + np.array(tone, "f4") * w
+    new = new.astype("f4")
+    m = np.zeros(new.shape[:2], "f4")
+    cv2.fillPoly(m, [np.array([(x - x0, y - y0) for x, y in c.get("edge", EDGE)], "i4")], 1.0, cv2.LINE_AA)
+    core = cv2.erode(m, np.ones((9, 9), "u1"))
+    ring = (m > .5) & (core < .5) & (old[..., 3] > .9) & (np.abs(new - old[..., :3]).max(-1) < .09)
+    new = np.clip(new + np.median((old[..., :3] - new)[ring], 0), 0, 1)
+    if c.get("sat"):
+        g = (new @ np.array([.3, .59, .11], "f4"))[..., None]
+        new = np.clip(g + (new - g) * c["sat"], 0, 1)
+    a = np.clip(cv2.GaussianBlur(m, (0, 0), 3.2) * 1.25 - .12, 0, 1) * old[..., 3]
+    return np.round(new * 255).astype("u1"), np.round(a * 255).astype("u1"), x0, y0
+
+
 def layer(man, o):
     im = Image.new("RGBA", (man["canvas"]["w"], man["canvas"]["h"]))
     for x in sorted(man["body"] + o, key=lambda x: x["z"]):
@@ -122,6 +171,15 @@ def main():
         x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
         Image.fromarray(np.dstack([new, a])[y0:y1, x0:x1]).save(WEB / f"makeup_{k}.png", optimize=True)
         items[f"makeup_{k}"] = dict(layers=[dict(src=f"/assets/makeup_{k}.png", z=22, x=int(X + x0), y=int(Y + y0), w=int(x1 - x0), h=int(y1 - y0))], thumb=f"/assets/thumbs/makeup_{k}.webp")
+    whole = np.zeros((man["canvas"]["h"], man["canvas"]["w"], 4), "f4")
+    art = np.asarray(Image.open(WEB / "body.png").convert("RGBA")).astype("f4") / 255
+    whole[b["y"]:b["y"] + b["h"], b["x"]:b["x"] + b["w"]] = art
+    for k, c in FACES.items():
+        new, a, x0, y0 = expression(whole, c)
+        ys, xs = np.where(a > 0)
+        l, t, u, v = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
+        Image.fromarray(np.dstack([new, a])[t:v, l:u]).save(WEB / f"makeup_{k}.png", optimize=True)
+        items[f"makeup_{k}"] = dict(layers=[dict(src=f"/assets/makeup_{k}.png", z=22, x=int(x0 + l), y=int(y0 + t), w=int(u - l), h=int(v - t))], thumb=f"/assets/thumbs/makeup_{k}.webp")
     for k, it in items.items():
         thumb(man, it["layers"]).save(WEB / f"thumbs/{k}.webp", quality=88, method=6)
     man["items"] = {**{k: v for k, v in man["items"].items() if not k.startswith("makeup_")}, **items}

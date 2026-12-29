@@ -149,7 +149,7 @@ def tail(c):
     for p in c.get("drop", []):  # shaded backdrop
         cv2.fillPoly(off, [np.array(p, "i4")], 1)
     her = cv2.dilate(her, pieces.disk(7)) > 0
-    her |= (py < 480) & (np.abs(px - mid) < 160)
+    her |= (py < 480) & (py >= c.get("head", [0, 160])[0]) & (np.abs(px - mid) < c.get("head", [0, 160])[1])
     u, v = px / SIZE[0] - .5, py / SIZE[1] - .5  # the backdrop drifts a little from corner to corner
     G = np.stack([np.ones_like(u), u, v, u * u, v * v, u * v], -1).astype("f4")
     clear = ~her & (np.linalg.norm(L - np.median(L[:24].reshape(-1, 3), 0), axis=-1) < 7)
@@ -189,6 +189,20 @@ def tail(c):
         a[..., :3] = cv2.cvtColor(l.astype("f4"), cv2.COLOR_LAB2RGB).clip(0, 1)
     art = a.copy()  # shelf picture: only what shows beside her
     art[..., 3] *= 1 - np.clip(cv2.GaussianBlur((her & (root > 0) & (px < c.get("show", 0))).astype("f4"), (0, 0), 2) * 1.6, 0, 1)
+    if c.get("mirror"):  # wings: the better half serves for both sides
+        half = a if c["mirror"] == "left" else a[:, ::-1]  # as seen by the viewer; the figure's middle is not the canvas middle
+        off_ = 0 if c["mirror"] == "left" else SIZE[0] - 2 * mid
+        half = np.roll(half, -off_, 1)
+        half[:, mid:] = 0
+        flip = np.zeros_like(half)
+        w_ = min(mid, SIZE[0] - mid)
+        flip[:, mid:mid + w_] = half[:, mid - w_:mid][:, ::-1]
+        a = half + flip
+        gone = np.clip(cv2.GaussianBlur((her & (root > 0)).astype("f4"), (0, 0), 2) * 1.6, 0, 1)
+        gone = np.roll(gone if c["mirror"] == "left" else gone[:, ::-1], -off_, 1)
+        art = half.copy()
+        art[..., 3] *= 1 - gone
+        art = pair(np.hstack([art[:, :mid], art[:, :mid][:, ::-1]]), 0.03)
     if c.get("fan"):  # the painter's best side serves for both, and one more stands up behind her
         a[:, :mid] = 0
         flip = np.zeros_like(a)
@@ -288,7 +302,12 @@ def one(k):
     cv2.setNumThreads(2)
     c, kind = CFG["items"][k], k.split("_")[0]
     if kind == "acc":
-        arr, art = place(c)
+        back = None
+        if c.get("cutout"):
+            from headgear import cutout
+            arr, back, art = cutout(c)
+        else:
+            arr, art = place(c)
         z = c.get("z", Z[c["slot"]])
         if c.get("split"):  # one layer per ear, so they can close in on a narrower hairstyle
             half = round(421 * K)
@@ -296,7 +315,11 @@ def one(k):
             l[:, half:], r[:, :half] = 0, 0
             layers = [layer(l, k, z), layer(r, f"{k}_r", z)]
         else:
-            layers = [layer(arr, k, z)]
+            layers = [layer(arr, k, z)] + ([layer(back, f"{k}_back", 8)] if back is not None else [])
+        if c.get("grip"):  # her closed hand, painted once, goes over whatever she holds
+            import grip
+            hand = grip.fist()
+            layers = [layer(arr, k, 28), layer(hand, "grip", 29, hides=["hand_l"])]
         if c.get("swap"):  # the same tail on her other side, for hair that falls over this one
             m = 2 * round(421 * K)
             other = np.zeros_like(arr)

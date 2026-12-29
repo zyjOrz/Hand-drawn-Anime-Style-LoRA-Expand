@@ -135,8 +135,17 @@ def cut_body(cfg, layer):
             w = w * (zone(cfg, "torso") < 0.5)
             arms = arms + w
         body[..., 3] *= np.clip((1 - w) * 2.4, 0, 1)
+        if tag == "hand":  # her right hand is a piece of its own: a gripping hand can take its place
+            half, right = a.shape[1] // 2, part.copy()
+            right[:, half:, 3], part[:, :half, 3] = 0, 0
+            out.append(layer(right, "hand_l", Z["feet"], tag="hand hand_l"))
         out.append(layer(part, tag, Z["feet"], tag=tag))
     body[..., 3] *= np.clip((1 - arms) * 2.4, 0, 1)  # nothing of the arms stays behind where two parts meet
+    w = np.clip((np.mgrid[0:a.shape[0], 0:1][0] * 832 / a.shape[1] - 850) / 8, 0, 1)  # calves, for shoes that bring their own
+    part = body.copy()
+    part[..., 3] *= np.clip(w * 2.4, 0, 1)
+    body[..., 3] *= np.clip((1 - w) * 2.4, 0, 1)
+    out.append(layer(part, "shin", Z["body"], tag="shin"))
     # The slip is its own layer: any dress takes it off, so it can never show at a waist or a neckline.
     w = cv2.GaussianBlur(cv2.dilate(b["slip"], disk(3)).astype("f4"), (0, 0), 1.0)
     part = body.copy()
@@ -204,6 +213,10 @@ def cut_dress(cfg, key, c, layer):
         for s in c.get(name, []):
             m = np.asarray(poly([s], blur=0).resize(src.size, Image.NEAREST)) > 127
             fg, bg = (fg | (m & on), bg & ~m) if val else (fg & ~m, bg | m)
+    for s in c.get("cloth", []):  # pale cloth that a colour test takes for skin: inside this outline all of it is the gown
+        m = np.asarray(poly([s], blur=0).resize(src.size, Image.NEAREST)) > 127
+        fg, bg, z, keep_skin, gap = fg | m, bg & ~m, z | m, keep_skin & ~m, gap & ~m
+        a[..., 3] = np.where(m, 1, a[..., 3])
     for s in c.get("drop_grey", []):  # a patch of lit floor seen under the hem
         m = np.asarray(poly([s], blur=0).resize(src.size, Image.NEAREST)) > 127
         soft = cv2.GaussianBlur(a[..., :3], (0, 0), 2.0)
@@ -216,7 +229,10 @@ def cut_dress(cfg, key, c, layer):
         fg, bg, keep_skin = fg | (top & on), bg & ~top, keep_skin & ~top
     sure_ = None
     if c.get("trace"):  # pale dresses: the outline is traced by hand down to trace_to, colours only settle its rim
-        shape_ = np.asarray(poly([c["trace"]], blur=0).resize(src.size, Image.BICUBIC)) > 127
+        whole = isinstance(c["trace"][0][0], list)  # several outlines: they cover the whole gown, behind her own hands
+        shape_ = np.asarray(poly(c["trace"] if whole else [c["trace"]], blur=0).resize(src.size, Image.BICUBIC)) > 127
+        if whole:
+            shape_ &= ~((zone(cfg, "hand") > 0.5) & (ab > 0.4) & ~slip)
         part_ = np.mgrid[0:src.height, 0:1][0] < c["trace_to"] * src.width / 832
         sure_, near_ = part_ & (cv2.erode(shape_.astype("u1"), disk(3)) > 0), cv2.dilate(shape_.astype("u1"), disk(3)) > 0
         fg, bg = fg & (near_ | ~part_) | sure_, (bg & ~sure_) | (part_ & ~near_)
@@ -229,6 +245,10 @@ def cut_dress(cfg, key, c, layer):
     if sure_ is not None:
         m = np.where(sure_, 1, m)
         a[..., 3] = np.where(sure_, 1, a[..., 3])
+        if whole:  # a smooth cut along the traced line, a hair inside it
+            line_ = np.clip((cv2.GaussianBlur(shape_.astype("f4"), (0, 0), 2.4) - 0.58) * 4 + 0.5, 0, 1)
+            m, a[..., 3] = np.where(part_, line_, m), np.where(part_, 1, a[..., 3])
+            a[..., :3] = np.where((part_ & near_)[..., None], np.asarray(src).astype("f4") / 255, a[..., :3])
     round_ = np.clip((cv2.GaussianBlur(m, (0, 0), 4.0) - 0.5) * 5 + 0.5, 0, 1)  # hems: calm the ragged line where cloth met shadow
     m = np.where(low, round_, m)
     if c.get("sheer", 34):
@@ -258,8 +278,39 @@ def cut_dress(cfg, key, c, layer):
         own = zone(cfg, "upperarm", 2.0) * z * ~gap
         m = np.maximum(m, own)
     a[..., 3] = cut.clean_alpha(a[..., 3] * m)
+    if not c.get("cover_hands"):  # specks of her painted fingers: unseen under the figure's own hand, but not under one that holds something
+        near = zone(cfg, "hand") > 0.5
+        n, lb, st, _ = cv2.connectedComponentsWithStats((a[..., 3] > 0.05).astype("u1"))
+        specks = [i for i in range(1, n) if st[i, cv2.CC_STAT_AREA] < 4000 and (near & (lb == i)).any()]
+        a[..., 3][cv2.dilate(np.isin(lb, specks).astype("u1"), disk(2)) > 0] = 0
+        own = near & (ab > 0.3) & (cut.skin_dist(cv2.GaussianBlur(a[..., :3], (0, 0), 1.0), b["model"]) < 3.0) & (np.mgrid[0:src.height, 0:src.width][1] < src.width // 2)
+        a[..., 3] *= 1 - cv2.GaussianBlur(own.astype("f4"), (0, 0), 1.0) * c.get("fingers", 1)
+    if c.get("melt"):  # [y0, y1, outline]: painted skin above a neckline fades into the figure's own
+        y0, y1, q = c["melt"]
+        m = cv2.GaussianBlur((np.asarray(poly([q], blur=0).resize(src.size, Image.BICUBIC)) > 127).astype("f4"), (0, 0), 1.0)
+        a[..., 3] *= 1 - m * np.clip((y1 - np.mgrid[0:src.height, 0:1][0] * 832 / src.width) / (y1 - y0), 0, 1)
     hides = c.get("hides", []) + ["slip"]
     out = []
+    for i, (q, back_) in enumerate(c.get("hands_on", [])):  # painted hands become pieces of their own, and the sleeve goes on behind them
+        px = lambda t, blur: cv2.GaussianBlur((np.asarray(poly([t], blur=0).resize(src.size, Image.BICUBIC)) > 127).astype("f4"), (0, 0), blur)
+        m, sleeve = px(q, 1.0), px(back_, 1.0)
+        wide = cv2.dilate((m > 0.3).astype("u1"), disk(4)) > 0
+        own = a.copy()
+        own[..., 3] *= np.clip(cv2.GaussianBlur(cv2.dilate((m > 0.5).astype("u1"), disk(2)).astype("f4"), (0, 0), 0.8), 0, 1)
+        out.append(layer(own, f"{key}_hand{i or ''}", Z["dress"] + 1, **({} if i else dict(tag="hand_l"))))
+        rest = a.copy()
+        rest[..., 3] = np.where(wide, 0, a[..., 3] * (sleeve > 0.5))
+        col = cv2.GaussianBlur(bleed(rest, 60)[0], (0, 0), 5)
+        w = cv2.GaussianBlur(wide.astype("f4"), (0, 0), 1.0)[..., None]
+        a[..., :3] = a[..., :3] * (1 - w) + col * w
+        a[..., 3] = a[..., 3] * (1 - w[..., 0]) + sleeve * w[..., 0]
+        art = a.copy()
+    if c.get("mend"):  # the skirt behind her right hand, shown when a closed hand takes that hand's place
+        way_ = np.asarray(poly(c["mend"], blur=0).resize(src.size, Image.BICUBIC)) > 127
+        good_ = a.copy()
+        good_[..., 3] = np.where(cv2.dilate(way_.astype("u1"), disk(5)) > 0, 0, cv2.erode(a[..., 3], disk(3)))
+        col_, _ = bleed(good_, 60)
+        out.append(layer(np.dstack([cv2.GaussianBlur(col_, (0, 0), 6), cv2.GaussianBlur(way_.astype("f4"), (0, 0), 1.6)]), f"{key}_fill", Z["dress"] + 1, tag="fill"))
     if c.get("under_hem"):  # where the render's legs stood in front of the back petals, the petals continue
         yy = np.mgrid[0:src.height, 0:1][0] * 832 / src.width
         part = a.copy()
@@ -301,7 +352,7 @@ def cut_dress(cfg, key, c, layer):
             row = round((y1 + 4) * k)
             legs_up = np.repeat(np.median(b["rgba"][row - 2:row + 3], 0)[None], src.height, 0)
             shade_ = 1 - 0.30 * np.exp(-np.maximum(yy - line_y, 0) / 7.0)[..., None] * np.array([0.7, 1.0, 0.95], "f4")
-            w_ = cv2.GaussianBlur(bare.astype("f4"), (0, 0), 0.8)[..., None]
+            w_ = np.clip((cv2.GaussianBlur(bare.astype("f4"), (0, 0), 2.6) - 0.5) * 3.4 + 0.5, 0, 1)[..., None] if c.get("cloth") or c.get("trace") or c.get("smooth") else cv2.GaussianBlur(bare.astype("f4"), (0, 0), 0.8)[..., None]
             a[..., :3] = a[..., :3] * (1 - w_) + legs_up[..., :3] * shade_ * w_
             a[..., 3] = a[..., 3] * (1 - w_[..., 0]) + legs_up[..., 3] * w_[..., 0]
         a[..., 3] = cut.clean_alpha(a[..., 3] * (1 - gone))
@@ -525,6 +576,10 @@ def cut_hair(cfg, key, c, layer):
     if isinstance(c.get("nape"), list):  # hair behind the neck, kept inside this style's own outline
         nape = np.asarray(poly(c["nape"], blur=0).resize(src.size, Image.BICUBIC)) > 127
     under = (near & ab & chin & (zone(cfg, "backfill") > 0.5)) | seam | skull | (nape if c.get("nape", True) else False)
+    # Behind her forearms too, wherever hair hangs on both sides: other sleeves leave that spot open.
+    thick = cv2.GaussianBlur(((a[..., 3] > 0.5) & ~ab).astype("f4"), (0, 0), 13 * K) / np.maximum(cv2.GaussianBlur((~ab).astype("f4"), (0, 0), 13 * K), 1e-3)
+    behind = cv2.dilate((ab & ((zone(cfg, "forearm") > 0.5) | (zone(cfg, "hand") > 0.5))).astype("u1"), disk(3)) > 0
+    under |= behind & (thick > c.get("behind", 0.62)) & (to_hair < 70)
     ua = cv2.GaussianBlur(under.astype("f4"), (0, 0), 1.2)
     shade = col * c.get("shade", 0.84)
     # Temples: continue the painted locks right up to the cheek instead of a flat patch.
@@ -627,6 +682,12 @@ def cut_modern(cfg, key, c, layer):
         art[..., 3] *= 1 - cv2.GaussianBlur(shape(c["bare"]).astype("f4"), (0, 0), 0.8)
     art[..., 3] *= 1 - cv2.GaussianBlur((hands | (shape(make_masks.HANDS) & (cut.skin_dist(a[..., :3], b["model"]) < 5))).astype("f4"), (0, 0), 1.0)
     out.append(layer(legs, f"{key}_legs", 21))
+    if c.get("bare"):  # the hand below her right cuff, so that a gripping one can replace it
+        m = shape(c["bare"][:1])
+        own = a.copy()
+        own[..., 3] *= cv2.GaussianBlur(cv2.dilate(m.astype("u1"), disk(3)).astype("f4"), (0, 0), 0.8)
+        a[..., 3] *= 1 - cv2.GaussianBlur(m.astype("f4"), (0, 0), 0.8)
+        out.append(layer(own, f"{key}_hand", Z["dress"] - 1, tag="hand_l"))
     return out + [layer(a, key, Z["dress"], hides=["slip", "upperarm", "forearm", "hand"])], art
 
 
@@ -648,4 +709,13 @@ def cut_shoes(cfg, key, c, layer):
     a[..., 3] *= 1 - cv2.GaussianBlur(cv2.dilate(cv2.morphologyEx(sole.astype("u1"), cv2.MORPH_OPEN, disk(1)), disk(1)).astype("f4"), (0, 0), 0.7)
     art = a.copy()  # shown worn: the ankles melt away upwards
     art[..., 3] *= np.clip((np.mgrid[0:a.shape[0], 0:1][0] * 832 / a.shape[1] - 1047) / 26, 0, 1)
-    return [layer(a, key, Z["shoes"], hides=["feet"])], art
+    if c.get("lean"):  # the painted calves start a little off the figure's knees: ease them over  [[x, by], ...] down to a height
+        yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]].astype("f4") * 832 / a.shape[1]
+        by = np.interp(xx, *np.array(c["lean"][0], "f4").T) * np.clip((c["lean"][1] - yy) / (c["lean"][1] - 846), 0, 1) ** 1.5
+        a[..., :3] *= a[..., 3:]
+        a = cv2.remap(a, (xx + by).astype("f4") * a.shape[1] / 832, yy * a.shape[1] / 832, cv2.INTER_LINEAR)
+        a[..., :3] /= np.maximum(a[..., 3:], 1e-3)
+        a = a.clip(0, 1)
+    if c.get("shin"):
+        a[..., 3] *= np.clip((np.mgrid[0:a.shape[0], 0:1][0] * 832 / a.shape[1] - c["shin"][0]) / c["shin"][1], 0, 1)
+    return [layer(a, key, Z["shoes"], hides=["feet", "shin"] if c.get("shin") else ["feet"])], art

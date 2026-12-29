@@ -1,0 +1,56 @@
+[
+ {
+  "id": "scene/sky1",
+  "seed": 1,
+  "prompt": "no humans, scenery, heavenly sky temple above the clouds, white marble columns on both sides, wide empty white marble floor in the center, sea of soft clouds, floating feathers, golden sunrise light, pale blue and peach sky, grand staircase in distance, sun rays, depth of field, painterly background, visual novel background",
+  "neg": "1girl, 1boy, people, person, crowd, silhouette, animal, car, text, sign, letters, frame, border, split screen, statue, ",
+  "w": 768,
+  "h": 1344,
+  "steps": 22
+ },
+ {
+  "id": "scene/sky2",
+  "seed": 2,
+  "prompt": "no humans, scenery, heavenly sky temple above the clouds, white marble columns on both sides, wide empty white marble floor in the center, sea of soft clouds, floating feathers, golden sunrise light, pale blue and peach sky, grand staircase in distance, sun rays, depth of field, painterly background, visual novel background",
+  "neg": "1girl, 1boy, people, person, crowd, silhouette, animal, car, text, sign, letters, frame, border, split screen, statue, ",
+  "w": 768,
+  "h": 1344,
+  "steps": 22
+ },
+ {
+  "id": "scene/sky3",
+  "seed": 3,
+  "prompt": "no humans, scenery, heavenly sky temple above the clouds, white marble columns on both sides, wide empty white marble floor in the center, sea of soft clouds, floating feathers, golden sunrise light, pale blue and peach sky, grand staircase in distance, sun rays, depth of field, painterly background, visual novel background",
+  "neg": "1girl, 1boy, people, person, crowd, silhouette, animal, car, text, sign, letters, frame, border, split screen, statue, ",
+  "w": 768,
+  "h": 1344,
+  "steps": 22
+ },
+ {
+  "id": "scene/school1",
+  "seed": 1,
+  "prompt": "no humans, scenery, spring afternoon, wide empty street lined with cherry blossom trees in full bloom, falling pink petals, school building with clock tower in the distance, low brick wall, clear blue sky, soft sunlight, dappled shadows on the ground, depth of field, painterly background, visual novel background",
+  "neg": "1girl, 1boy, people, person, crowd, silhouette, animal, car, text, sign, letters, frame, border, split screen, statue, ",
+  "w": 768,
+  "h": 1344,
+  "steps": 22
+ },
+ {
+  "id": "scene/school2",
+  "seed": 2,
+  "prompt": "no humans, scenery, spring afternoon, wide empty street lined with cherry blossom trees in full bloom, falling pink petals, school building with clock tower in the distance, low brick wall, clear blue sky, soft sunlight, dappled shadows on the ground, depth of field, painterly background, visual novel background",
+  "neg": "1girl, 1boy, people, person, crowd, silhouette, animal, car, text, sign, letters, frame, border, split screen, statue, ",
+  "w": 768,
+  "h": 1344,
+  "steps": 22
+ },
+ {
+  "id": "scene/school3",
+  "seed": 3,
+  "prompt": "no humans, scenery, spring afternoon, wide empty street lined with cherry blossom trees in full bloom, falling pink petals, school building with clock tower in the distance, low brick wall, clear blue sky, soft sunlight, dappled shadows on the ground, depth of field, painterly background, visual novel background",
+  "neg": "1girl, 1boy, people, person, crowd, silhouette, animal, car, text, sign, letters, frame, border, split screen, statue, ",
+  "w": 768,
+  "h": 1344,
+  "steps": 22
+ }
+]

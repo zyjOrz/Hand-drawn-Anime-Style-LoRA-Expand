@@ -1,0 +1,14 @@
+[
+ {
+  "id": "scene/school_hi",
+  "mode": "tile",
+  "init": "out/scene/school2.png",
+  "prompt": "no humans, scenery, spring afternoon, wide empty street lined with cherry blossom trees in full bloom, falling pink petals, school building with clock tower in the distance, low brick wall, clear blue sky, soft sunlight, dappled shadows on the ground, depth of field, painterly background, visual novel background",
+  "neg": "1girl, 1boy, people, person, crowd, silhouette, animal, car, text, sign, letters, frame, border, split screen, statue, ",
+  "scale": 1.5,
+  "tile": 1024,
+  "strength": 0.28,
+  "seed": 3,
+  "steps": 26
+ }
+]

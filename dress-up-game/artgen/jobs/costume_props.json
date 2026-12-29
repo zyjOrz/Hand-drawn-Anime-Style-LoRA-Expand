@@ -1,0 +1,137 @@
+[
+ {
+  "id": "acc/sword1",
+  "prompt": "a long elegant fantasy sword, longsword, slender silver blade, ornate golden winged crossguard, blue sapphire gem, dark blue leather grip, vertical, blade pointing down, straight, front view, no humans, still life, item focus, single object, centered, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 576,
+  "h": 1216,
+  "seed": 1,
+  "steps": 20
+ },
+ {
+  "id": "acc/sword2",
+  "prompt": "a long elegant fantasy sword, longsword, slender silver blade, ornate golden winged crossguard, blue sapphire gem, dark blue leather grip, vertical, blade pointing down, straight, front view, no humans, still life, item focus, single object, centered, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 576,
+  "h": 1216,
+  "seed": 2,
+  "steps": 20
+ },
+ {
+  "id": "acc/sword3",
+  "prompt": "a long elegant fantasy sword, longsword, slender silver blade, ornate golden winged crossguard, blue sapphire gem, dark blue leather grip, vertical, blade pointing down, straight, front view, no humans, still life, item focus, single object, centered, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 576,
+  "h": 1216,
+  "seed": 3,
+  "steps": 20
+ },
+ {
+  "id": "acc/wand1",
+  "prompt": "a magical girl wand, magic wand, long thin rose gold rod, big golden star on top with pink crystal, small white wings, pink ribbon bow, vertical, straight, front view, no humans, still life, item focus, single object, centered, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 576,
+  "h": 1216,
+  "seed": 1,
+  "steps": 20
+ },
+ {
+  "id": "acc/wand2",
+  "prompt": "a magical girl wand, magic wand, long thin rose gold rod, big golden star on top with pink crystal, small white wings, pink ribbon bow, vertical, straight, front view, no humans, still life, item focus, single object, centered, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 576,
+  "h": 1216,
+  "seed": 2,
+  "steps": 20
+ },
+ {
+  "id": "acc/wand3",
+  "prompt": "a magical girl wand, magic wand, long thin rose gold rod, big golden star on top with pink crystal, small white wings, pink ribbon bow, vertical, straight, front view, no humans, still life, item focus, single object, centered, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 576,
+  "h": 1216,
+  "seed": 3,
+  "steps": 20
+ },
+ {
+  "id": "acc/staff1",
+  "prompt": "a long wizard staff, dark twisted wooden staff, large glowing violet crystal held by golden crescent moon on top, vertical, straight, front view, no humans, still life, item focus, single object, centered, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 576,
+  "h": 1216,
+  "seed": 1,
+  "steps": 20
+ },
+ {
+  "id": "acc/staff2",
+  "prompt": "a long wizard staff, dark twisted wooden staff, large glowing violet crystal held by golden crescent moon on top, vertical, straight, front view, no humans, still life, item focus, single object, centered, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 576,
+  "h": 1216,
+  "seed": 2,
+  "steps": 20
+ },
+ {
+  "id": "acc/staff3",
+  "prompt": "a long wizard staff, dark twisted wooden staff, large glowing violet crystal held by golden crescent moon on top, vertical, straight, front view, no humans, still life, item focus, single object, centered, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 576,
+  "h": 1216,
+  "seed": 3,
+  "steps": 20
+ },
+ {
+  "id": "acc/bouquet1",
+  "prompt": "a bouquet of flowers, pink and cream roses, baby's breath, green leaves, wrapped in cream paper, satin ribbon bow, front view, no humans, still life, item focus, single object, centered, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 1,
+  "steps": 20
+ },
+ {
+  "id": "acc/bouquet2",
+  "prompt": "a bouquet of flowers, pink and cream roses, baby's breath, green leaves, wrapped in cream paper, satin ribbon bow, front view, no humans, still life, item focus, single object, centered, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 2,
+  "steps": 20
+ },
+ {
+  "id": "acc/bouquet3",
+  "prompt": "a bouquet of flowers, pink and cream roses, baby's breath, green leaves, wrapped in cream paper, satin ribbon bow, front view, no humans, still life, item focus, single object, centered, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 3,
+  "steps": 20
+ },
+ {
+  "id": "acc/book1",
+  "prompt": "a closed ancient spell book, deep purple leather cover, gold corners, golden moon and star emblem, ribbon bookmark, glowing, front view, no humans, still life, item focus, single object, centered, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 1,
+  "steps": 20
+ },
+ {
+  "id": "acc/book2",
+  "prompt": "a closed ancient spell book, deep purple leather cover, gold corners, golden moon and star emblem, ribbon bookmark, glowing, front view, no humans, still life, item focus, single object, centered, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 2,
+  "steps": 20
+ },
+ {
+  "id": "acc/book3",
+  "prompt": "a closed ancient spell book, deep purple leather cover, gold corners, golden moon and star emblem, ribbon bookmark, glowing, front view, no humans, still life, item focus, single object, centered, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 3,
+  "steps": 20
+ }
+]

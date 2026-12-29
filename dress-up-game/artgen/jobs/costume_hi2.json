@@ -1,0 +1,28 @@
+[
+ {
+  "id": "hi/dress_egypt",
+  "mode": "tile",
+  "init": "out/dress/egypt1.png",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, dark brown hair, hair slicked back, low bun, forehead, ancient egyptian queen dress, white pleated linen sheath dress, broad gold and turquoise beaded collar necklace, golden waist belt with scarab, long lapis blue and gold front panel, slim long skirt with side slit, gold trim, elegant, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "scale": 1.5,
+  "tile": 1024,
+  "strength": 0.28,
+  "seed": 7,
+  "steps": 26,
+  "cfg": 4.5
+ },
+ {
+  "id": "hi/dress_greek",
+  "mode": "tile",
+  "init": "out/dress/greek1.png",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, dark brown hair, hair slicked back, low bun, forehead, ancient greek goddess dress, flowing white chiton, one-shoulder draped fabric, sky blue draped sash, golden laurel leaf belt, gold shoulder brooch, soft pleats, long flowing floor-length skirt, airy, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "scale": 1.5,
+  "tile": 1024,
+  "strength": 0.28,
+  "seed": 7,
+  "steps": 26,
+  "cfg": 4.5
+ }
+]

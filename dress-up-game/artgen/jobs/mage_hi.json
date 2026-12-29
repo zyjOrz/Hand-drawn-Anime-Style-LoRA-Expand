@@ -1,0 +1,15 @@
+[
+ {
+  "id": "hi/dress_mage",
+  "mode": "tile",
+  "init": "out/dress/mage9.png",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, dark brown hair, hair slicked back, low bun, forehead, wizard robe, sorceress, deep indigo purple mage robe, wide sleeves, long sleeves, golden moon and star embroidery, short shoulder cape with gold clasp, layered long skirt, waist belt with small potion bottles, floor-length robe, magical, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "scale": 1.5,
+  "tile": 1024,
+  "strength": 0.28,
+  "seed": 7,
+  "steps": 26,
+  "cfg": 4.5
+ }
+]

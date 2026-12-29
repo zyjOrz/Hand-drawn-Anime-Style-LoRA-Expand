@@ -1,0 +1,29 @@
+[
+ {
+  "id": "scene/sky11",
+  "seed": 11,
+  "prompt": "no humans, scenery, ancient greek temple in the sky, white marble columns on the left and right, open marble terrace, wide polished marble floor in the center, sea of clouds behind, morning light, pale blue and gold sky, soft sun rays, white roses, ivy on columns, holy, airy, depth of field, painterly background, visual novel background",
+  "neg": "1girl, 1boy, people, person, crowd, silhouette, animal, car, text, sign, letters, frame, border, split screen, statue, pagoda, chinese architecture, japanese architecture, tower, roof tiles, feather, ",
+  "w": 768,
+  "h": 1344,
+  "steps": 22
+ },
+ {
+  "id": "scene/sky12",
+  "seed": 12,
+  "prompt": "no humans, scenery, ancient greek temple in the sky, white marble columns on the left and right, open marble terrace, wide polished marble floor in the center, sea of clouds behind, morning light, pale blue and gold sky, soft sun rays, white roses, ivy on columns, holy, airy, depth of field, painterly background, visual novel background",
+  "neg": "1girl, 1boy, people, person, crowd, silhouette, animal, car, text, sign, letters, frame, border, split screen, statue, pagoda, chinese architecture, japanese architecture, tower, roof tiles, feather, ",
+  "w": 768,
+  "h": 1344,
+  "steps": 22
+ },
+ {
+  "id": "scene/sky13",
+  "seed": 13,
+  "prompt": "no humans, scenery, ancient greek temple in the sky, white marble columns on the left and right, open marble terrace, wide polished marble floor in the center, sea of clouds behind, morning light, pale blue and gold sky, soft sun rays, white roses, ivy on columns, holy, airy, depth of field, painterly background, visual novel background",
+  "neg": "1girl, 1boy, people, person, crowd, silhouette, animal, car, text, sign, letters, frame, border, split screen, statue, pagoda, chinese architecture, japanese architecture, tower, roof tiles, feather, ",
+  "w": 768,
+  "h": 1344,
+  "steps": 22
+ }
+]

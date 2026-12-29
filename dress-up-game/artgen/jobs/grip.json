@@ -1,0 +1,80 @@
+[
+ {
+  "id": "worn/grip1",
+  "prompt": "close-up of a hand, clenched fist gripping a thin wooden rod, fingers wrapped around a staff, holding staff upright, four fingers, slender feminine hand, short nails, bare arm, pale skin, white dress, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "child, loli, frame, border, text, extra fingers, bad hands, deformed hand, open hand, extra hands, two hands, blood, glove, ring, long nails, ",
+  "w": 960,
+  "h": 1160,
+  "seed": 1,
+  "steps": 26,
+  "cfg": 5.0,
+  "init": "out/worn/_grip.png",
+  "mask": "masks/worn_grip.png",
+  "strength": 0.62
+ },
+ {
+  "id": "worn/grip2",
+  "prompt": "close-up of a hand, clenched fist gripping a thin wooden rod, fingers wrapped around a staff, holding staff upright, four fingers, slender feminine hand, short nails, bare arm, pale skin, white dress, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "child, loli, frame, border, text, extra fingers, bad hands, deformed hand, open hand, extra hands, two hands, blood, glove, ring, long nails, ",
+  "w": 960,
+  "h": 1160,
+  "seed": 2,
+  "steps": 26,
+  "cfg": 5.0,
+  "init": "out/worn/_grip.png",
+  "mask": "masks/worn_grip.png",
+  "strength": 0.72
+ },
+ {
+  "id": "worn/grip3",
+  "prompt": "close-up of a hand, clenched fist gripping a thin wooden rod, fingers wrapped around a staff, holding staff upright, four fingers, slender feminine hand, short nails, bare arm, pale skin, white dress, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "child, loli, frame, border, text, extra fingers, bad hands, deformed hand, open hand, extra hands, two hands, blood, glove, ring, long nails, ",
+  "w": 960,
+  "h": 1160,
+  "seed": 3,
+  "steps": 26,
+  "cfg": 5.0,
+  "init": "out/worn/_grip.png",
+  "mask": "masks/worn_grip.png",
+  "strength": 0.8
+ },
+ {
+  "id": "worn/grip4",
+  "prompt": "close-up of a hand, clenched fist gripping a thin wooden rod, fingers wrapped around a staff, holding staff upright, four fingers, slender feminine hand, short nails, bare arm, pale skin, white dress, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "child, loli, frame, border, text, extra fingers, bad hands, deformed hand, open hand, extra hands, two hands, blood, glove, ring, long nails, ",
+  "w": 960,
+  "h": 1160,
+  "seed": 4,
+  "steps": 26,
+  "cfg": 5.0,
+  "init": "out/worn/_grip.png",
+  "mask": "masks/worn_grip.png",
+  "strength": 0.62
+ },
+ {
+  "id": "worn/grip5",
+  "prompt": "close-up of a hand, clenched fist gripping a thin wooden rod, fingers wrapped around a staff, holding staff upright, four fingers, slender feminine hand, short nails, bare arm, pale skin, white dress, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "child, loli, frame, border, text, extra fingers, bad hands, deformed hand, open hand, extra hands, two hands, blood, glove, ring, long nails, ",
+  "w": 960,
+  "h": 1160,
+  "seed": 5,
+  "steps": 26,
+  "cfg": 5.0,
+  "init": "out/worn/_grip.png",
+  "mask": "masks/worn_grip.png",
+  "strength": 0.72
+ },
+ {
+  "id": "worn/grip6",
+  "prompt": "close-up of a hand, clenched fist gripping a thin wooden rod, fingers wrapped around a staff, holding staff upright, four fingers, slender feminine hand, short nails, bare arm, pale skin, white dress, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "child, loli, frame, border, text, extra fingers, bad hands, deformed hand, open hand, extra hands, two hands, blood, glove, ring, long nails, ",
+  "w": 960,
+  "h": 1160,
+  "seed": 6,
+  "steps": 26,
+  "cfg": 5.0,
+  "init": "out/worn/_grip.png",
+  "mask": "masks/worn_grip.png",
+  "strength": 0.8
+ }
+]

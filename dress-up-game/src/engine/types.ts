@@ -9,5 +9,7 @@ export interface LayerDef {
   /** Layers can be hidden by other layers, e.g. shoes hide the bare feet. */
   tag?: string
   hides?: string[]
+  /** Springy pieces: the point they bounce around, as a fraction of their own size. */
+  bounce?: [x: number, y: number]
 }
 export type LayerMap = Record<string, LayerDef[]>

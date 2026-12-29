@@ -23,6 +23,9 @@ const TOPICS: [title: Words, theme: Theme, scene: string][] = [
   [w('初雪夜的第一次约会', 'A first date on the night of first snow'), ['modern', 'romantic'], 'scene_snow'],
   [w('狐狸说，她只是路过', 'The fox says she’s only passing through'), ['mystic', 'sweet'], 'scene_palace'],
   [w('周末出门，被街拍了三次', 'One walk, three street photographers'), ['modern', 'elegant'], 'scene_snow'],
+  [w('天使请假，恶魔来替班', 'The angel is off today. Her demon friend is covering'), ['dreamy', 'mystic'], 'scene_sky'],
+  [w('放学后，故意绕了远路', 'The long way home after class'), ['modern', 'sweet'], 'scene_school'],
+  [w('众神的茶会缺一位客人', 'The gods are one guest short for tea'), ['classical', 'elegant'], 'scene_sky'],
 ]
 const five = (o: Outfit) => Object.values(o).some((id) => id && ITEM.get(id)?.stars === 5)
 const quiet = (o: Outfit) => [...huesOf(o)].filter((h) => h !== 'white' && h !== 'black').length
@@ -46,19 +49,15 @@ export const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMont
 const dayNumber = (key: string) => Math.round(Date.parse(`${key}T00:00:00Z`) / 864e5)
 
 /** Pairings in which nobody could reach an S; those days take the next limit instead. */
-const UNFAIR = new Set(['0/1', '1/1', '5/5', '7/1', '8/0', '14/0', '14/1'])
-/** The same for lucky letters whose clip clashes with the topic: the next letter takes over. */
-const UNLUCKY = new Set(['0S', '6S', '7S', '8D', '8J', '8M', '8P', '8Y'])
+const UNFAIR = new Set(['1/1', '5/5', '8/0'])
 
-/** 16 topics and 11 limits step through each other, so a pairing comes back only after 176 days. */
+/** 19 topics and 11 limits step through each other, so a pairing comes back only after 209 days. */
 export function dailyFor(date: string): Daily {
   const n = dayNumber(date)
   const topic = (n * 5) % TOPICS.length
   let limit = (n * 4 + 1) % LIMITS.length
   while (UNFAIR.has(`${topic}/${limit}`)) limit = (limit + 1) % LIMITS.length
-  let letter = String.fromCharCode(65 + ((n * 7) % 26))
-  if (UNLUCKY.has(topic + letter)) letter = String.fromCharCode(letter.charCodeAt(0) + 1)
-  return build(date, topic, limit, letter)
+  return build(date, topic, limit, String.fromCharCode(65 + ((n * 7) % 26)))
 }
 export function build(date: string, topic: number, limit: number, letter: string): Daily {
   const [title, theme, scene] = TOPICS[topic]

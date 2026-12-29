@@ -1,0 +1,54 @@
+[
+ {
+  "id": "dress/sailor11",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, dark brown hair, hair slicked back, low bun, forehead, sailor uniform, serafuku, white long-sleeved blouse tucked into skirt, large navy blue sailor collar with white stripes, navy blue cuffs, red neckerchief, plain dark navy blue pleated skirt, straight even pleats, skirt hanging straight down, knee-length skirt, neat, bare legs, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "skirt lift, lifted skirt, wind, skirt hold, torn, high-low skirt, slit, white skirt, midriff, crop top, navel, ghost hands, extra hands, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "w": 832,
+  "h": 1216,
+  "seed": 11,
+  "steps": 28,
+  "cfg": 5.0,
+  "init": "out/fix_sailor.png",
+  "mask": "masks/fix_sailor.png",
+  "strength": 0.45
+ },
+ {
+  "id": "dress/sailor12",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, dark brown hair, hair slicked back, low bun, forehead, sailor uniform, serafuku, white long-sleeved blouse tucked into skirt, large navy blue sailor collar with white stripes, navy blue cuffs, red neckerchief, plain dark navy blue pleated skirt, straight even pleats, skirt hanging straight down, knee-length skirt, neat, bare legs, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "skirt lift, lifted skirt, wind, skirt hold, torn, high-low skirt, slit, white skirt, midriff, crop top, navel, ghost hands, extra hands, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "w": 832,
+  "h": 1216,
+  "seed": 12,
+  "steps": 28,
+  "cfg": 5.0,
+  "init": "out/fix_sailor.png",
+  "mask": "masks/fix_sailor.png",
+  "strength": 0.55
+ },
+ {
+  "id": "dress/sailor13",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, dark brown hair, hair slicked back, low bun, forehead, sailor uniform, serafuku, white long-sleeved blouse tucked into skirt, large navy blue sailor collar with white stripes, navy blue cuffs, red neckerchief, plain dark navy blue pleated skirt, straight even pleats, skirt hanging straight down, knee-length skirt, neat, bare legs, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "skirt lift, lifted skirt, wind, skirt hold, torn, high-low skirt, slit, white skirt, midriff, crop top, navel, ghost hands, extra hands, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "w": 832,
+  "h": 1216,
+  "seed": 13,
+  "steps": 28,
+  "cfg": 5.0,
+  "init": "out/fix_sailor.png",
+  "mask": "masks/fix_sailor.png",
+  "strength": 0.65
+ },
+ {
+  "id": "dress/sailor14",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, dark brown hair, hair slicked back, low bun, forehead, sailor uniform, serafuku, white long-sleeved blouse tucked into skirt, large navy blue sailor collar with white stripes, navy blue cuffs, red neckerchief, plain dark navy blue pleated skirt, straight even pleats, skirt hanging straight down, knee-length skirt, neat, bare legs, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "skirt lift, lifted skirt, wind, skirt hold, torn, high-low skirt, slit, white skirt, midriff, crop top, navel, ghost hands, extra hands, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "w": 832,
+  "h": 1216,
+  "seed": 14,
+  "steps": 28,
+  "cfg": 5.0,
+  "init": "out/fix_sailor.png",
+  "mask": "masks/fix_sailor.png",
+  "strength": 0.55
+ }
+]
