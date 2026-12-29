@@ -565,6 +565,408 @@
     }
    ],
    "thumb": "/assets/thumbs/acc_wings.png"
+  },
+  "hair_violet": {
+   "layers": [
+    {
+     "src": "/assets/hair_violet_back.png",
+     "z": 10,
+     "x": 521,
+     "y": 54,
+     "w": 552,
+     "h": 1243
+    },
+    {
+     "src": "/assets/hair_violet.png",
+     "z": 50,
+     "x": 507,
+     "y": 86,
+     "w": 424,
+     "h": 946
+    }
+   ],
+   "thumb": "/assets/thumbs/hair_violet.png"
+  },
+  "makeup_natural": {
+   "layers": [],
+   "thumb": "/assets/thumbs/makeup_natural.webp"
+  },
+  "makeup_teal": {
+   "layers": [
+    {
+     "src": "/assets/makeup_teal.png",
+     "z": 22,
+     "x": 560,
+     "y": 310,
+     "w": 142,
+     "h": 92
+    }
+   ],
+   "thumb": "/assets/thumbs/makeup_teal.webp"
+  },
+  "makeup_violet": {
+   "layers": [
+    {
+     "src": "/assets/makeup_violet.png",
+     "z": 22,
+     "x": 560,
+     "y": 310,
+     "w": 141,
+     "h": 92
+    }
+   ],
+   "thumb": "/assets/thumbs/makeup_violet.webp"
+  },
+  "makeup_red": {
+   "layers": [
+    {
+     "src": "/assets/makeup_red.png",
+     "z": 22,
+     "x": 560,
+     "y": 310,
+     "w": 141,
+     "h": 92
+    }
+   ],
+   "thumb": "/assets/thumbs/makeup_red.webp"
+  },
+  "clip_a": {
+   "layers": [
+    {
+     "src": "/assets/clip_a.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_a.webp"
+  },
+  "clip_b": {
+   "layers": [
+    {
+     "src": "/assets/clip_b.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_b.webp"
+  },
+  "clip_c": {
+   "layers": [
+    {
+     "src": "/assets/clip_c.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_c.webp"
+  },
+  "clip_d": {
+   "layers": [
+    {
+     "src": "/assets/clip_d.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_d.webp"
+  },
+  "clip_e": {
+   "layers": [
+    {
+     "src": "/assets/clip_e.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_e.webp"
+  },
+  "clip_f": {
+   "layers": [
+    {
+     "src": "/assets/clip_f.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_f.webp"
+  },
+  "clip_g": {
+   "layers": [
+    {
+     "src": "/assets/clip_g.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_g.webp"
+  },
+  "clip_h": {
+   "layers": [
+    {
+     "src": "/assets/clip_h.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_h.webp"
+  },
+  "clip_i": {
+   "layers": [
+    {
+     "src": "/assets/clip_i.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_i.webp"
+  },
+  "clip_j": {
+   "layers": [
+    {
+     "src": "/assets/clip_j.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_j.webp"
+  },
+  "clip_k": {
+   "layers": [
+    {
+     "src": "/assets/clip_k.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_k.webp"
+  },
+  "clip_l": {
+   "layers": [
+    {
+     "src": "/assets/clip_l.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_l.webp"
+  },
+  "clip_m": {
+   "layers": [
+    {
+     "src": "/assets/clip_m.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_m.webp"
+  },
+  "clip_n": {
+   "layers": [
+    {
+     "src": "/assets/clip_n.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_n.webp"
+  },
+  "clip_o": {
+   "layers": [
+    {
+     "src": "/assets/clip_o.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_o.webp"
+  },
+  "clip_p": {
+   "layers": [
+    {
+     "src": "/assets/clip_p.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_p.webp"
+  },
+  "clip_q": {
+   "layers": [
+    {
+     "src": "/assets/clip_q.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_q.webp"
+  },
+  "clip_r": {
+   "layers": [
+    {
+     "src": "/assets/clip_r.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_r.webp"
+  },
+  "clip_s": {
+   "layers": [
+    {
+     "src": "/assets/clip_s.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_s.webp"
+  },
+  "clip_t": {
+   "layers": [
+    {
+     "src": "/assets/clip_t.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_t.webp"
+  },
+  "clip_u": {
+   "layers": [
+    {
+     "src": "/assets/clip_u.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_u.webp"
+  },
+  "clip_v": {
+   "layers": [
+    {
+     "src": "/assets/clip_v.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_v.webp"
+  },
+  "clip_w": {
+   "layers": [
+    {
+     "src": "/assets/clip_w.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_w.webp"
+  },
+  "clip_x": {
+   "layers": [
+    {
+     "src": "/assets/clip_x.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_x.webp"
+  },
+  "clip_y": {
+   "layers": [
+    {
+     "src": "/assets/clip_y.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_y.webp"
+  },
+  "clip_z": {
+   "layers": [
+    {
+     "src": "/assets/clip_z.png",
+     "z": 61,
+     "x": 0,
+     "y": 0,
+     "w": 84,
+     "h": 84
+    }
+   ],
+   "thumb": "/assets/thumbs/clip_z.webp"
   }
  },
  "scenes": {

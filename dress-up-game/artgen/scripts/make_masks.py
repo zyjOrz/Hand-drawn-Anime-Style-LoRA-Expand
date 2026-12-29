@@ -26,6 +26,7 @@ Z = {
     "dress_tea": ([SHORT, [(296,314),(542,314),(552,440),(284,440)]], [below(ARM_L,440), below(ARM_R,440), NECK]),
     "hair": ([[(250,60),(590,60),(690,300),(740,700),(700,980),(130,980),(90,700),(145,300)]], [FACE, NECK, CHEST, LEGS, [(296,425),(546,425),(546,700),(296,700)], below(ARM_L,410), below(ARM_R,410)]),
     "hair_updo": ([[(240,8),(600,8),(600,300),(522,335),(516,570),(474,570),(474,330),(368,330),(368,570),(322,570),(318,335),(240,300)]], [FACE, NECK]),
+    "hair_violet": ([[(330,30),(560,30),(690,150),(742,360),(742,720),(690,900),(560,900),(520,640),(516,335),(326,335),(318,230),(326,120)]], [FACE, NECK, CHEST, ARM_R]),
     "hair_lilac": ([("ellipse",318,88,526,335)], [FACE, NECK]),
     "hair_honey": ([[(320,92),(522,92),(530,250),(566,300),(566,660),(446,660),(446,330),(396,318),(322,322)]], [FACE, NECK]),
     "shoes": ([[(352,1048),(492,1048),(505,1212),(338,1212)]], []),
@@ -55,6 +56,8 @@ if __name__ == "__main__":
     alpha = cut.matte(Image.open(ROOT / "out/base/c.png"))[..., 3] > 0.4
     np.save(ROOT / "masks/body.npy", alpha)
     for k, (a, c) in Z.items():
+        if sys.argv[1:] and k not in sys.argv[1:]:
+            continue
         paint = np.asarray(poly(a, blur=0)) > 127
         for s in c:  # protected parts follow the figure's real outline, except the face, which is protected as a block
             p = np.asarray(poly([s], blur=0)) > 127

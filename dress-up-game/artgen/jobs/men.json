@@ -1,0 +1,62 @@
+[
+ {
+  "id": "men/adrian5",
+  "prompt": "1boy, solo, adult man, handsome, bishounen, slender face, looking at viewer, gentle smile, detailed eyes, portrait, head and shoulders, face focus, straight-on, wavy light brown hair, hair between eyes, green eyes, cream linen shirt, loose collar, olive vest, blurred purple wisteria flowers background, morning light, freckles, delicate lineart, painterly shading, soft lighting, game character illustration",
+  "neg": "1girl, woman, breasts, child, shota, beard, muscular, chibi, nsfw, bare shoulders, hat, multiple views, text, watermark, signature, frame, border, two heads, hands, ",
+  "w": 832,
+  "h": 960,
+  "seed": 5,
+  "steps": 26,
+  "cfg": 5.0
+ },
+ {
+  "id": "men/yun5",
+  "prompt": "1boy, solo, adult man, handsome, bishounen, slender face, looking at viewer, gentle smile, detailed eyes, portrait, head and shoulders, face focus, straight-on, very long straight black hair, half up hair, silver hair ornament, blue-grey eyes, dark blue hanfu with silver embroidery, high collar, blurred night sky and paper lanterns background, moonlight, delicate lineart, painterly shading, soft lighting, game character illustration",
+  "neg": "1girl, woman, breasts, child, shota, beard, muscular, chibi, nsfw, bare shoulders, hat, multiple views, text, watermark, signature, frame, border, two heads, hands, ",
+  "w": 832,
+  "h": 960,
+  "seed": 5,
+  "steps": 26,
+  "cfg": 5.0
+ },
+ {
+  "id": "men/julian5",
+  "prompt": "1boy, solo, adult man, handsome, bishounen, slender face, looking at viewer, gentle smile, detailed eyes, portrait, head and shoulders, face focus, straight-on, short platinum blonde hair, swept bangs, violet eyes, black tailcoat, white cravat, pink rose boutonniere, blurred golden ballroom and chandelier background, warm light, delicate lineart, painterly shading, soft lighting, game character illustration",
+  "neg": "1girl, woman, breasts, child, shota, beard, muscular, chibi, nsfw, bare shoulders, hat, multiple views, text, watermark, signature, frame, border, two heads, hands, ",
+  "w": 832,
+  "h": 960,
+  "seed": 5,
+  "steps": 26,
+  "cfg": 5.0
+ },
+ {
+  "id": "men/adrian9",
+  "prompt": "1boy, solo, adult man, handsome, bishounen, slender face, looking at viewer, gentle smile, detailed eyes, portrait, head and shoulders, face focus, straight-on, wavy light brown hair, hair between eyes, green eyes, cream linen shirt, loose collar, olive vest, blurred purple wisteria flowers background, morning light, freckles, delicate lineart, painterly shading, soft lighting, game character illustration",
+  "neg": "1girl, woman, breasts, child, shota, beard, muscular, chibi, nsfw, bare shoulders, hat, multiple views, text, watermark, signature, frame, border, two heads, hands, ",
+  "w": 832,
+  "h": 960,
+  "seed": 9,
+  "steps": 26,
+  "cfg": 5.0
+ },
+ {
+  "id": "men/yun9",
+  "prompt": "1boy, solo, adult man, handsome, bishounen, slender face, looking at viewer, gentle smile, detailed eyes, portrait, head and shoulders, face focus, straight-on, very long straight black hair, half up hair, silver hair ornament, blue-grey eyes, dark blue hanfu with silver embroidery, high collar, blurred night sky and paper lanterns background, moonlight, delicate lineart, painterly shading, soft lighting, game character illustration",
+  "neg": "1girl, woman, breasts, child, shota, beard, muscular, chibi, nsfw, bare shoulders, hat, multiple views, text, watermark, signature, frame, border, two heads, hands, ",
+  "w": 832,
+  "h": 960,
+  "seed": 9,
+  "steps": 26,
+  "cfg": 5.0
+ },
+ {
+  "id": "men/julian9",
+  "prompt": "1boy, solo, adult man, handsome, bishounen, slender face, looking at viewer, gentle smile, detailed eyes, portrait, head and shoulders, face focus, straight-on, short platinum blonde hair, swept bangs, violet eyes, black tailcoat, white cravat, pink rose boutonniere, blurred golden ballroom and chandelier background, warm light, delicate lineart, painterly shading, soft lighting, game character illustration",
+  "neg": "1girl, woman, breasts, child, shota, beard, muscular, chibi, nsfw, bare shoulders, hat, multiple views, text, watermark, signature, frame, border, two heads, hands, ",
+  "w": 832,
+  "h": 960,
+  "seed": 9,
+  "steps": 26,
+  "cfg": 5.0
+ }
+]

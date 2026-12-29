@@ -1,0 +1,132 @@
+import type { Words } from '../i18n'
+import type { Outfit, Slot } from './items'
+
+/** What a piece says about the wearer. Star ratings never enter the score, only these do. */
+export type Tag = 'sweet' | 'elegant' | 'classical' | 'dreamy' | 'romantic' | 'regal' | 'fresh' | 'mystic'
+export type Hue = 'red' | 'pink' | 'gold' | 'green' | 'blue' | 'purple' | 'white' | 'black'
+
+export const TAGS: Record<Tag, Words> = {
+  sweet: { zh: '甜美', en: 'Sweet' },
+  elegant: { zh: '优雅', en: 'Elegant' },
+  classical: { zh: '古典', en: 'Classical' },
+  dreamy: { zh: '梦幻', en: 'Dreamy' },
+  romantic: { zh: '浪漫', en: 'Romantic' },
+  regal: { zh: '华贵', en: 'Regal' },
+  fresh: { zh: '清新', en: 'Fresh' },
+  mystic: { zh: '神秘', en: 'Mystic' },
+}
+
+export interface Style { tags: Partial<Record<Tag, 1 | 2 | 3>>; hue: Hue | null }
+const s = (hue: Hue | null, tags: Style['tags']): Style => ({ hue, tags })
+
+const STYLE: Record<string, Style> = {
+  hair_raven: s('black', { elegant: 3, classical: 2, mystic: 1 }),
+  hair_silver: s('white', { mystic: 3, dreamy: 2, elegant: 2 }),
+  hair_rose: s('pink', { romantic: 3, sweet: 2 }),
+  hair_honey: s('gold', { fresh: 3, sweet: 2 }),
+  hair_updo: s('black', { classical: 3, regal: 2 }),
+  hair_violet: s('purple', { mystic: 2, regal: 2, romantic: 2 }),
+  hair_lilac: s('purple', { dreamy: 3, sweet: 2, fresh: 2 }),
+
+  dress_peony: s('pink', { romantic: 3, dreamy: 2 }),
+  dress_phoenix: s('red', { classical: 3, regal: 3 }),
+  dress_midnight: s('blue', { mystic: 3, elegant: 2 }),
+  dress_jade: s('green', { classical: 3, fresh: 2 }),
+  dress_lavender: s('purple', { dreamy: 3, romantic: 2, mystic: 1 }),
+  dress_swan: s('white', { elegant: 3, dreamy: 1 }),
+  dress_gold: s('gold', { regal: 3, elegant: 2, romantic: 1 }),
+  dress_tea: s('white', { sweet: 3, fresh: 3 }),
+
+  shoes_glass: s('white', { elegant: 3, dreamy: 2 }),
+  shoes_rose: s('pink', { romantic: 3, sweet: 3 }),
+  shoes_phoenix: s('red', { classical: 3, regal: 1 }),
+  shoes_midnight: s('blue', { mystic: 3, dreamy: 1 }),
+  shoes_gold: s('gold', { regal: 2, fresh: 3 }),
+
+  makeup_natural: s(null, { fresh: 3, sweet: 2, elegant: 1 }),
+  makeup_teal: s('green', { dreamy: 2, mystic: 2, fresh: 2 }),
+  makeup_violet: s('purple', { dreamy: 3, mystic: 2, romantic: 1 }),
+  makeup_red: s('red', { regal: 3, romantic: 3, classical: 2 }),
+
+  acc_tiara: s('white', { regal: 3, elegant: 3 }),
+  acc_phoenixpin: s('gold', { classical: 3, regal: 3 }),
+  acc_garland: s('pink', { fresh: 3, sweet: 2, romantic: 1 }),
+  acc_butterfly: s('blue', { dreamy: 3, mystic: 2 }),
+  acc_pearlear: s('white', { elegant: 3, sweet: 1 }),
+  acc_jadeear: s('green', { classical: 3, fresh: 2 }),
+  acc_sapphire: s('blue', { elegant: 2, mystic: 2, regal: 2 }),
+  acc_choker: s('pink', { romantic: 3, sweet: 2 }),
+  acc_fan: s('blue', { classical: 3, mystic: 2 }),
+  acc_lantern: s('gold', { romantic: 2, classical: 2, dreamy: 1 }),
+  acc_wings: s('blue', { dreamy: 3, sweet: 1 }),
+}
+
+/** Letter clips come in three finishes, repeating through the alphabet the same way they were drawn. */
+const CLIP: [Style['tags'], (Hue | null)][] = [[{ romantic: 2, sweet: 2 }, null], [{ elegant: 3, fresh: 1 }, 'white'], [{ regal: 2, mystic: 1 }, 'gold']]
+const GEM: Hue[] = ['pink', 'blue', 'purple', 'green', 'red', 'blue', 'gold']
+const clip = (id: string): Style => {
+  const i = id.charCodeAt(5) - 97
+  const [tags, hue] = CLIP[i % 3]
+  return { tags, hue: hue ?? GEM[i % 7] }
+}
+
+export const styleOf = (id: string): Style => STYLE[id] ?? (id.startsWith('clip_') ? clip(id) : { tags: {}, hue: null })
+/** The one or two words shown on a card, strongest first. */
+export const tagsOf = (id: string): Tag[] =>
+  (Object.entries(styleOf(id).tags) as [Tag, number][]).filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([t]) => t)
+
+/** The first tag leads, the second supports it. */
+export type Theme = [lead: Tag, second: Tag]
+export const affinity = (id: string, [a, b]: Theme) => {
+  const t = styleOf(id).tags
+  return Math.min(1, ((t[a] ?? 0) + 0.8 * (t[b] ?? 0)) / 2.8)
+}
+
+/** One thing a stage asks for, checked live while she gets dressed. */
+export interface Rule { label: Words; ok: (o: Outfit) => boolean }
+
+export type Grade = 'S' | 'A' | 'B' | 'C'
+export const PASS = 60
+export const gradeOf = (n: number): Grade => (n >= 90 ? 'S' : n >= 76 ? 'A' : n >= PASS ? 'B' : 'C')
+
+export type Part = 'style' | 'rules' | 'colour' | 'extras'
+export const MAX: Record<Part, number> = { style: 50, rules: 24, colour: 14, extras: 12 }
+export interface Score { total: number; grade: Grade; parts: Record<Part, number>; tip: Tip }
+/** What to change first; the words live in i18n. */
+export type Tip = { kind: 'perfect' | 'rule' | 'many' | 'extras' | 'colour' | 'bare' } | { kind: 'piece'; slot: Slot }
+
+const CORE: [Slot, number][] = [['dress', 0.42], ['hair', 0.22], ['makeup', 0.2], ['shoes', 0.16]]
+export const EXTRAS: Slot[] = ['head', 'clip', 'ears', 'neck', 'hand', 'back']
+const LOUD: Hue[] = ['green', 'blue', 'purple']
+
+export const extrasOf = (o: Outfit) => EXTRAS.flatMap((x) => o[x] ?? [])
+export const huesOf = (o: Outfit) => new Set(Object.values(o).flatMap((id) => (id && styleOf(id).hue) || []))
+
+export function score(o: Outfit, theme: Theme, rules: Rule[]): Score {
+  const fit = CORE.map(([slot, w]) => ({ slot, w, v: o[slot] ? affinity(o[slot], theme) : 0 }))
+  const style = Math.round(MAX.style * fit.reduce((n, f) => n + f.w * f.v, 0))
+  const kept = rules.filter((r) => r.ok(o)).length
+  const asked = Math.round((MAX.rules * kept) / Math.max(rules.length, 1))
+
+  // Up to two colours besides black and white always work; every further one costs, and red refuses cold company.
+  const hues = [...huesOf(o)].filter((h) => h !== 'white' && h !== 'black')
+  const clash = hues.includes('red') && hues.some((h) => LOUD.includes(h))
+  const colour = Math.max(0, [14, 14, 14, 10, 6, 2, 0, 0, 0][hues.length] - (clash ? 5 : 0))
+
+  // One to three extras that suit the theme. More of them count against her, however fine they are.
+  const worn = extrasOf(o)
+  const suits = worn.reduce((n, id) => n + affinity(id, theme), 0) / Math.max(worn.length, 1)
+  const extras = Math.max(0, Math.round(worn.length ? MAX.extras * (0.3 + 0.7 * suits) - Math.max(0, worn.length - 3) * 5 : 4))
+
+  const parts = { style, rules: asked, colour, extras }
+  const total = Math.min(100, style + asked + colour + extras)
+  const weak = [...fit].sort((a, b) => b.w * (1 - b.v) - a.w * (1 - a.v))[0]
+  const lost: [number, Tip][] = [
+    [MAX.rules - asked, { kind: 'rule' }],
+    [50 * weak.w * (1 - weak.v), { kind: 'piece', slot: weak.slot }],
+    [MAX.colour - colour, { kind: 'colour' }],
+    [MAX.extras - extras, { kind: worn.length > 3 ? 'many' : worn.length ? 'extras' : 'bare' }],
+  ]
+  lost.sort((a, b) => b[0] - a[0])
+  return { total, grade: gradeOf(total), parts, tip: lost[0][0] >= 3 ? lost[0][1] : { kind: 'perfect' } }
+}

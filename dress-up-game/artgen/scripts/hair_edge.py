@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import cut, designs as D, make_masks as M
 from masks import poly, ROOT
 CORE = [(385,211),(454,211),(457,236),(447,260),(421,280),(396,260),(382,236)]
-KEYS = "raven silver rose honey updo lilac".split()
+KEYS = sys.argv[1:] or "raven silver rose honey updo lilac".split()
 ring = poly([[(352,150),(488,150),(492,250),(470,292),(368,292),(348,250)]], [CORE, M.NECK], blur=3)
 ring.save(ROOT / "masks/hair_edge.png")
 base = np.asarray(Image.open(ROOT / "out/base/c.png").convert("RGB")).astype("f4") / 255
@@ -28,4 +28,4 @@ for k in KEYS:
     jobs.append(dict(id=f"hair/{k}3", prompt=D.WHO + D.HAIR[k] + ", strapless white short slip dress, bare shoulders, grey background" + D.END,
                      neg="hat, hair ornament, jewelry, earrings, " + D.NEG, w=832, h=1216, seed=11, steps=30, cfg=5.0,
                      init=f"out/hair_edge_{k}.png", mask="masks/hair_edge.png", strength=0.58))
-(ROOT / "jobs/hair_edge.json").write_text(json.dumps(jobs, indent=1), encoding="utf-8")
+(ROOT / ("jobs/hair_edge_%s.json" % KEYS[0] if sys.argv[1:] else "jobs/hair_edge.json")).write_text(json.dumps(jobs, indent=1), encoding="utf-8")

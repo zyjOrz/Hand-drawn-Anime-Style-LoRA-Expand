@@ -16,6 +16,9 @@ interface Node {
   sweep?: Sweep
 }
 
+/** The same picture in another place is another layer: a hair clip moves when the hairstyle changes. */
+const key = (d: LayerDef) => `${d.src}@${d.x},${d.y}`
+
 const cache = new Map<string, Promise<HTMLImageElement>>()
 export function loadImage(src: string): Promise<HTMLImageElement> {
   let p = cache.get(src)
@@ -54,7 +57,12 @@ export class Compositor {
     canvas.width = width
     canvas.height = height
     this.ctx = canvas.getContext('2d')!
+    // Phones may drop the picture while the game is in the background; paint it again on the way back.
+    canvas.addEventListener('contextrestored', this.repaint)
+    document.addEventListener('visibilitychange', this.repaint)
   }
+
+  private repaint = () => { if (!document.hidden) this.draw(performance.now()) }
 
   async setLayers(defs: LayerDef[], animate: boolean) {
     const ticket = ++this.ticket
@@ -64,10 +72,10 @@ export class Compositor {
     if (ticket !== this.ticket) return
 
     const live = this.nodes.filter((n) => n.state !== 'out')
-    const next = new Map(visible.map((d, i) => [d.src, { def: d, img: imgs[i] }]))
-    const have = new Set(live.map((n) => n.def.src))
-    const leaving = live.filter((n) => !next.has(n.def.src))
-    const entering = [...next.values()].filter((n) => !have.has(n.def.src))
+    const next = new Map(visible.map((d, i) => [key(d), { def: d, img: imgs[i] }]))
+    const have = new Set(live.map((n) => key(n.def)))
+    const leaving = live.filter((n) => !next.has(key(n.def)))
+    const entering = [...next.values()].filter((n) => !have.has(key(n.def)))
     if (!leaving.length && !entering.length) return
 
     if (!animate || document.hidden) {
@@ -166,5 +174,7 @@ export class Compositor {
   destroy() {
     cancelAnimationFrame(this.raf)
     this.ticket++
+    this.canvas.removeEventListener('contextrestored', this.repaint)
+    document.removeEventListener('visibilitychange', this.repaint)
   }
 }

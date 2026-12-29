@@ -8,7 +8,7 @@ const MAX_LOOKS = 12
 interface Saved { outfit: Outfit; scene: string; looks: Look[] }
 const clean = (o: Outfit): Outfit => {
   const out = Object.fromEntries(Object.entries(o).filter(([s, id]) => id && ITEM.get(id)?.slot === s)) as Outfit
-  return out.hair ? out : { ...out, hair: DEFAULT_OUTFIT.hair }
+  return { ...out, hair: out.hair ?? DEFAULT_OUTFIT.hair, makeup: out.makeup ?? DEFAULT_OUTFIT.makeup }
 }
 function load(): Saved {
   const base: Saved = { outfit: clean(DEFAULT_OUTFIT), scene: SCENES[0]?.id ?? '', looks: [] }
@@ -55,12 +55,12 @@ export function useWardrobe() {
     setState((s) => {
       const of = (slot: Slot) => ITEMS.filter((i) => i.slot === slot)
       const outfit: Outfit = {}
-      for (const slot of ['hair', 'dress', 'shoes'] as const) {
+      for (const slot of ['hair', 'makeup', 'dress', 'shoes'] as const) {
         // Never land on the same main piece twice in a row.
         const pool = of(slot).filter((i) => i.id !== s.outfit[slot])
         outfit[slot] = pick(pool.length ? pool : of(slot))?.id
       }
-      const odds: [Slot, number][] = [['head', 0.8], ['ears', 0.75], ['neck', 0.6], ['hand', 0.45], ['back', 0.22]]
+      const odds: [Slot, number][] = [['head', 0.8], ['ears', 0.75], ['neck', 0.6], ['hand', 0.45], ['back', 0.22], ['clip', 0.25]]
       for (const [slot, p] of odds) if (of(slot).length && Math.random() < p) outfit[slot] = pick(of(slot)).id
       return { ...s, outfit: clean(outfit) }
     })

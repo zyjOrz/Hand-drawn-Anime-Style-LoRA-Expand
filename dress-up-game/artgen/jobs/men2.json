@@ -1,0 +1,42 @@
+[
+ {
+  "id": "men/yun21",
+  "prompt": "1boy, solo, adult man, handsome, bishounen, slender face, looking at viewer, gentle smile, detailed eyes, portrait, head and shoulders, face focus, straight-on, (black hair:1.3), very long straight black hair, half up hair, silver hair pin, soft dark grey eyes, kind eyes, dark blue hanfu with silver embroidery, high collar, blurred blue night sky and paper lanterns background, delicate lineart, painterly shading, soft front lighting, bright face, game character illustration",
+  "neg": "white hair, grey hair, silver hair, blonde hair, glowing eyes, backlighting, dark face, shadow over face, makeup, eyeshadow, evil smile, 1girl, woman, breasts, child, shota, beard, muscular, chibi, nsfw, bare shoulders, hat, multiple views, text, watermark, signature, frame, border, two heads, hands, ",
+  "w": 832,
+  "h": 960,
+  "seed": 21,
+  "steps": 26,
+  "cfg": 5.0
+ },
+ {
+  "id": "men/julian21",
+  "prompt": "1boy, solo, adult man, handsome, bishounen, slender face, looking at viewer, gentle smile, detailed eyes, portrait, head and shoulders, face focus, straight-on, short light blonde hair, side swept bangs, soft violet eyes, kind eyes, black tailcoat, white cravat, pink rose boutonniere, blurred bright cream ballroom with tall windows background, soft morning light, delicate lineart, painterly shading, soft front lighting, bright face, game character illustration",
+  "neg": "glowing eyes, backlighting, dark face, shadow over face, makeup, eyeshadow, evil smile, 1girl, woman, breasts, child, shota, beard, muscular, chibi, nsfw, bare shoulders, hat, multiple views, text, watermark, signature, frame, border, two heads, hands, ",
+  "w": 832,
+  "h": 960,
+  "seed": 21,
+  "steps": 26,
+  "cfg": 5.0
+ },
+ {
+  "id": "men/yun33",
+  "prompt": "1boy, solo, adult man, handsome, bishounen, slender face, looking at viewer, gentle smile, detailed eyes, portrait, head and shoulders, face focus, straight-on, (black hair:1.3), very long straight black hair, half up hair, silver hair pin, soft dark grey eyes, kind eyes, dark blue hanfu with silver embroidery, high collar, blurred blue night sky and paper lanterns background, delicate lineart, painterly shading, soft front lighting, bright face, game character illustration",
+  "neg": "white hair, grey hair, silver hair, blonde hair, glowing eyes, backlighting, dark face, shadow over face, makeup, eyeshadow, evil smile, 1girl, woman, breasts, child, shota, beard, muscular, chibi, nsfw, bare shoulders, hat, multiple views, text, watermark, signature, frame, border, two heads, hands, ",
+  "w": 832,
+  "h": 960,
+  "seed": 33,
+  "steps": 26,
+  "cfg": 5.0
+ },
+ {
+  "id": "men/julian33",
+  "prompt": "1boy, solo, adult man, handsome, bishounen, slender face, looking at viewer, gentle smile, detailed eyes, portrait, head and shoulders, face focus, straight-on, short light blonde hair, side swept bangs, soft violet eyes, kind eyes, black tailcoat, white cravat, pink rose boutonniere, blurred bright cream ballroom with tall windows background, soft morning light, delicate lineart, painterly shading, soft front lighting, bright face, game character illustration",
+  "neg": "glowing eyes, backlighting, dark face, shadow over face, makeup, eyeshadow, evil smile, 1girl, woman, breasts, child, shota, beard, muscular, chibi, nsfw, bare shoulders, hat, multiple views, text, watermark, signature, frame, border, two heads, hands, ",
+  "w": 832,
+  "h": 960,
+  "seed": 33,
+  "steps": 26,
+  "cfg": 5.0
+ }
+]

@@ -22,6 +22,7 @@ HAIR = {
     "rose": "long hair, rose pink hair, voluminous curly hair, ringlets, side-swept bangs, big hair",
     "honey": "long honey blonde hair, single braid over shoulder, side braid, loose strands, curtain bangs, ribbon in braid",
     "updo": "black hair, chinese court hairstyle, hair loops, high bun, hair rings, two long side locks, parted bangs, elegant updo",
+    "violet": "purple hair, violet hair, high ponytail, very long ponytail, long flowing wavy ponytail falling behind one shoulder, hair tied up high, side-swept bangs, thin sidelocks, glossy hair, shiny strands, elegant",
     "lilac": "short lilac purple hair, bob cut, airy bangs, inward curls, short hair, soft waves",
 }
 SHOES = {

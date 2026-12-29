@@ -1,0 +1,15 @@
+[
+ {
+  "id": "hi/hair_violet",
+  "mode": "tile",
+  "init": "out/hair/violet3.png",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, purple hair, violet hair, high ponytail, very long ponytail, long flowing wavy ponytail falling behind one shoulder, hair tied up high, side-swept bangs, thin sidelocks, glossy hair, shiny strands, elegant, strapless white short slip dress, bare shoulders, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "hat, hair ornament, jewelry, earrings, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "scale": 1.5,
+  "tile": 1024,
+  "strength": 0.28,
+  "seed": 7,
+  "steps": 26,
+  "cfg": 4.5
+ }
+]

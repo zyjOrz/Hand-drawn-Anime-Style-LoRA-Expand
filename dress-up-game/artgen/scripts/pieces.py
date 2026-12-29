@@ -368,6 +368,18 @@ def cut_hair(cfg, key, c, layer):
     b = base(cfg)
     src = pic(cfg, c["src"])
     a = cut.matte(src, c.get("t_lo", 6.5))
+    if c.get("key"):  # a tail that swings away from her encloses pieces of backdrop: take that colour out everywhere
+        lo, hi = c["key"]
+        raw = np.asarray(src).astype("f4") / 255
+        bg_ = np.median(raw[:12].reshape(-1, 3), 0)
+        lr = cut.lab(raw)
+        k_ = np.clip((np.linalg.norm(lr - cut.lab(bg_[None, None])[0, 0], axis=-1) - lo) / (hi - lo), 0, 1)
+        if c.get("violet"):  # fine violet strands: how violet a pixel is tells how much of it is hair
+            off_ = cv2.dilate((b["rgba"][..., 3] > 0.5).astype("u1"), disk(3)) == 0
+            v_ = np.clip((lr[..., 1] - lr[..., 2] - c["violet"][0]) / (c["violet"][1] - c["violet"][0]), 0, 1)
+            k_ = np.where(off_ & (lr[..., 0] < 82), np.minimum(k_, v_), k_)
+        a[..., :3] = np.where((k_ < 1)[..., None], np.clip((raw - bg_ * (1 - k_[..., None])) / np.maximum(k_[..., None], .25), 0, 1), a[..., :3])
+        a[..., 3] = np.minimum(a[..., 3], k_)
     for q in c.get("solid", []):  # traced locks whose rim is too close to the backdrop for the colour key
         a[..., 3] = np.maximum(a[..., 3], cv2.GaussianBlur((np.asarray(poly([q], blur=0).resize(src.size, Image.BICUBIC)) > 127).astype("f4"), (0, 0), 1.0))
     z = own_zone(cfg, "hair", key)
@@ -387,7 +399,7 @@ def cut_hair(cfg, key, c, layer):
         hole |= band & (out_of < c.get("near", 7)) & (yy0 > c.get("near_y", 209)) & (yy0 < 235)
         hole |= band & (out_of < 16) & (cut.skin_dist(a[..., :3], b["model"]) < 2.2)
         hole = cv2.dilate(hole.astype("u1"), disk(3)) > 0
-        hole &= band
+        hole &= band & (out_of < c.get("reach", 999))
         good = (a[..., 3] > 0.9) & ~hole & (out_of > 1.2)
         sl, sr = c.get("comb", (0, 0))
         a[..., :3] = comb(a[..., :3], hole, good, np.where(xx0 < 420, sl, sr).astype("f4"))
@@ -503,8 +515,8 @@ def cut_hair(cfg, key, c, layer):
     hair_px = a[..., 3] > 0.6
     to_hair = cv2.distanceTransform((~hair_px).astype("u1"), cv2.DIST_L2, 5)
     to_body = cv2.distanceTransform((~ab).astype("u1"), cv2.DIST_L2, 5)
-    seam = bool(c.get("seam")) & ~inner & (yy > 225) & (to_hair < (18 if c.get("rim_skin") else 11)) & (to_body < (20 if c.get("rim_skin") else 11))  # the thin gap left between painted hair and the figure
-    if c.get("seam") is not False:
+    seam = bool(c.get("seam")) & ~inner & (yy > c.get("seam_from", 225)) & (to_hair < (18 if c.get("rim_skin") else 11)) & (to_body < (20 if c.get("rim_skin") else 11))  # the thin gap left between painted hair and the figure
+    if c.get("seam") is not False and not c.get("seam_from"):
         seam |= (to_hair < 7) & (to_body < 7) & (yy > 225) & (yy < 300) & ~hair_px & ~ab
     skull = zone(cfg, "skull") > 0.5
     nape = zone(cfg, "nape") > 0.5

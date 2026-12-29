@@ -28,6 +28,11 @@ def braid():
         t = i / 10; x, y = int(488 + 16 * np.sin(t * 2.6)), int(285 + 330 * t); r = int(27 - 11 * t)
         e = np.zeros((H, W), "u1"); cv2.ellipse(e, (x, y), (r, 23), 24 if i % 2 else -24, 0, 360, 255, -1); im = np.maximum(im, e / 255. * (0.82 if i % 2 else 1))
     return im
+# a high ponytail: it rises from the knot, turns over and falls behind her left shoulder
+TAIL = [(424,122),(420,92),(436,58),(474,40),(522,48),(572,84),(612,146),(640,230),(664,330),(684,440),(690,550),(676,660),(640,770),(596,850),(604,770),(584,820),(590,720),(566,640),(572,540),(560,440),(552,340),(536,260),(512,190),(484,140),(456,128)]
+KNOT = [(418,134),(424,104),(446,92),(470,100),(476,126),(456,142)]
+LOCKS_L = [(346,176),(362,206),(364,262),(360,318),(352,352),(346,318),(346,240)]
+LOCKS_R = [(496,176),(480,206),(478,262),(482,318),(490,352),(496,318),(496,240)]
 S = {  # colour, behind-the-body shapes, in-front shapes, extra coverage maps
     "raven": ((52,42,52), [LONG], [BANGS, LOCK, mir(LOCK)], []),
     "silver": ((208,209,226), [SLIM], [SWEEP, LOCK, mir(LOCK)], []),
@@ -35,9 +40,12 @@ S = {  # colour, behind-the-body shapes, in-front shapes, extra coverage maps
     "honey": ((222,182,118), [], [SWEEP], [braid]),
     "updo": ((46,38,48), [], [SWEEP, [(345,180),(362,215),(362,380),(352,540),(338,540),(340,320)], [(497,180),(480,215),(480,380),(490,540),(504,540),(502,320)], ("ellipse",372,92,470,150)],
              [lambda: ring(385,78,25,46,17), lambda: ring(457,78,25,46,17), lambda: ring(421,64,20,46,15)]),
+    "violet": ((112,80,162), [TAIL], [SWEEP, LOCKS_L, LOCKS_R, KNOT], []),
     "lilac": ((184,158,216), [[(336,150),(421,100),(506,150),(520,236),(508,308),(334,308),(322,236)]], [BANGS, [(338,170),(366,206),(370,262),(362,306),(334,304),(326,236)], [(504,170),(476,206),(472,262),(480,306),(508,304),(516,236)]], []),
 }
 for k, (col, back, front, extra) in S.items():
+    if sys.argv[1:] and k not in sys.argv[1:]:
+        continue
     f = np.maximum.reduce([M(front, 0), scalp.astype("f4")] + [e() for e in extra])
     b = (M(back, 0) if back else np.zeros((H, W), "f4")) * (alpha < .5)
     m = cv2.GaussianBlur(np.maximum(f, b), (0, 0), 1.6)

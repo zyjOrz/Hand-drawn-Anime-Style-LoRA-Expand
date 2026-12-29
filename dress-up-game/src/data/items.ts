@@ -2,8 +2,8 @@ import type { LayerDef } from '../engine/types'
 import { TEXT, type Lang, type Words } from '../i18n'
 import manifest from './manifest.json'
 
-export type Slot = 'back' | 'hair' | 'dress' | 'shoes' | 'head' | 'ears' | 'neck' | 'hand'
-export type Category = 'hair' | 'dress' | 'shoes' | 'accessory' | 'scene'
+export type Slot = 'back' | 'hair' | 'makeup' | 'dress' | 'shoes' | 'head' | 'clip' | 'ears' | 'neck' | 'hand'
+export type Category = 'hair' | 'makeup' | 'dress' | 'shoes' | 'accessory' | 'scene'
 
 export interface Item {
   id: string
@@ -39,7 +39,13 @@ const ROWS: Row[] = [
   ['hair_rose', 'hair', 4, ['蔷薇卷语', '发卷里还留着花园的香气。'], ['Rose Ringlets', 'The scent of the garden still lingers in the curls.']],
   ['hair_honey', 'hair', 3, ['蜜糖麻花', '慢悠悠的午后，慢悠悠地编。'], ['Honey Braid', 'A slow afternoon, slowly braided.']],
   ['hair_updo', 'hair', 5, ['凌云宫髻', '高高绾起，赴一场宫宴。'], ['Court Updo', 'Pinned up high for an evening at the palace.']],
+  ['hair_violet', 'hair', 5, ['流霞高马尾', '她一转身，整片晚霞都跟着转。'], ['Violet Comet', 'When she turns, the whole sunset turns with her.']],
   ['hair_lilac', 'hair', 3, ['丁香短歌', '像雨停之后那一小时，轻轻的。'], ['Lilac Bob', 'Light as the hour after rain.']],
+
+  ['makeup_natural', 'makeup', 3, ['原版·琥珀', '一双映着烛光的琥珀色眼睛，本来的样子就很好。'], ['Original Amber', 'Amber eyes that catch the candlelight, just as she is.']],
+  ['makeup_teal', 'makeup', 4, ['碧海蓝绿', '蓝绿色的眼睛，配蜜桃腮红和珊瑚唇。'], ['Lagoon Teal', 'Blue-green eyes with peach blush and coral lips.']],
+  ['makeup_violet', 'makeup', 4, ['紫夜星眸', '紫色的眼睛，配薄藕眼影和莓果唇。'], ['Violet Nightfall', 'Violet eyes with lilac shadow and berry lips.']],
+  ['makeup_red', 'makeup', 4, ['绯红蔷薇', '红色的眼睛，配玫瑰眼影和正红唇。'], ['Scarlet Rose', 'Red eyes with rose shadow and true red lips.']],
 
   ['dress_peony', 'dress', 5, ['晓色牡丹', '四十层薄纱，染成日出的颜色。'], ['Dawn Peony', 'Forty layers of gauze, dyed the color of sunrise.']],
   ['dress_phoenix', 'dress', 5, ['朱阙凤鸣', '金线绣羽，每一步都有回响。'], ['Phoenix Song', 'Feathers in gold thread that echo as she walks.']],
@@ -69,6 +75,16 @@ const ROWS: Row[] = [
   ['acc_wings', 'back', 5, ['流光蝶翼', '向一位好心的精灵借来的。'], ['Fairy Wings', 'Borrowed from a kind fairy.']],
 ]
 
+const FINISH: [zh: string, en: string][] = [
+  ['切面水晶里，藏着一个名字。', 'Cut crystal, with a name hidden inside.'],
+  ['珍珠母贝磨成的字，温温润润的。', 'Mother-of-pearl, polished until it glows.'],
+  ['金子做的字，沿着笔画嵌满宝石。', 'A gold letter with gems set along every stroke.'],
+]
+for (let i = 0; i < 26; i++) {
+  const c = String.fromCharCode(97 + i), C = c.toUpperCase()
+  ROWS.push([`clip_${c}`, 'clip', 3, [`${C} 字发卡`, FINISH[i % 3][0]], [`Letter ${C}`, FINISH[i % 3][1]]])
+}
+
 export const ITEMS: Item[] = ROWS.flatMap(([id, slot, stars, zh, en]) => {
   const art = m.items[id]
   return art ? [{ id, slot, name: { zh: zh[0], en: en[0] }, note: { zh: zh[1], en: en[1] }, stars, layers: placed(art.layers), thumb: at(art.thumb) }] : []
@@ -82,18 +98,27 @@ const SCENE_NAMES: [id: string, name: Words][] = [
 ]
 export const SCENES: Scene[] = SCENE_NAMES.flatMap(([id, name]) => (m.scenes[id] ? [{ id, name, src: at(m.scenes[id].src), thumb: at(m.scenes[id].thumb) }] : []))
 
-export const categoryOf = (slot: Slot): Category => (slot === 'hair' || slot === 'dress' || slot === 'shoes' ? slot : 'accessory')
+export const categoryOf = (slot: Slot): Category => (slot === 'hair' || slot === 'makeup' || slot === 'dress' || slot === 'shoes' ? slot : 'accessory')
 
-export const CATEGORIES: Category[] = ['dress', 'hair', 'shoes', 'accessory', 'scene']
-export const ACCESSORY_SLOTS = ['head', 'ears', 'neck', 'hand', 'back'] as const
+export const CATEGORIES: Category[] = ['dress', 'hair', 'makeup', 'shoes', 'accessory', 'scene']
+export const ACCESSORY_SLOTS = ['head', 'clip', 'ears', 'neck', 'hand', 'back'] as const
 
 /** A look is named after its dress, or after the hair when no dress is worn. */
 export const nameOf = (o: Outfit, lang: Lang) => (ITEM.get(o.dress ?? '') ?? ITEM.get(o.hair ?? ''))?.name[lang] ?? TEXT[lang].untitled
 
-export const DEFAULT_OUTFIT: Outfit = { hair: 'hair_raven', dress: 'dress_peony', shoes: 'shoes_glass', ears: 'acc_pearlear' }
-/** Hair is always worn; everything else can be taken off. */
-export const REQUIRED: Slot[] = ['hair']
+export const DEFAULT_OUTFIT: Outfit = { hair: 'hair_raven', makeup: 'makeup_natural', dress: 'dress_peony', shoes: 'shoes_glass', ears: 'acc_pearlear' }
+/** Hair and a face are always worn; everything else can be taken off. */
+export const REQUIRED: Slot[] = ['hair', 'makeup']
+
+/** Where a letter clip sits on each hairstyle: the middle of the clip, in figure pixels. */
+const CLIP_AT: Record<string, [x: number, y: number]> = {
+  hair_raven: [548, 268], hair_silver: [558, 266], hair_rose: [556, 262], hair_honey: [566, 262], hair_updo: [560, 262], hair_lilac: [556, 266], hair_violet: [566, 262],
+}
 
 export function layersFor(outfit: Outfit): LayerDef[] {
-  return [...BODY, ...Object.values(outfit).flatMap((id) => (id && ITEM.get(id)?.layers) || [])]
+  const [cx, cy] = CLIP_AT[outfit.hair ?? ''] ?? CLIP_AT.hair_raven
+  return [...BODY, ...Object.values(outfit).flatMap((id) => {
+    const layers = (id && ITEM.get(id)?.layers) || []
+    return id === outfit.clip ? layers.map((l) => ({ ...l, x: cx - l.w / 2, y: cy - l.h / 2 })) : layers
+  })]
 }

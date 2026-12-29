@@ -222,7 +222,7 @@ def one(k):
     (WEB / "thumbs").mkdir(parents=True, exist_ok=True)
     if kind == "hair":  # hair is shown worn: a small portrait that melts away below the shoulders
         art = np.asarray(portrait(layers)).astype("f4") / 255
-        c = dict(c, thumb=[262, 62 if k != "hair_updo" else 34, 580, 352])
+        c = dict(c, thumb=[262, 62 if k not in ("hair_updo", "hair_violet") else 34, 580, 352])
     thumb(art, WEB / f"thumbs/{k}.png", c.get("thumb"))
     return dict(layers=layers, thumb=f"/assets/thumbs/{k}.png")
 
