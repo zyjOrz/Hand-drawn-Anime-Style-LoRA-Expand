@@ -1,3 +1,4 @@
+import { text } from '../i18n'
 import { loadImage } from './Compositor'
 
 const W = 1080
@@ -37,16 +38,18 @@ export async function takePhoto(figure: HTMLCanvasElement, sceneSrc: string, cap
   c.strokeRect(34, 34, W - 68, H - 68)
   c.lineWidth = 1
   c.strokeRect(46, 46, W - 92, H - 92)
+  const t = text(), css = getComputedStyle(document.documentElement)
+  const big = `${css.getPropertyValue('--display-w')} 66px ${css.getPropertyValue('--display')}`, small = "500 32px 'Noto Serif SC', serif"
   // The font is split into character ranges, so ask for exactly these glyphs.
-  await Promise.all([document.fonts.load("66px 'ZCOOL XiaoWei'", caption), document.fonts.load("500 32px 'Noto Serif SC'", '月下衣坊')]).catch(() => {})
+  await Promise.all([document.fonts.load(big, caption), document.fonts.load(small, t.title)]).catch(() => {})
   c.textAlign = 'center'
   c.fillStyle = '#fff6e6'
-  c.font = "66px 'ZCOOL XiaoWei', 'Noto Serif SC', serif"
+  c.font = big
   c.fillText(caption, W / 2, H - 128, W - 160)
   c.fillStyle = 'rgba(247,226,186,.92)'
-  c.font = "500 32px 'Noto Serif SC', serif"
-  c.fillText('月下衣坊', W / 2, H - 78)
-  return new Promise((res, rej) => el.toBlob((b) => (b ? res(b) : rej(new Error('照片生成失败，请再试一次'))), 'image/png'))
+  c.font = small
+  c.fillText(t.title, W / 2, H - 78)
+  return new Promise((res, rej) => el.toBlob((b) => (b ? res(b) : rej(new Error(t.photoFailed))), 'image/png'))
 }
 
 export function lookThumb(figure: HTMLCanvasElement): string {

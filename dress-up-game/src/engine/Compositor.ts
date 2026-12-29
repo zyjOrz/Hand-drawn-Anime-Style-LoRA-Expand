@@ -1,3 +1,4 @@
+import { text } from '../i18n'
 import type { LayerDef } from './types'
 
 const SWEEP_MS = 760
@@ -25,7 +26,7 @@ export function loadImage(src: string): Promise<HTMLImageElement> {
       img.onload = () => resolve(img)
       img.onerror = () => {
         cache.delete(src)
-        reject(new Error('有一件服饰没能加载，请检查网络后重试'))
+        reject(new Error(text().loadFailed))
       }
       img.src = src
     })

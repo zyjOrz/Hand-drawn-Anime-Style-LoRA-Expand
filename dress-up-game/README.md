@@ -1,3 +1,3 @@
-# 月下衣坊
+# 月下衣坊 · Moonlit Silks
 
-在线玩：https://yuexiayifang.github.io/
+在线玩 · Play: https://yuexiayifang.github.io/

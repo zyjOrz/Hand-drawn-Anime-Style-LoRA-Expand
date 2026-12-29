@@ -2,10 +2,12 @@ import { useEffect, useImperativeHandle, useRef, type Ref } from 'react'
 import { Compositor } from '../engine/Compositor'
 import { Fx } from '../engine/fx'
 import { FIGURE, layersFor, type Outfit } from '../data/items'
+import { useText } from '../i18n'
 
 export interface StageHandle { snapshot: () => HTMLCanvasElement | null; celebrate: () => void }
 
 export function Stage({ outfit, handle, onReady, onError }: { outfit: Outfit; handle: Ref<StageHandle>; onReady: () => void; onError: (m: string) => void }) {
+  const t = useText()
   const figure = useRef<HTMLCanvasElement>(null)
   const overlay = useRef<HTMLCanvasElement>(null)
   const comp = useRef<Compositor>(null)
@@ -63,7 +65,7 @@ export function Stage({ outfit, handle, onReady, onError }: { outfit: Outfit; ha
   return (
     <>
       <div className="figure">
-        <canvas ref={figure} role="img" aria-label="当前穿搭的人物" />
+        <canvas ref={figure} role="img" aria-label={t.figure} />
       </div>
       <canvas ref={overlay} className="fx" aria-hidden="true" />
     </>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ComponentType, type PointerEvent } from 'react'
 import { ACCESSORY_SLOTS, CATEGORIES, ITEMS, SCENES, categoryOf, type Category, type Outfit, type Slot } from '../data/items'
+import { useLang, useText } from '../i18n'
 import { IconAccessory, IconChevron, IconDress, IconHair, IconScene, IconShoes } from './icons'
 
 const ICON: Record<Category, ComponentType> = { hair: IconHair, dress: IconDress, shoes: IconShoes, accessory: IconAccessory, scene: IconScene }
@@ -14,6 +15,8 @@ interface Props {
 }
 
 export function Wardrobe({ outfit, scene, open, onOpen, onItem, onScene }: Props) {
+  const t = useText()
+  const lang = useLang()
   const [cat, setCat] = useState<Category>('dress')
   const [slot, setSlot] = useState<Slot | 'all'>('all')
   const drag = useRef<{ y: number; moved: boolean } | null>(null)
@@ -51,28 +54,28 @@ export function Wardrobe({ outfit, scene, open, onOpen, onItem, onScene }: Props
   }
 
   return (
-    <section className={`wardrobe ${open ? 'is-open' : ''}`} aria-label="衣柜">
-      <button className="handle" aria-expanded={open} aria-label={open ? '收起衣柜' : '展开衣柜'}
+    <section className={`wardrobe ${open ? 'is-open' : ''}`} aria-label={t.wardrobe}>
+      <button className="handle" aria-expanded={open} aria-label={open ? t.closeWardrobe : t.openWardrobe}
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => (drag.current = null)}
         onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onOpen(!open))}>
-        <span className="handle-title">衣柜</span>
+        <span className="handle-title">{t.wardrobe}</span>
         <IconChevron />
       </button>
-      <div className="tabs" role="tablist" aria-label="服饰分类">
-        {CATEGORIES.map(({ id, label }) => {
+      <div className="tabs" role="tablist" aria-label={t.categories}>
+        {CATEGORIES.map((id) => {
           const Icon = ICON[id]
           return (
             <button key={id} role="tab" aria-selected={cat === id} className="tab" onClick={() => setCat(id)}>
               <span className="tab-gem"><Icon /></span>
-              <span>{label}</span>
+              <span>{t[id]}</span>
             </button>
           )
         })}
       </div>
       {cat === 'accessory' && (
         <div className="chips">
-          {[{ id: 'all' as const, label: '全部' }, ...ACCESSORY_SLOTS].map((s) => (
-            <button key={s.id} className="chip" aria-pressed={slot === s.id} onClick={() => setSlot(s.id)}>{s.label}</button>
+          {(['all', ...ACCESSORY_SLOTS] as const).map((s) => (
+            <button key={s} className="chip" aria-pressed={slot === s} onClick={() => setSlot(s)}>{t[s]}</button>
           ))}
         </div>
       )}
@@ -82,14 +85,14 @@ export function Wardrobe({ outfit, scene, open, onOpen, onItem, onScene }: Props
           ? SCENES.map((s) => (
               <button key={s.id} className="card" aria-pressed={scene === s.id} onClick={() => onScene(s.id)}>
                 <span className="card-art card-scene"><img src={open ? s.src : s.thumb} alt="" draggable={false} /></span>
-                <span className="card-name">{s.name}</span>
+                <span className="card-name">{s.name[lang]}</span>
               </button>
             ))
           : items.map((i) => (
-              <button key={i.id} className="card" data-stars={i.stars} aria-pressed={worn.has(i.id)} onClick={() => onItem(i.id)} title={i.note}>
+              <button key={i.id} className="card" data-stars={i.stars} aria-pressed={worn.has(i.id)} onClick={() => onItem(i.id)} title={i.note[lang]}>
                 <span className="card-art"><img src={i.thumb} alt="" draggable={false} /></span>
-                <span className="card-stars" aria-label={`${i.stars}星`}>{'★'.repeat(i.stars)}</span>
-                <span className="card-name">{i.name}</span>
+                <span className="card-stars" aria-label={t.stars(i.stars)}>{'★'.repeat(i.stars)}</span>
+                <span className="card-name">{i.name[lang]}</span>
               </button>
             ))}
       </div>

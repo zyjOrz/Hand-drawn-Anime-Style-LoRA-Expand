@@ -1,0 +1,23 @@
+{
+  "name": "Moonlit Silks",
+  "short_name": "Moonlit Silks",
+  "description": "Choose her outfit: mix hairstyles, dresses, shoes and accessories, then take a portrait.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#4a2f63",
+  "theme_color": "#3b2a4d",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "screenshots": [
+    {"src": "shots/en/garden.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "Swan Waltz in the Wisteria Court"},
+    {"src": "shots/en/palace.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "Phoenix Song at the Moonlit Palace"},
+    {"src": "shots/en/wardrobe.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "The open wardrobe"}
+  ]
+}

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { DEFAULT_OUTFIT, ITEM, ITEMS, REQUIRED, SCENES, type Outfit, type Slot } from '../data/items'
 
-export interface Look { id: string; name: string; outfit: Outfit; scene: string; image: string }
+export interface Look { id: string; outfit: Outfit; scene: string; image: string }
 const KEY = 'moonlit-atelier/v1'
 const MAX_LOOKS = 12
 
