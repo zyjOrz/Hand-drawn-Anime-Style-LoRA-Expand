@@ -1,0 +1,71 @@
+import { useEffect, useImperativeHandle, useRef, type Ref } from 'react'
+import { Compositor } from '../engine/Compositor'
+import { Fx } from '../engine/fx'
+import { FIGURE, layersFor, type Outfit } from '../data/items'
+
+export interface StageHandle { snapshot: () => HTMLCanvasElement | null; celebrate: () => void }
+
+export function Stage({ outfit, handle, onReady, onError }: { outfit: Outfit; handle: Ref<StageHandle>; onReady: () => void; onError: (m: string) => void }) {
+  const figure = useRef<HTMLCanvasElement>(null)
+  const overlay = useRef<HTMLCanvasElement>(null)
+  const comp = useRef<Compositor>(null)
+  const fx = useRef<Fx>(null)
+  const first = useRef(true)
+
+  useEffect(() => {
+    const c = new Compositor(figure.current!, FIGURE.w, FIGURE.h)
+    const f = new Fx(overlay.current!)
+    let burstFor = -1
+    c.onSweep = (y, top, bottom) => {
+      const r = figure.current!.getBoundingClientRect()
+      const o = overlay.current!.getBoundingClientRect()
+      const cx = r.left - o.left + r.width / 2
+      f.band(cx, r.top - o.top + y * r.height, r.width * 0.3)
+      const key = Math.round((top + bottom) * 1000)
+      if (y > bottom - 0.02 && burstFor !== key) {
+        burstFor = key
+        f.burst(cx, r.top - o.top + ((top + bottom) / 2) * r.height, r.width * 0.32, ((bottom - top) / 2) * r.height)
+      } else if (y < bottom - 0.1) burstFor = -1
+    }
+    comp.current = c
+    fx.current = f
+    first.current = true
+    const ro = new ResizeObserver(f.resize)
+    ro.observe(overlay.current!)
+    return () => {
+      ro.disconnect()
+      c.destroy()
+      f.destroy()
+    }
+  }, [])
+
+  useEffect(() => {
+    const initial = first.current
+    comp.current!.setLayers(layersFor(outfit), !initial).then(
+      () => {
+        if (initial) {
+          first.current = false
+          onReady()
+        }
+      },
+      (e: Error) => onError(e.message),
+    )
+  }, [outfit, onReady, onError])
+
+  useImperativeHandle(handle, () => ({
+    snapshot: () => comp.current?.settle() ?? null,
+    celebrate: () => {
+      const o = overlay.current!
+      fx.current?.burst(o.clientWidth / 2, o.clientHeight * 0.42, o.clientWidth * 0.4, o.clientHeight * 0.3, 44)
+    },
+  }))
+
+  return (
+    <>
+      <div className="figure">
+        <canvas ref={figure} role="img" aria-label="当前穿搭的人物" />
+      </div>
+      <canvas ref={overlay} className="fx" aria-hidden="true" />
+    </>
+  )
+}

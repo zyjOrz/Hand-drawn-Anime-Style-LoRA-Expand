@@ -1,0 +1,80 @@
+[
+ {
+  "id": "dress/peony9",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, dark brown hair, hair slicked back, low bun, forehead, strapless blush pink ball gown, huge layered tulle skirt, peony flower appliques, rose gold embroidery, sparkling, fitted bodice, floor-length skirt, ruffles, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "extra hands, extra arms, extra fingers, white bra, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "w": 832,
+  "h": 1216,
+  "seed": 5,
+  "steps": 30,
+  "cfg": 5.0,
+  "init": "out/fix_peony.png",
+  "mask": "masks/fix_peony.png",
+  "strength": 0.6
+ },
+ {
+  "id": "dress/midnight9",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, dark brown hair, hair slicked back, low bun, forehead, midnight blue evening gown, off-shoulder, starry sky pattern, silver star embroidery, glittering gradient skirt, flowing long skirt, dark blue, sheer overlay, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "extra hands, extra arms, extra fingers, white bra, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "w": 832,
+  "h": 1216,
+  "seed": 5,
+  "steps": 30,
+  "cfg": 5.0,
+  "init": "out/fix_midnight.png",
+  "mask": "masks/fix_midnight.png",
+  "strength": 0.6
+ },
+ {
+  "id": "dress/gold9",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, dark brown hair, hair slicked back, low bun, forehead, champagne gold silk evening gown, one-shoulder, mermaid silhouette, draped fabric, art deco beading, golden sequins, long flowing train, floor-length, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "extra hands, extra arms, extra fingers, white bra, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "w": 832,
+  "h": 1216,
+  "seed": 5,
+  "steps": 30,
+  "cfg": 5.0,
+  "init": "out/fix_gold.png",
+  "mask": "masks/fix_gold.png",
+  "strength": 0.6
+ },
+ {
+  "id": "dress/lavender9",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, dark brown hair, hair slicked back, low bun, forehead, lavender princess dress, off-shoulder, short puffy sleeves, large satin bow at waist, tiered lace skirt, lilac flowers, pearls, long skirt, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "extra hands, extra arms, extra fingers, white bra, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "w": 832,
+  "h": 1216,
+  "seed": 5,
+  "steps": 30,
+  "cfg": 5.0,
+  "init": "out/fix_lavender.png",
+  "mask": "masks/fix_lavender.png",
+  "strength": 0.6
+ },
+ {
+  "id": "dress/phoenix9",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, dark brown hair, hair slicked back, low bun, forehead, crimson red hanfu court dress, chinese clothes, gold phoenix embroidery, wide sleeves, long sleeves, layered skirt, golden sash, floor-length skirt, red and gold, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "extra hands, extra arms, extra fingers, white bra, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "w": 832,
+  "h": 1216,
+  "seed": 5,
+  "steps": 30,
+  "cfg": 5.0,
+  "init": "out/fix_phoenix.png",
+  "mask": "masks/fix_phoenix.png",
+  "strength": 0.68
+ },
+ {
+  "id": "dress/jade9",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, dark brown hair, hair slicked back, low bun, forehead, pale jade green hanfu, chinese clothes, translucent wide sleeves, long sleeves, layered chiffon skirt, white inner layer, willow leaf embroidery, green ribbon sash, floor-length skirt, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "extra hands, extra arms, extra fingers, white bra, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "w": 832,
+  "h": 1216,
+  "seed": 5,
+  "steps": 30,
+  "cfg": 5.0,
+  "init": "out/fix_jade.png",
+  "mask": "masks/fix_jade.png",
+  "strength": 0.68
+ }
+]

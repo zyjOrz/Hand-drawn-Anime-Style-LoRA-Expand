@@ -1,0 +1,200 @@
+[
+ {
+  "id": "acc/tiara31",
+  "prompt": "a delicate silver tiara, pearls and small diamonds, floral filigree, no humans, still life, item focus, single object, centered, front view, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 31,
+  "steps": 18
+ },
+ {
+  "id": "acc/tiara32",
+  "prompt": "a delicate silver tiara, pearls and small diamonds, floral filigree, no humans, still life, item focus, single object, centered, front view, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 32,
+  "steps": 18
+ },
+ {
+  "id": "acc/phoenixpin31",
+  "prompt": "an ornate golden phoenix crown hairpiece, spread wings, red gems, crimson tassels hanging on both sides, chinese hair ornament, no humans, still life, item focus, single object, centered, front view, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 31,
+  "steps": 18
+ },
+ {
+  "id": "acc/phoenixpin32",
+  "prompt": "an ornate golden phoenix crown hairpiece, spread wings, red gems, crimson tassels hanging on both sides, chinese hair ornament, no humans, still life, item focus, single object, centered, front view, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 32,
+  "steps": 18
+ },
+ {
+  "id": "acc/garland31",
+  "prompt": "a flower crown, garland of pink roses, small white flowers and green leaves, crescent arc, no humans, still life, item focus, single object, centered, front view, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 31,
+  "steps": 18
+ },
+ {
+  "id": "acc/garland32",
+  "prompt": "a flower crown, garland of pink roses, small white flowers and green leaves, crescent arc, no humans, still life, item focus, single object, centered, front view, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 32,
+  "steps": 18
+ },
+ {
+  "id": "acc/butterfly31",
+  "prompt": "a butterfly hair ornament, translucent blue and lilac wings, gold wire, tiny pearls, no humans, still life, item focus, single object, centered, front view, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 31,
+  "steps": 18
+ },
+ {
+  "id": "acc/butterfly32",
+  "prompt": "a butterfly hair ornament, translucent blue and lilac wings, gold wire, tiny pearls, no humans, still life, item focus, single object, centered, front view, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 32,
+  "steps": 18
+ },
+ {
+  "id": "acc/pearlear31",
+  "prompt": "a single drop earring, gold hook, one large pearl, tiny diamond, no humans, still life, item focus, single object, centered, front view, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 31,
+  "steps": 18
+ },
+ {
+  "id": "acc/pearlear32",
+  "prompt": "a single drop earring, gold hook, one large pearl, tiny diamond, no humans, still life, item focus, single object, centered, front view, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 32,
+  "steps": 18
+ },
+ {
+  "id": "acc/jadeear31",
+  "prompt": "a single long earring, gold hook, round jade bead, green silk tassel, no humans, still life, item focus, single object, centered, front view, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 31,
+  "steps": 18
+ },
+ {
+  "id": "acc/jadeear32",
+  "prompt": "a single long earring, gold hook, round jade bead, green silk tassel, no humans, still life, item focus, single object, centered, front view, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 32,
+  "steps": 18
+ },
+ {
+  "id": "acc/sapphire31",
+  "prompt": "an elegant necklace, sapphire pendant, silver chain, diamonds, open u-shape, worn shape, no humans, still life, item focus, single object, centered, front view, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 31,
+  "steps": 18
+ },
+ {
+  "id": "acc/sapphire32",
+  "prompt": "an elegant necklace, sapphire pendant, silver chain, diamonds, open u-shape, worn shape, no humans, still life, item focus, single object, centered, front view, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 32,
+  "steps": 18
+ },
+ {
+  "id": "acc/choker31",
+  "prompt": "a black lace choker necklace with a pink rose in the center, wide horizontal band, no humans, still life, item focus, single object, centered, front view, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 31,
+  "steps": 18
+ },
+ {
+  "id": "acc/choker32",
+  "prompt": "a black lace choker necklace with a pink rose in the center, wide horizontal band, no humans, still life, item focus, single object, centered, front view, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 32,
+  "steps": 18
+ },
+ {
+  "id": "acc/fan31",
+  "prompt": "a round chinese silk hand fan, moon and plum blossom painting, dark wooden handle, blue tassel, no humans, still life, item focus, single object, centered, front view, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 31,
+  "steps": 18
+ },
+ {
+  "id": "acc/fan32",
+  "prompt": "a round chinese silk hand fan, moon and plum blossom painting, dark wooden handle, blue tassel, no humans, still life, item focus, single object, centered, front view, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 32,
+  "steps": 18
+ },
+ {
+  "id": "acc/lantern31",
+  "prompt": "a glowing pink lotus flower lantern hanging from a thin golden rod, silk tassels, warm light, no humans, still life, item focus, single object, centered, front view, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 31,
+  "steps": 18
+ },
+ {
+  "id": "acc/lantern32",
+  "prompt": "a glowing pink lotus flower lantern hanging from a thin golden rod, silk tassels, warm light, no humans, still life, item focus, single object, centered, front view, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 32,
+  "steps": 18
+ },
+ {
+  "id": "acc/wings31",
+  "prompt": "a pair of large translucent fairy butterfly wings, symmetrical, spread, iridescent lilac and pale blue, gold veins, sparkling, no humans, still life, item focus, single object, centered, front view, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 31,
+  "steps": 18
+ },
+ {
+  "id": "acc/wings32",
+  "prompt": "a pair of large translucent fairy butterfly wings, symmetrical, spread, iridescent lilac and pale blue, gold veins, sparkling, no humans, still life, item focus, single object, centered, front view, simple background, white background, delicate lineart, painterly shading, ornate, game item icon",
+  "neg": "1girl, person, face, head, hand, mannequin, doll, multiple views, multiple items, text, box, stand, shadow, ",
+  "w": 832,
+  "h": 832,
+  "seed": 32,
+  "steps": 18
+ }
+]

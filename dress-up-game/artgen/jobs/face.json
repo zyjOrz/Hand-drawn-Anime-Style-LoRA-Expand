@@ -1,0 +1,59 @@
+[
+ {
+  "id": "hi/face1",
+  "mode": "tile",
+  "init": "out/base/c.png",
+  "crop": [
+   316,
+   112,
+   516,
+   312
+  ],
+  "scale": 5.12,
+  "tile": 1024,
+  "prompt": "1girl, solo, adult woman, young adult, close-up, portrait, face, straight-on, looking at viewer, gentle smile, closed mouth, beautiful detailed face, beautiful detailed eyes, large amber eyes, golden eyes, sparkling eyes, light reflection in eyes, long eyelashes, eyeshadow, soft pink lips, glossy lips, light blush, relaxed eyebrows, dark brown hair, hair slicked back, forehead, bare shoulders, grey background, simple background, delicate lineart, soft shading, painterly shading",
+  "neg": "worried, sad, angry, frown, narrowed eyes, closed eyes, open mouth, teeth, earrings, jewelry, glasses, mole, child, loli, ",
+  "strength": 0.38,
+  "seed": 1,
+  "steps": 26,
+  "cfg": 5
+ },
+ {
+  "id": "hi/face2",
+  "mode": "tile",
+  "init": "out/base/c.png",
+  "crop": [
+   316,
+   112,
+   516,
+   312
+  ],
+  "scale": 5.12,
+  "tile": 1024,
+  "prompt": "1girl, solo, adult woman, young adult, close-up, portrait, face, straight-on, looking at viewer, gentle smile, closed mouth, beautiful detailed face, beautiful detailed eyes, large amber eyes, golden eyes, sparkling eyes, light reflection in eyes, long eyelashes, eyeshadow, soft pink lips, glossy lips, light blush, relaxed eyebrows, dark brown hair, hair slicked back, forehead, bare shoulders, grey background, simple background, delicate lineart, soft shading, painterly shading",
+  "neg": "worried, sad, angry, frown, narrowed eyes, closed eyes, open mouth, teeth, earrings, jewelry, glasses, mole, child, loli, ",
+  "strength": 0.5,
+  "seed": 2,
+  "steps": 26,
+  "cfg": 5
+ },
+ {
+  "id": "hi/face3",
+  "mode": "tile",
+  "init": "out/base/c.png",
+  "crop": [
+   316,
+   112,
+   516,
+   312
+  ],
+  "scale": 5.12,
+  "tile": 1024,
+  "prompt": "1girl, solo, adult woman, young adult, close-up, portrait, face, straight-on, looking at viewer, gentle smile, closed mouth, beautiful detailed face, beautiful detailed eyes, large amber eyes, golden eyes, sparkling eyes, light reflection in eyes, long eyelashes, eyeshadow, soft pink lips, glossy lips, light blush, relaxed eyebrows, dark brown hair, hair slicked back, forehead, bare shoulders, grey background, simple background, delicate lineart, soft shading, painterly shading",
+  "neg": "worried, sad, angry, frown, narrowed eyes, closed eyes, open mouth, teeth, earrings, jewelry, glasses, mole, child, loli, ",
+  "strength": 0.5,
+  "seed": 3,
+  "steps": 26,
+  "cfg": 5
+ }
+]

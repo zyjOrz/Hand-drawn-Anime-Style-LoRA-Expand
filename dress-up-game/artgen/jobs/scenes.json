@@ -1,0 +1,56 @@
+[
+ {
+  "id": "scene/garden21",
+  "prompt": "no humans, scenery, dreamy palace garden, blooming wisteria arbor, white marble gazebo in the distance, rose bushes, wide empty stone path in the center, fountain, soft morning light, light rays, pastel pink and lavender, falling petals, lush flowers, depth of field, painterly background, visual novel background",
+  "neg": "1girl, 1boy, people, person, crowd, silhouette, animal, frame, border, split screen, ",
+  "w": 768,
+  "h": 1344,
+  "seed": 21,
+  "steps": 22
+ },
+ {
+  "id": "scene/garden22",
+  "prompt": "no humans, scenery, dreamy palace garden, blooming wisteria arbor, white marble gazebo in the distance, rose bushes, wide empty stone path in the center, fountain, soft morning light, light rays, pastel pink and lavender, falling petals, lush flowers, depth of field, painterly background, visual novel background",
+  "neg": "1girl, 1boy, people, person, crowd, silhouette, animal, frame, border, split screen, ",
+  "w": 768,
+  "h": 1344,
+  "seed": 22,
+  "steps": 22
+ },
+ {
+  "id": "scene/palace21",
+  "prompt": "no humans, scenery, night, full moon, ancient chinese palace terrace, glowing lanterns, peach blossom trees, wide empty marble terrace in the center, carved stone railing, lake reflection, starry sky, indigo and lavender, warm lantern light, mist, painterly background, visual novel background",
+  "neg": "1girl, 1boy, people, person, crowd, silhouette, animal, frame, border, split screen, ",
+  "w": 768,
+  "h": 1344,
+  "seed": 21,
+  "steps": 22
+ },
+ {
+  "id": "scene/palace22",
+  "prompt": "no humans, scenery, night, full moon, ancient chinese palace terrace, glowing lanterns, peach blossom trees, wide empty marble terrace in the center, carved stone railing, lake reflection, starry sky, indigo and lavender, warm lantern light, mist, painterly background, visual novel background",
+  "neg": "1girl, 1boy, people, person, crowd, silhouette, animal, frame, border, split screen, ",
+  "w": 768,
+  "h": 1344,
+  "seed": 22,
+  "steps": 22
+ },
+ {
+  "id": "scene/hall21",
+  "prompt": "no humans, scenery, indoors, grand rococo ballroom, tall arched windows, crystal chandelier, rose garlands, wide empty polished marble floor in the center, silk curtains, golden hour sunlight, blush pink and champagne gold, candlelight, painterly background, visual novel background",
+  "neg": "1girl, 1boy, people, person, crowd, silhouette, animal, frame, border, split screen, ",
+  "w": 768,
+  "h": 1344,
+  "seed": 21,
+  "steps": 22
+ },
+ {
+  "id": "scene/hall22",
+  "prompt": "no humans, scenery, indoors, grand rococo ballroom, tall arched windows, crystal chandelier, rose garlands, wide empty polished marble floor in the center, silk curtains, golden hour sunlight, blush pink and champagne gold, candlelight, painterly background, visual novel background",
+  "neg": "1girl, 1boy, people, person, crowd, silhouette, animal, frame, border, split screen, ",
+  "w": 768,
+  "h": 1344,
+  "seed": 22,
+  "steps": 22
+ }
+]

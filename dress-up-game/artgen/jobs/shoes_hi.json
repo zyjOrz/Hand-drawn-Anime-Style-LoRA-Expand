@@ -1,0 +1,97 @@
+[
+ {
+  "id": "hi/shoes_glass",
+  "mode": "tile",
+  "init": "out/fix_shoes_glass.png",
+  "crop": [
+   312,
+   1000,
+   532,
+   1216
+  ],
+  "scale": 4,
+  "tile": 1024,
+  "strength": 0.38,
+  "seed": 3,
+  "steps": 26,
+  "cfg": 5.0,
+  "prompt": "close-up of feet, wearing transparent crystal glass high heels, sparkling glass slippers, light blue shine, bare legs, standing, front view, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "barefoot, extra toes, face, floor, cast shadow, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, "
+ },
+ {
+  "id": "hi/shoes_rose",
+  "mode": "tile",
+  "init": "out/fix_shoes_rose.png",
+  "crop": [
+   312,
+   1000,
+   532,
+   1216
+  ],
+  "scale": 4,
+  "tile": 1024,
+  "strength": 0.38,
+  "seed": 3,
+  "steps": 26,
+  "cfg": 5.0,
+  "prompt": "close-up of feet, wearing pink high heels, satin ribbon laced around ankles, rose decoration, bare legs, standing, front view, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "barefoot, extra toes, face, floor, cast shadow, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, "
+ },
+ {
+  "id": "hi/shoes_phoenix",
+  "mode": "tile",
+  "init": "out/fix_shoes_phoenix.png",
+  "crop": [
+   312,
+   1000,
+   532,
+   1216
+  ],
+  "scale": 4,
+  "tile": 1024,
+  "strength": 0.38,
+  "seed": 3,
+  "steps": 26,
+  "cfg": 5.0,
+  "prompt": "close-up of feet, wearing red embroidered chinese flat shoes, gold phoenix embroidery, pointed cloth shoes, bare legs, standing, front view, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "barefoot, extra toes, face, floor, cast shadow, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, "
+ },
+ {
+  "id": "hi/shoes_midnight",
+  "mode": "tile",
+  "init": "out/fix_shoes_midnight.png",
+  "crop": [
+   312,
+   1000,
+   532,
+   1216
+  ],
+  "scale": 4,
+  "tile": 1024,
+  "strength": 0.38,
+  "seed": 3,
+  "steps": 26,
+  "cfg": 5.0,
+  "prompt": "close-up of feet, wearing dark blue high heels, ankle strap, silver star decoration, glitter, bare legs, standing, front view, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "barefoot, extra toes, face, floor, cast shadow, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, "
+ },
+ {
+  "id": "hi/shoes_gold",
+  "mode": "tile",
+  "init": "out/fix_shoes_gold.png",
+  "crop": [
+   312,
+   1000,
+   532,
+   1216
+  ],
+  "scale": 4,
+  "tile": 1024,
+  "strength": 0.38,
+  "seed": 3,
+  "steps": 26,
+  "cfg": 5.0,
+  "prompt": "close-up of feet, wearing gold strappy sandals, high heel sandals, leaf ornament, bare legs, standing, front view, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "barefoot, extra toes, face, floor, cast shadow, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, "
+ }
+]

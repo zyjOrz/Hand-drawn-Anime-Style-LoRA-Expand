@@ -1,0 +1,10 @@
+node_modules
+dist
+.env*
+__pycache__
+artgen/venv
+artgen/models
+artgen/wheels
+artgen/ref
+artgen/out
+artgen/jobs/queue

@@ -1,0 +1,14 @@
+[
+ {
+  "id": "scene/palace_hi",
+  "mode": "tile",
+  "init": "out/scene/palace_t6.png",
+  "prompt": "no humans, scenery, night, wide polished stone terrace floor in the foreground, white marble tiles, carved low stone railing, scattered pink petals, warm lantern light reflections, lake behind, indigo and lavender, painterly background",
+  "neg": "1girl, 1boy, people, person, crowd, silhouette, animal, frame, border, split screen, water in foreground, boat, bridge, ",
+  "scale": 1.5,
+  "tile": 1024,
+  "strength": 0.28,
+  "seed": 3,
+  "steps": 26
+ }
+]

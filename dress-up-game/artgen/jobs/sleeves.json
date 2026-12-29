@@ -1,0 +1,54 @@
+[
+ {
+  "id": "dress/phoenix81",
+  "prompt": "wide long sleeves, sleeves past fingers, hands hidden inside sleeves, flowing cloth cuffs, crimson red hanfu court dress, chinese clothes, gold phoenix embroidery, wide sleeves, long sleeves, layered skirt, golden sash, floor-length skirt, red and gold, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "hands, fingers, fingernails, bare arms, holding, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "w": 832,
+  "h": 1216,
+  "seed": 1,
+  "steps": 30,
+  "cfg": 5.5,
+  "init": "out/fix_phoenix8.png",
+  "mask": "masks/cuffs.png",
+  "strength": 0.62
+ },
+ {
+  "id": "dress/phoenix82",
+  "prompt": "wide long sleeves, sleeves past fingers, hands hidden inside sleeves, flowing cloth cuffs, crimson red hanfu court dress, chinese clothes, gold phoenix embroidery, wide sleeves, long sleeves, layered skirt, golden sash, floor-length skirt, red and gold, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "hands, fingers, fingernails, bare arms, holding, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "w": 832,
+  "h": 1216,
+  "seed": 2,
+  "steps": 30,
+  "cfg": 5.5,
+  "init": "out/fix_phoenix8.png",
+  "mask": "masks/cuffs.png",
+  "strength": 0.62
+ },
+ {
+  "id": "dress/jade81",
+  "prompt": "wide long sleeves, sleeves past fingers, hands hidden inside sleeves, flowing cloth cuffs, pale jade green hanfu, chinese clothes, translucent wide sleeves, long sleeves, layered chiffon skirt, white inner layer, willow leaf embroidery, green ribbon sash, floor-length skirt, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "hands, fingers, fingernails, bare arms, holding, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "w": 832,
+  "h": 1216,
+  "seed": 1,
+  "steps": 30,
+  "cfg": 5.5,
+  "init": "out/fix_jade8.png",
+  "mask": "masks/cuffs.png",
+  "strength": 0.62
+ },
+ {
+  "id": "dress/jade82",
+  "prompt": "wide long sleeves, sleeves past fingers, hands hidden inside sleeves, flowing cloth cuffs, pale jade green hanfu, chinese clothes, translucent wide sleeves, long sleeves, layered chiffon skirt, white inner layer, willow leaf embroidery, green ribbon sash, floor-length skirt, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "hands, fingers, fingernails, bare arms, holding, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "w": 832,
+  "h": 1216,
+  "seed": 2,
+  "steps": 30,
+  "cfg": 5.5,
+  "init": "out/fix_jade8.png",
+  "mask": "masks/cuffs.png",
+  "strength": 0.62
+ }
+]

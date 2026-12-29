@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://yuexiayifang.github.io/"><img src="dress-up-game/banner.webp" alt="Play the dress-up game" width="100%"></a>
+</p>
+<p align="center">
+  <b>Play the dress-up game: <a href="https://yuexiayifang.github.io/">https://yuexiayifang.github.io/</a></b>
+</p>
 
 # Hand-drawn Anime Style LoRA Expand
 

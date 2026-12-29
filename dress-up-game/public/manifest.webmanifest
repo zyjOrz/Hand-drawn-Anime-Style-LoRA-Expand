@@ -1,0 +1,23 @@
+{
+  "name": "月下衣坊",
+  "short_name": "月下衣坊",
+  "description": "为她挑一身衣裳：发型、裙装、鞋履与饰品自由搭配，拍照留念。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#4a2f63",
+  "theme_color": "#3b2a4d",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "shots/garden.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "紫藤花庭里的天鹅圆舞" },
+    { "src": "shots/palace.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "月照宫台上的朱阙凤鸣" },
+    { "src": "shots/wardrobe.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "展开的衣柜" }
+  ]
+}

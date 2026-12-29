@@ -1,0 +1,16 @@
+[
+ {
+  "id": "hi/acc_wings",
+  "mode": "tile",
+  "init": "out/worn/wings3.png",
+  "prompt": "1girl, solo, adult woman, mature female, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, dark brown hair, hair slicked back, low bun, forehead, bare shoulders, full body, standing, white strapless short dress, fairy, large fairy wings, translucent iridescent butterfly wings on back, spread wings, pink and pale blue glowing wings, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "child, loli, frame, border, animal ears, horns, halo, hat, veil, multiple views, text, holding, hands, feathered wings, two girls, ",
+  "scale": 1.5,
+  
+  "tile": 1024,
+  "strength": 0.3,
+  "seed": 3,
+  "steps": 26,
+  "cfg": 5.0
+ }
+]

@@ -1,0 +1,38 @@
+[
+ {
+  "id": "base/a11",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, dark brown hair, hair slicked back, hair up, low bun, forehead, amber eyes, detailed eyes, long eyelashes, collarbone, bare shoulders, bare arms, arms slightly apart from body, relaxed hands, open hands, legs together, barefoot, simple white camisole slip dress, short white slip, plain clothes, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "long hair, hair down, loose hair, jewelry, earrings, necklace, hat, weapon, holding, crossed arms, arms behind back, contrapposto, dynamic pose, from side, from below, high heels, shoes, socks, child, loli, petite, chibi, big head, nsfw, cleavage, ",
+  "w": 832,
+  "h": 1216,
+  "seed": 11,
+  "steps": 20
+ },
+ {
+  "id": "base/a12",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, dark brown hair, hair slicked back, hair up, low bun, forehead, amber eyes, detailed eyes, long eyelashes, collarbone, bare shoulders, bare arms, arms slightly apart from body, relaxed hands, open hands, legs together, barefoot, simple white camisole slip dress, short white slip, plain clothes, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "long hair, hair down, loose hair, jewelry, earrings, necklace, hat, weapon, holding, crossed arms, arms behind back, contrapposto, dynamic pose, from side, from below, high heels, shoes, socks, child, loli, petite, chibi, big head, nsfw, cleavage, ",
+  "w": 832,
+  "h": 1216,
+  "seed": 12,
+  "steps": 20
+ },
+ {
+  "id": "base/a13",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, dark brown hair, hair slicked back, hair up, low bun, forehead, amber eyes, detailed eyes, long eyelashes, collarbone, bare shoulders, bare arms, arms slightly apart from body, relaxed hands, open hands, legs together, barefoot, simple white camisole slip dress, short white slip, plain clothes, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "long hair, hair down, loose hair, jewelry, earrings, necklace, hat, weapon, holding, crossed arms, arms behind back, contrapposto, dynamic pose, from side, from below, high heels, shoes, socks, child, loli, petite, chibi, big head, nsfw, cleavage, ",
+  "w": 832,
+  "h": 1216,
+  "seed": 13,
+  "steps": 20
+ },
+ {
+  "id": "base/a14",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, dark brown hair, hair slicked back, hair up, low bun, forehead, amber eyes, detailed eyes, long eyelashes, collarbone, bare shoulders, bare arms, arms slightly apart from body, relaxed hands, open hands, legs together, barefoot, simple white camisole slip dress, short white slip, plain clothes, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "long hair, hair down, loose hair, jewelry, earrings, necklace, hat, weapon, holding, crossed arms, arms behind back, contrapposto, dynamic pose, from side, from below, high heels, shoes, socks, child, loli, petite, chibi, big head, nsfw, cleavage, ",
+  "w": 832,
+  "h": 1216,
+  "seed": 14,
+  "steps": 20
+ }
+]

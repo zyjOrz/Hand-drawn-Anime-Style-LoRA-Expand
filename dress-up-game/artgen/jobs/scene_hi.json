@@ -1,0 +1,26 @@
+[
+ {
+  "id": "scene/garden_hi",
+  "mode": "tile",
+  "init": "out/scene/garden22.png",
+  "prompt": "no humans, scenery, dreamy palace garden, blooming wisteria arbor, white marble gazebo in the distance, rose bushes, wide empty stone path in the center, fountain, soft morning light, light rays, pastel pink and lavender, falling petals, lush flowers, depth of field, painterly background, visual novel background",
+  "neg": "1girl, 1boy, people, person, crowd, silhouette, animal, frame, border, split screen, ",
+  "scale": 1.5,
+  "tile": 1024,
+  "strength": 0.28,
+  "seed": 3,
+  "steps": 26
+ },
+ {
+  "id": "scene/hall_hi",
+  "mode": "tile",
+  "init": "out/scene/hall21.png",
+  "prompt": "no humans, scenery, indoors, grand rococo ballroom, tall arched windows, crystal chandelier, rose garlands, wide empty polished marble floor in the center, silk curtains, golden hour sunlight, blush pink and champagne gold, candlelight, painterly background, visual novel background",
+  "neg": "1girl, 1boy, people, person, crowd, silhouette, animal, frame, border, split screen, ",
+  "scale": 1.5,
+  "tile": 1024,
+  "strength": 0.28,
+  "seed": 3,
+  "steps": 26
+ }
+]

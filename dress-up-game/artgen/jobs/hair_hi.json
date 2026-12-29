@@ -1,0 +1,80 @@
+[
+ {
+  "id": "hi/hair_raven",
+  "mode": "tile",
+  "init": "out/hair/raven3.png",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, very long hair, black hair, wavy hair, hime side locks, blunt bangs, flowing hair, glossy hair, strapless white short slip dress, bare shoulders, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "hat, hair ornament, jewelry, earrings, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "scale": 1.5,
+  "tile": 1024,
+  "strength": 0.28,
+  "seed": 7,
+  "steps": 26,
+  "cfg": 4.5
+ },
+ {
+  "id": "hi/hair_silver",
+  "mode": "tile",
+  "init": "out/hair/silver3.png",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, very long hair, silver white hair, straight hair, side-swept bangs, shiny hair, flowing hair, strands, strapless white short slip dress, bare shoulders, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "hat, hair ornament, jewelry, earrings, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "scale": 1.5,
+  "tile": 1024,
+  "strength": 0.36,
+  "seed": 7,
+  "steps": 26,
+  "cfg": 4.5
+ },
+ {
+  "id": "hi/hair_rose",
+  "mode": "tile",
+  "init": "out/hair/rose3.png",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, long hair, rose pink hair, voluminous curly hair, ringlets, side-swept bangs, big hair, strapless white short slip dress, bare shoulders, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "hat, hair ornament, jewelry, earrings, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "scale": 1.5,
+  "tile": 1024,
+  "strength": 0.28,
+  "seed": 7,
+  "steps": 26,
+  "cfg": 4.5
+ },
+ {
+  "id": "hi/hair_honey",
+  "mode": "tile",
+  "init": "out/hair/honey3.png",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, long honey blonde hair, single braid over shoulder, side braid, loose strands, curtain bangs, ribbon in braid, strapless white short slip dress, bare shoulders, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "hat, hair ornament, jewelry, earrings, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "scale": 1.5,
+  "tile": 1024,
+  "strength": 0.28,
+  "seed": 7,
+  "steps": 26,
+  "cfg": 4.5
+ },
+ {
+  "id": "hi/hair_updo",
+  "mode": "tile",
+  "init": "out/hair/updo3.png",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, black hair, chinese court hairstyle, hair loops, high bun, hair rings, two long side locks, parted bangs, elegant updo, strapless white short slip dress, bare shoulders, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "hat, hair ornament, jewelry, earrings, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "scale": 1.5,
+  "tile": 1024,
+  "strength": 0.28,
+  "seed": 7,
+  "steps": 26,
+  "cfg": 4.5
+ },
+ {
+  "id": "hi/hair_lilac",
+  "mode": "tile",
+  "init": "out/hair/lilac3.png",
+  "prompt": "1girl, solo, adult woman, mature female, tall, slender, long legs, full body, standing, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, detailed eyes, long eyelashes, short lilac purple hair, bob cut, airy bangs, inward curls, short hair, soft waves, strapless white short slip dress, bare shoulders, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "hat, hair ornament, jewelry, earrings, holding, weapon, crossed arms, arms behind back, dynamic pose, from side, from below, child, loli, petite, chibi, big head, nsfw, cleavage, underwear, multiple views, cast shadow, floor, ground shadow, two heads, ",
+  "scale": 1.5,
+  "tile": 1024,
+  "strength": 0.28,
+  "seed": 7,
+  "steps": 26,
+  "cfg": 4.5
+ }
+]
