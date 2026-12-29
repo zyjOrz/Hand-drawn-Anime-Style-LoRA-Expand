@@ -93,7 +93,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .shelf::-webkit-scrollbar, .chips::-webkit-scrollbar { display: none; }
 .is-open .shelf { display: grid; grid-template-columns: repeat(4, 1fr); align-content: start; gap: 12px 10px; overflow: hidden auto; padding-bottom: calc(18px + var(--safe-b)); }
 .is-open .shelf-scenes { grid-template-columns: repeat(3, 1fr); }
-.card { flex: none; width: 82px; display: grid; justify-items: center; align-content: start; gap: 2px; transition: transform .3s var(--spring); }
+.card { flex: none; width: 82px; display: grid; grid-template-columns: 100%; grid-auto-rows: max-content; justify-items: center; align-content: start; gap: 2px; transition: transform .3s var(--spring); }
 .chips + .shelf .card { width: 64px; } /* the filter row takes some of the closed drawer's height */
 .wardrobe.is-open .card { width: auto; }
 .card:active { transform: scale(.95); }
@@ -111,6 +111,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .card-tags:lang(en) { display: grid; justify-items: center; gap: 0; min-height: 24px; font-size: 11.5px; }
 :lang(en) .is-playing { --drawer: calc(290px + var(--safe-b)); }
 .card-name { font-size: 13px; line-height: 1.2; text-align: center; text-wrap: balance; }
+.card-name:lang(zh) { white-space: nowrap; } /* a second line would push the stars under the picture */
 
 .welcome { align-items: center; justify-content: center; gap: 24px; padding: 0 24px var(--safe-b); animation: sheet .7s var(--spring) both; }
 .welcome h1 { display: grid; justify-items: center; gap: 9px; font: var(--display-w) 40px/1 var(--display); letter-spacing: .12em; text-indent: .12em; }
