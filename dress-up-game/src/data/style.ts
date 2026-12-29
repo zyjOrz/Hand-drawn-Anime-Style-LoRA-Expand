@@ -2,7 +2,7 @@ import type { Words } from '../i18n'
 import type { Outfit, Slot } from './items'
 
 /** What a piece says about the wearer. Star ratings never enter the score, only these do. */
-export type Tag = 'sweet' | 'elegant' | 'classical' | 'dreamy' | 'romantic' | 'regal' | 'fresh' | 'mystic'
+export type Tag = 'sweet' | 'elegant' | 'classical' | 'dreamy' | 'romantic' | 'regal' | 'fresh' | 'mystic' | 'modern'
 export type Hue = 'red' | 'pink' | 'gold' | 'green' | 'blue' | 'purple' | 'white' | 'black'
 
 export const TAGS: Record<Tag, Words> = {
@@ -14,19 +14,20 @@ export const TAGS: Record<Tag, Words> = {
   regal: { zh: '华贵', en: 'Regal' },
   fresh: { zh: '清新', en: 'Fresh' },
   mystic: { zh: '神秘', en: 'Mystic' },
+  modern: { zh: '摩登', en: 'Modern' },
 }
 
 export interface Style { tags: Partial<Record<Tag, 1 | 2 | 3>>; hue: Hue | null }
 const s = (hue: Hue | null, tags: Style['tags']): Style => ({ hue, tags })
 
 const STYLE: Record<string, Style> = {
-  hair_raven: s('black', { elegant: 3, classical: 2, mystic: 1 }),
+  hair_raven: s('black', { elegant: 3, classical: 2, mystic: 1, modern: 1 }),
   hair_silver: s('white', { mystic: 3, dreamy: 2, elegant: 2 }),
-  hair_rose: s('pink', { romantic: 3, sweet: 2 }),
-  hair_honey: s('gold', { fresh: 3, sweet: 2 }),
+  hair_rose: s('pink', { romantic: 3, sweet: 2, modern: 1 }),
+  hair_honey: s('gold', { fresh: 3, sweet: 2, modern: 1 }),
   hair_updo: s('black', { classical: 3, regal: 2 }),
-  hair_violet: s('purple', { mystic: 2, regal: 2, romantic: 2 }),
-  hair_lilac: s('purple', { dreamy: 3, sweet: 2, fresh: 2 }),
+  hair_violet: s('purple', { mystic: 2, regal: 2, romantic: 2, modern: 2 }),
+  hair_lilac: s('purple', { dreamy: 3, sweet: 2, fresh: 2, modern: 2 }),
 
   dress_peony: s('pink', { romantic: 3, dreamy: 2 }),
   dress_phoenix: s('red', { classical: 3, regal: 3 }),
@@ -36,29 +37,39 @@ const STYLE: Record<string, Style> = {
   dress_swan: s('white', { elegant: 3, dreamy: 1 }),
   dress_gold: s('gold', { regal: 3, elegant: 2, romantic: 1 }),
   dress_tea: s('white', { sweet: 3, fresh: 3 }),
+  dress_coat: s('gold', { modern: 3, elegant: 2, romantic: 2 }),
+  dress_plaid: s('red', { modern: 3, sweet: 3, fresh: 1 }),
+  dress_tweed: s('black', { modern: 3, elegant: 3, regal: 1 }),
 
   shoes_glass: s('white', { elegant: 3, dreamy: 2 }),
   shoes_rose: s('pink', { romantic: 3, sweet: 3 }),
   shoes_phoenix: s('red', { classical: 3, regal: 1 }),
   shoes_midnight: s('blue', { mystic: 3, dreamy: 1 }),
   shoes_gold: s('gold', { regal: 2, fresh: 3 }),
+  shoes_boots: s('black', { modern: 3, elegant: 2, mystic: 1 }),
 
-  makeup_natural: s(null, { fresh: 3, sweet: 2, elegant: 1 }),
+  makeup_natural: s(null, { fresh: 3, sweet: 2, elegant: 1, modern: 2 }),
   makeup_teal: s('green', { dreamy: 2, mystic: 2, fresh: 2 }),
   makeup_violet: s('purple', { dreamy: 3, mystic: 2, romantic: 1 }),
-  makeup_red: s('red', { regal: 3, romantic: 3, classical: 2 }),
+  makeup_red: s('red', { regal: 3, romantic: 3, classical: 2, modern: 1 }),
 
   acc_tiara: s('white', { regal: 3, elegant: 3 }),
   acc_phoenixpin: s('gold', { classical: 3, regal: 3 }),
   acc_garland: s('pink', { fresh: 3, sweet: 2, romantic: 1 }),
   acc_butterfly: s('blue', { dreamy: 3, mystic: 2 }),
-  acc_pearlear: s('white', { elegant: 3, sweet: 1 }),
+  acc_foxears: s('gold', { mystic: 3, sweet: 3 }),
+  acc_catears: s('black', { sweet: 3, mystic: 2, modern: 1 }),
+  acc_pearlear: s('white', { elegant: 3, sweet: 1, modern: 1 }),
   acc_jadeear: s('green', { classical: 3, fresh: 2 }),
   acc_sapphire: s('blue', { elegant: 2, mystic: 2, regal: 2 }),
-  acc_choker: s('pink', { romantic: 3, sweet: 2 }),
+  acc_choker: s('pink', { romantic: 3, sweet: 2, modern: 1 }),
+  acc_scarf: s('red', { modern: 3, romantic: 2, sweet: 2 }),
   acc_fan: s('blue', { classical: 3, mystic: 2 }),
   acc_lantern: s('gold', { romantic: 2, classical: 2, dreamy: 1 }),
   acc_wings: s('blue', { dreamy: 3, sweet: 1 }),
+  acc_ninetails: s('white', { mystic: 3, dreamy: 2, regal: 2 }),
+  acc_foxtail: s('white', { mystic: 3, sweet: 2, romantic: 1 }),
+  acc_cattail: s('black', { sweet: 3, mystic: 2, modern: 1 }),
 }
 
 /** Letter clips come in three finishes, repeating through the alphabet the same way they were drawn. */

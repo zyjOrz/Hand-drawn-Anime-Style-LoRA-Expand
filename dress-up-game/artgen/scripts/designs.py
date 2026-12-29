@@ -15,6 +15,9 @@ DRESS = {
     "swan": "white swan ballet dress, strapless feather bodice, knee-length layered white feather tutu skirt, silver crystals, short dress, bare legs",
     "gold": "champagne gold silk evening gown, one-shoulder, mermaid silhouette, draped fabric, art deco beading, golden sequins, long flowing train, floor-length",
     "tea": "vintage rose print tea dress, knee-length flared skirt, cream white fabric with pink rose print, short sleeves, sweetheart neckline, lace collar, green waist ribbon, bare legs",
+    "coat": "camel brown long wool coat, knee-length coat, wide lapels, double-breasted, gold buttons, waist belt, long sleeves, cream white knit sweater under coat, modern winter fashion, elegant, bare legs",
+    "plaid": "cream white cable knit sweater, long sleeves, red plaid pleated mini skirt, tartan, thin brown belt, modern casual winter fashion, cute, bare legs",
+    "tweed": "black tweed cropped jacket, long sleeves, gold trim, pearl buttons, white ruffled blouse, matching black tweed mini skirt, modern luxury fashion, elegant, bare legs",
 }
 HAIR = {
     "raven": "very long hair, black hair, wavy hair, hime side locks, blunt bangs, flowing hair, glossy hair",
@@ -31,4 +34,5 @@ SHOES = {
     "phoenix": "red embroidered chinese flat shoes, gold phoenix embroidery, pointed cloth shoes",
     "midnight": "dark blue high heels, ankle strap, silver star decoration, glitter",
     "gold": "gold strappy sandals, high heel sandals, leaf ornament",
+    "boots": "black leather knee-high boots, long boots, high heel boots, glossy leather, slim, small gold buckle",
 }

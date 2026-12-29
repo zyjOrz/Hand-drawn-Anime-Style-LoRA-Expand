@@ -1,0 +1,29 @@
+[
+ {
+  "id": "scene/snow31",
+  "seed": 31,
+  "prompt": "no humans, scenery, night, snowing, quiet european style shopping street, warm glowing shop windows, vintage street lamps, string lights, snow on rooftops, wide empty snowy cobblestone street in the center, deep blue and violet sky, soft falling snow, warm golden light, depth of field, painterly background, visual novel background",
+  "neg": "1girl, 1boy, people, person, crowd, silhouette, animal, car, text, sign, letters, frame, border, split screen, ",
+  "w": 768,
+  "h": 1344,
+  "steps": 22
+ },
+ {
+  "id": "scene/snow32",
+  "seed": 32,
+  "prompt": "no humans, scenery, night, snowing, quiet european style shopping street, warm glowing shop windows, vintage street lamps, string lights, snow on rooftops, wide empty snowy cobblestone street in the center, deep blue and violet sky, soft falling snow, warm golden light, depth of field, painterly background, visual novel background",
+  "neg": "1girl, 1boy, people, person, crowd, silhouette, animal, car, text, sign, letters, frame, border, split screen, ",
+  "w": 768,
+  "h": 1344,
+  "steps": 22
+ },
+ {
+  "id": "scene/snow33",
+  "seed": 33,
+  "prompt": "no humans, scenery, night, snowing, quiet european style shopping street, warm glowing shop windows, vintage street lamps, string lights, snow on rooftops, wide empty snowy cobblestone street in the center, deep blue and violet sky, soft falling snow, warm golden light, depth of field, painterly background, visual novel background",
+  "neg": "1girl, 1boy, people, person, crowd, silhouette, animal, car, text, sign, letters, frame, border, split screen, ",
+  "w": 768,
+  "h": 1344,
+  "steps": 22
+ }
+]

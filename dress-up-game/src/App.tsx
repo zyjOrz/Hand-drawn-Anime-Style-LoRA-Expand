@@ -84,7 +84,7 @@ export function App() {
     if (!ready || !chosen) return
     let live = true
     const run = async () => {
-      for (const src of ITEMS.flatMap((i) => i.layers.map((l) => l.src))) {
+      for (const src of ITEMS.flatMap((i) => [...i.layers, ...(i.alt ?? [])].map((l) => l.src))) {
         if (!live) return
         await fetch(src, { priority: 'low' }).then((r) => r.blob()).catch(() => {})
       }
@@ -181,7 +181,7 @@ export function App() {
           {SCENES.map((s) => <div key={s.id} className={`scene ${s.id === scene?.id ? 'on' : ''}`} style={{ backgroundImage: `url(${s.src})` }} />)}
           <div className="scene-light" />
         </div>
-        <Stage outfit={w.outfit} handle={stage} onReady={onReady} onError={onError} />
+        <Stage outfit={w.outfit} snow={scene.id === 'scene_snow'} handle={stage} onReady={onReady} onError={onError} />
 
         {!chosen ? <Welcome /> : <>
         {!play && <><header className="top">

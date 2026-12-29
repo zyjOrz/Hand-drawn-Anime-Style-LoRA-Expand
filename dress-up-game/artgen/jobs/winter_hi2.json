@@ -1,0 +1,41 @@
+[
+ {
+  "id": "hi/acc_foxtail",
+  "mode": "tile",
+  "init": "out/worn/foxtail3.png",
+  "prompt": "1girl, solo, adult woman, mature female, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, dark brown hair, hair slicked back, low bun, forehead, bare shoulders, full body, standing, white strapless short dress, one huge fluffy fox tail, single big fox tail raised beside her, curving upward, orange fur, cream white tail tip, soft detailed fur, glossy, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "child, loli, frame, border, halo, hat, veil, multiple views, text, holding, hands, animal ears, horns, wings, two girls, extra arms, animal, ",
+  "scale": 1.5,
+  "tile": 1024,
+  "strength": 0.28,
+  "seed": 7,
+  "steps": 26,
+  "cfg": 4.5
+ },
+ {
+  "id": "hi/acc_cattail",
+  "mode": "tile",
+  "init": "out/worn/cattail3.png",
+  "prompt": "1girl, solo, adult woman, mature female, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, dark brown hair, hair slicked back, low bun, forehead, bare shoulders, full body, standing, white strapless short dress, one long slender black cat tail, single black cat tail raised beside her, elegant s-curve, curled tip, soft short fur, red satin ribbon bow with a gold bell tied on the tail, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "child, loli, frame, border, halo, hat, veil, multiple views, text, holding, hands, animal ears, horns, wings, two girls, extra arms, animal, ",
+  "scale": 1.5,
+  "tile": 1024,
+  "strength": 0.28,
+  "seed": 7,
+  "steps": 26,
+  "cfg": 4.5
+ },
+ {
+  "id": "hi/acc_ninetails",
+  "mode": "tile",
+  "init": "out/worn/ninetails3.png",
+  "prompt": "1girl, solo, adult woman, mature female, straight-on, facing viewer, looking at viewer, gentle smile, amber eyes, dark brown hair, hair slicked back, low bun, forehead, bare shoulders, full body, standing, white strapless short dress, kitsune, nine tails, many huge fluffy white fox tails fanned out behind her, symmetrical fan of tails, white fur with rose gold tips, soft detailed fur, majestic, glossy, grey background, simple background, soft lighting, delicate lineart, painterly shading, game character illustration",
+  "neg": "child, loli, frame, border, halo, hat, veil, multiple views, text, holding, hands, animal ears, horns, wings, two girls, extra arms, animal, ",
+  "scale": 1.5,
+  "tile": 1024,
+  "strength": 0.28,
+  "seed": 7,
+  "steps": 26,
+  "cfg": 4.5
+ }
+]

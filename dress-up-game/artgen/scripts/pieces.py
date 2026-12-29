@@ -126,15 +126,17 @@ def cut_body(cfg, layer):
     a[..., :3] = a[..., :3] * (1 - patch) + tone * patch
     a[..., 3] *= 1 - cv2.GaussianBlur((hair.astype(bool) & ~brow).astype("f4"), (0, 0), 0.8)
     # Parts that some clothes replace live on their own layers. Both sides stay solid across each seam.
-    body, out = a.copy(), []
+    body, out, arms = a.copy(), [], 0
     for tag, w in (("feet", feet), ("upperarm", zone(cfg, "upperarm", 3.0)), ("forearm", zone(cfg, "forearm", 3.0)), ("hand", zone(cfg, "hand", 3.0))):
         part = a.copy()
         part[..., 3] *= np.clip(w * 2.4, 0, 1)
         if tag != "feet":  # keep the slip and the waist out of the arm layers
             part[..., 3] *= cv2.GaussianBlur((zone(cfg, "torso") < 0.5).astype("f4"), (0, 0), 0.8)
             w = w * (zone(cfg, "torso") < 0.5)
+            arms = arms + w
         body[..., 3] *= np.clip((1 - w) * 2.4, 0, 1)
         out.append(layer(part, tag, Z["feet"], tag=tag))
+    body[..., 3] *= np.clip((1 - arms) * 2.4, 0, 1)  # nothing of the arms stays behind where two parts meet
     # The slip is its own layer: any dress takes it off, so it can never show at a waist or a neckline.
     w = cv2.GaussianBlur(cv2.dilate(b["slip"], disk(3)).astype("f4"), (0, 0), 1.0)
     part = body.copy()
@@ -565,6 +567,69 @@ def cut_hair(cfg, key, c, layer):
     return [layer(back, f"{key}_back", Z["hair_back"]), layer(front, key, Z["hair_front"])], a
 
 
+def cut_modern(cfg, key, c, layer):
+    """Closed modern clothes: from the collar down the whole picture is the dress, sleeves and hands included.
+    What shows below the hem (her legs, a coat's lining) goes under the shoes and melts into the figure's own legs."""
+    b = base(cfg)
+    src = pic(cfg, c["src"])
+    a = cut.matte(src, c.get("t_lo", 4.0), holes=True)
+    k = src.width / 832
+    yy, xx = np.mgrid[0:src.height, 0:src.width] / k
+    raw = cut.lab(np.asarray(src).astype("f4") / 255)
+    flat_ = np.median(raw[:14].reshape(-1, 3), 0)
+    gd = np.linalg.norm((raw - flat_) * [0.5, 1.6, 1.6], axis=-1)
+    gap = (cv2.morphologyEx(((gd < c.get("gap", 7)) & (b["rgba"][..., 3] < 0.05)).astype("u1"), cv2.MORPH_OPEN, disk(1)) > 0).astype("f4")
+    a[..., 3] *= 1 - cv2.GaussianBlur(gap, (0, 0), 0.7)
+    y0 = c.get("collar", 300)
+    a[..., 3] *= np.clip((yy - y0) / 7, 0, 1)
+    shape = lambda ps: np.asarray(poly([[(x, y) for x, y in p] for p in ps], blur=0).resize(src.size, Image.BICUBIC)) > 127
+    hands = shape(c["hands"]) if c.get("hands") else np.zeros(gap.shape, bool)  # below the cuffs only what the figure itself has
+    own = cv2.GaussianBlur((b["rgba"][..., 3] > 0.5).astype("f4"), (0, 0), 0.8)
+    a[..., 3] = np.where(hands, np.minimum(a[..., 3], own), a[..., 3])
+    if c.get("drop"):
+        a[..., 3] *= 1 - cv2.GaussianBlur(shape(c["drop"]).astype("f4"), (0, 0), 1.0)
+    L = cut.lab(a[..., :3])
+    if c.get("tint"):  # [gain r, g, b] on the pale beige cloth only
+        lo, hi = c.get("tint_l", (30, 45))
+        w = np.clip((L[..., 0] - lo) / (hi - lo), 0, 1) * np.clip((L[..., 2] - c.get("tint_b", 3)) / 3, 0, 1) * (cut.skin_dist(a[..., :3], b["model"]) > c.get("tint_skin", 3.0))
+        w = cv2.GaussianBlur((w * ~hands * ~shape(c.get("tint_not", [[(0, 0), (1, 0), (1, 1)]]))).astype("f4"), (0, 0), 1.6)[..., None]
+        a[..., :3] = np.clip(a[..., :3] * (1 - w + w * np.array(c["tint"], "f4")), 0, 1)
+    art = a.copy()
+    leg = cv2.GaussianBlur(shape([c["below"]]).astype("f4"), (0, 0), 0.8)
+    legs = a.copy()
+    skin = cut.skin_dist(cv2.GaussianBlur(a[..., :3], (0, 0), 1.0), b["model"]) < c.get("skin", 7)
+    skin = cv2.dilate((skin & (b["rgba"][..., 3] > 0.3)).astype("u1"), disk(3)) > 0
+    f0, f1 = c.get("fade", (720, 760))
+    keep = np.where(skin | (yy > f1 + 60) & (b["rgba"][..., 3] > 0.3), np.clip((f1 - yy) / (f1 - f0), 0, 1), 1 if c.get("lining") else np.clip((f1 - yy) / (f1 - f0), 0, 1))
+    legs[..., 3] = cut.clean_alpha(legs[..., 3] * keep * (cv2.dilate((leg > 0.02).astype("u1"), disk(3)) > 0))
+    a[..., 3] = cut.clean_alpha(a[..., 3] * (1 - leg))
+    if c.get("lining"):  # behind her legs the lining simply goes on
+        back = legs.copy()
+        back[..., 3] = np.where(skin, 0, legs[..., 3])
+        col, near_ = bleed(back, 240)
+        back[..., :3] = np.where((skin | (back[..., 3] < 0.9))[..., None], cv2.GaussianBlur(col, (0, 0), 5), back[..., :3])
+        back[..., 3] = np.where((yy > np.interp(np.arange(src.width) / k, *np.array(c["below"][:6], "f4").T)[None]) & near_, 1, back[..., 3]) * (leg > 0.02) * np.clip((c["lining"] + 3 - yy) / 2, 0, 1)
+        out = [layer(back, f"{key}_back", 15)]
+        row = round(f1 * k)  # the render bent her legs a little, so the figure's own thighs run on up to the hem instead
+        legs = np.repeat(np.median(b["rgba"][row - 2:row + 3], 0)[None], src.height, 0)
+        hem = np.interp(np.arange(src.width) / k, *np.array(c["below"][:6], "f4").T)[None]
+        legs[..., :3] *= 1 - 0.32 * np.exp(-np.maximum(yy - hem, 0) / 8.0)[..., None] * np.array([0.7, 1.0, 0.95], "f4")
+        legs[..., 3] *= np.clip((f1 - yy) / (f1 - f0), 0, 1) * (yy > hem - 6) * (np.abs(xx - 423) < 108)
+    else:
+        out = []
+    art[..., 3] = cut.clean_alpha(np.maximum(a[..., 3], 0 if not c.get("lining") else out and back[..., 3]))
+    if c.get("lining"):
+        fa = a[..., 3:]
+        dark = back.copy()  # no pale ghost of her legs on the shelf picture
+        dark[..., 3] = np.where(cut.lab(back[..., :3])[..., 0] > 34, 0, back[..., 3])
+        art[..., :3] = cv2.GaussianBlur(bleed(dark, 9)[0], (0, 0), 4) * (1 - fa) + a[..., :3] * fa
+    if c.get("bare"):  # nor her hands
+        art[..., 3] *= 1 - cv2.GaussianBlur(shape(c["bare"]).astype("f4"), (0, 0), 0.8)
+    art[..., 3] *= 1 - cv2.GaussianBlur((hands | (shape(make_masks.HANDS) & (cut.skin_dist(a[..., :3], b["model"]) < 5))).astype("f4"), (0, 0), 1.0)
+    out.append(layer(legs, f"{key}_legs", 21))
+    return out + [layer(a, key, Z["dress"], hides=["slip", "upperarm", "forearm", "hand"])], art
+
+
 def cut_shoes(cfg, key, c, layer):
     b = base(cfg)
     img = pic(cfg, c.get("under", c["src"]))
@@ -576,7 +641,7 @@ def cut_shoes(cfg, key, c, layer):
         soft.paste(255, (10, 10, near.width - 10, near.height))
         img.paste(near, (x0, y0), soft.filter(ImageFilter.GaussianBlur(4)))
     a = cut.matte(img, c.get("t_lo", 4.0))
-    a[..., 3] *= np.clip(zone(cfg, "feet", 8.0) * 2.4, 0, 1)
+    a[..., 3] *= np.clip(zone(cfg, c.get("zone", "feet"), c.get("zone_soft", 8.0)) * 2.4, 0, 1)
     raw = cut.lab(np.asarray(img).astype("f4") / 255)  # the little shadow under the soles goes
     flat_ = np.median(raw[-14:, :60].reshape(-1, 3), 0)
     sole = (np.abs(raw[..., 1:] - flat_[1:]).max(-1) < 4.5) & (raw[..., 0] < flat_[0] + 3) & (raw[..., 0] > flat_[0] - 40) & (np.mgrid[0:a.shape[0], 0:1][0] > 1130 * a.shape[1] / 832)

@@ -6,7 +6,7 @@ import { useText } from '../i18n'
 
 export interface StageHandle { snapshot: () => HTMLCanvasElement | null; celebrate: () => void }
 
-export function Stage({ outfit, handle, onReady, onError }: { outfit: Outfit; handle: Ref<StageHandle>; onReady: () => void; onError: (m: string) => void }) {
+export function Stage({ outfit, snow, handle, onReady, onError }: { outfit: Outfit; snow: boolean; handle: Ref<StageHandle>; onReady: () => void; onError: (m: string) => void }) {
   const t = useText()
   const figure = useRef<HTMLCanvasElement>(null)
   const overlay = useRef<HTMLCanvasElement>(null)
@@ -53,6 +53,8 @@ export function Stage({ outfit, handle, onReady, onError }: { outfit: Outfit; ha
       (e: Error) => onError(e.message),
     )
   }, [outfit, onReady, onError])
+
+  useEffect(() => { fx.current!.snow = snow }, [snow])
 
   useImperativeHandle(handle, () => ({
     snapshot: () => comp.current?.settle() ?? null,

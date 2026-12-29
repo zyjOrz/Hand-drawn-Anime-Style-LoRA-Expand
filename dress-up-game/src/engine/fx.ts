@@ -32,6 +32,21 @@ const petalSprites = () =>
       }
     }))
 
+/** Snow for the winter street: two soft flakes and one crystal. */
+const flakeSprites = () =>
+  [0, 1, 2].map((kind) =>
+    sprite(96, (c, s) => {
+      const m = s / 2
+      const g = c.createRadialGradient(m, m, 0, m, m, kind ? m * 0.62 : m * 0.42)
+      g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(0.5, kind ? 'rgba(240,247,255,.5)' : 'rgba(240,247,255,.8)'); g.addColorStop(1, 'rgba(225,238,255,0)')
+      if (kind < 2) { c.fillStyle = g; c.fillRect(0, 0, s, s); return }
+      c.translate(m, m); c.strokeStyle = 'rgba(248,252,255,.95)'; c.lineWidth = 4; c.lineCap = 'round'
+      for (let i = 0; i < 6; i++) {
+        c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -36); c.moveTo(0, -20); c.lineTo(-10, -30); c.moveTo(0, -20); c.lineTo(10, -30); c.stroke()
+        c.rotate(Math.PI / 3)
+      }
+    }))
+
 const glintSprite = (rgb: string) =>
   sprite(96, (c, s) => {
     const m = s / 2
@@ -52,6 +67,9 @@ export class Fx {
   private petals: Petal[] = []
   private sparks: Spark[] = []
   private art = petalSprites()
+  private flakes = flakeSprites()
+  /** Snow falls instead of petals. */
+  snow = false
   private glints = [glintSprite('255,226,168'), glintSprite('255,205,230')]
   private raf = 0
   private last = performance.now()
@@ -119,9 +137,10 @@ export class Fx {
       p.x += (p.vx + Math.sin(p.ph) * 20) * dt; p.y += p.vy * dt
       if (p.x > this.w + 40) p.x = -30
       ctx.save()
-      ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.scale(1, 0.35 + 0.65 * Math.abs(Math.cos(p.ph * 0.9)))
+      ctx.translate(p.x, p.y); ctx.rotate(p.r)
+      if (!this.snow) ctx.scale(1, 0.35 + 0.65 * Math.abs(Math.cos(p.ph * 0.9)))
       ctx.globalAlpha = p.a
-      ctx.drawImage(this.art[p.k], -p.s / 2, -p.s / 2, p.s, p.s)
+      ctx.drawImage(this.snow ? this.flakes[p.k === 2 && p.s < 18 ? 0 : p.k] : this.art[p.k], -p.s / 2, -p.s / 2, p.s, p.s)
       ctx.restore()
     }
     ctx.globalCompositeOperation = 'lighter'

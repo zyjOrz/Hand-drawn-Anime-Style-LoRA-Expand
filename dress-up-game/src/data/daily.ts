@@ -20,6 +20,9 @@ const TOPICS: [title: Words, theme: Theme, scene: string][] = [
   [w('偷偷溜出宫看花灯', 'Sneaking out to see the lanterns'), ['classical', 'romantic'], 'scene_palace'],
   [w('梦见自己在跳舞', 'You dreamed you were dancing'), ['dreamy', 'elegant'], 'scene_hall'],
   [w('这个月第三次“偶遇”他', 'Third time you’ve “run into” him this month'), ['sweet', 'fresh'], 'scene_garden'],
+  [w('初雪夜的第一次约会', 'A first date on the night of first snow'), ['modern', 'romantic'], 'scene_snow'],
+  [w('狐狸说，她只是路过', 'The fox says she’s only passing through'), ['mystic', 'sweet'], 'scene_palace'],
+  [w('周末出门，被街拍了三次', 'One walk, three street photographers'), ['modern', 'elegant'], 'scene_snow'],
 ]
 const five = (o: Outfit) => Object.values(o).some((id) => id && ITEM.get(id)?.stars === 5)
 const quiet = (o: Outfit) => [...huesOf(o)].filter((h) => h !== 'white' && h !== 'black').length
@@ -32,7 +35,7 @@ const LIMITS: ((letter: string) => Rule)[] = [
   () => ({ label: w('身上不能有粉色', 'Nothing pink'), ok: (o) => !huesOf(o).has('pink') }),
   () => ({ label: w('手里必须拿着东西', 'She must be holding something'), ok: (o) => !!o.hand }),
   () => ({ label: w('全身最多两种颜色（黑白不算）', 'Two colors at most (black and white are free)'), ok: (o) => quiet(o) <= 2 }),
-  () => ({ label: w('背着羽翼出门', 'Wings on, no excuses'), ok: (o) => !!o.back }),
+  () => ({ label: w('背后带着羽翼或尾巴', 'Wings or a tail, your pick'), ok: (o) => !!o.back }),
   () => ({ label: w('头上什么都不戴', 'Nothing on her head'), ok: (o) => !o.head && !o.clip }),
   () => ({ label: w('不戴耳饰和颈饰', 'No earrings, no necklace'), ok: (o) => !o.ears && !o.neck }),
 ]
@@ -43,13 +46,19 @@ export const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMont
 const dayNumber = (key: string) => Math.round(Date.parse(`${key}T00:00:00Z`) / 864e5)
 
 /** Pairings in which nobody could reach an S; those days take the next limit instead. */
-const UNFAIR = new Set(['0/1', '1/1', '1/5', '4/0', '5/5', '7/1', '8/0', '8/8'])
+const UNFAIR = new Set(['0/1', '1/1', '5/5', '7/1', '8/0', '14/0', '14/1'])
+/** The same for lucky letters whose clip clashes with the topic: the next letter takes over. */
+const UNLUCKY = new Set(['0S', '6S', '7S', '8D', '8J', '8M', '8P', '8Y'])
 
-/** 13 topics and 11 limits step through each other, so a pairing comes back only after 143 days. */
+/** 16 topics and 11 limits step through each other, so a pairing comes back only after 176 days. */
 export function dailyFor(date: string): Daily {
   const n = dayNumber(date)
-  const topic = (n * 5) % TOPICS.length, limit = (n * 4 + 1) % LIMITS.length
-  return build(date, topic, UNFAIR.has(`${topic}/${limit}`) ? (limit + 1) % LIMITS.length : limit, String.fromCharCode(65 + ((n * 7) % 26)))
+  const topic = (n * 5) % TOPICS.length
+  let limit = (n * 4 + 1) % LIMITS.length
+  while (UNFAIR.has(`${topic}/${limit}`)) limit = (limit + 1) % LIMITS.length
+  let letter = String.fromCharCode(65 + ((n * 7) % 26))
+  if (UNLUCKY.has(topic + letter)) letter = String.fromCharCode(letter.charCodeAt(0) + 1)
+  return build(date, topic, limit, letter)
 }
 export function build(date: string, topic: number, limit: number, letter: string): Daily {
   const [title, theme, scene] = TOPICS[topic]

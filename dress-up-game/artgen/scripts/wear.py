@@ -27,7 +27,7 @@ def dist(L, mo):
 
 
 def lift(name, box, under=("hair", "bg", "skin"), t=3.4, sure=5.2, least=260, only=None, drop=(), hold=(), fill=900, soft=0.8,
-         local=False, vivid=0, skinhue=False, light=None, glow=0, strands=None, gem=None):
+         local=False, vivid=0, skinhue=False, light=None, glow=0, strands=None, gem=None, traced=None, red=None):
     im = Image.open(ROOT / f"out/worn/{name}.png").convert("RGB")
     x0, y0, x1, y1 = box
     k = im.width / (x1 - x0)
@@ -45,6 +45,22 @@ def lift(name, box, under=("hair", "bg", "skin"), t=3.4, sure=5.2, least=260, on
     seed = dict(bg=is_bg, hair=(R[..., 0] < 46) & (np.abs(R[..., 1]) < 14) & (R[..., 2] < 16) & (yy < 300) & ~is_bg,
                 skin=(R[..., 0] > 60) & (R[..., 1] > 2.5) & (R[..., 2] > 2.5), slip=(R[..., 0] > 62) & (R[..., 2] < 2) & (yy > 345) & ~is_bg)
     C = np.hypot(L[..., 1], L[..., 2])
+    if traced or red:  # ears: traced by hand where they grow out of the hair, keyed off the backdrop elsewhere; red wool: its own colour is the key
+        if red:
+            h = zone & (L[..., 1] > red[0]) & (L[..., 1] > red[1] * L[..., 0])
+        else:
+            h = shape(traced) & (np.linalg.norm((L - back) * [0.7, 1.5, 1.5], axis=-1) > t)
+        h = cv2.morphologyEx(cv2.morphologyEx(h.astype("u1"), cv2.MORPH_OPEN, disk(1)), cv2.MORPH_CLOSE, disk(2))
+        n, lb, st, _ = cv2.connectedComponentsWithStats(1 - h, connectivity=4)
+        for i in range(1, n):
+            if st[i, cv2.CC_STAT_AREA] < fill:
+                h[lb == i] = 1
+        n, lb, st, _ = cv2.connectedComponentsWithStats(h)
+        h = np.isin(lb, [i for i in range(1, n) if st[i, cv2.CC_STAT_AREA] >= least]).astype("u1")
+        core = cv2.erode(h, disk(2))
+        f = cv2.GaussianBlur(np.dstack([a * core[..., None], core]).astype("f4"), (0, 0), 3)  # the outermost line takes its colour from inside
+        rgb = np.where((core > 0)[..., None], a, f[..., :3] / np.maximum(f[..., 3:], 1e-3))
+        return np.dstack([rgb, np.clip(cv2.GaussianBlur(h.astype("f4"), (0, 0), 1.3) * 2 - 0.9, 0, 1)])
     if strands:  # a fine chain on bare skin, traced by hand: cool metal stays, warm skin between the links goes
         m = Image.new("L", im.size)
         pen = ImageDraw.Draw(m)
