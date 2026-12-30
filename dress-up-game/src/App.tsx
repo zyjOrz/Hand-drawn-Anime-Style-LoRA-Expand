@@ -5,10 +5,11 @@ import { Welcome } from './components/Welcome'
 import { DailyBrief } from './components/DailyBrief'
 import { Goal } from './components/Goal'
 import { InstallGuide, InstallHint } from './components/Install'
+import { LookCard } from './components/LookCard'
 import { Story, type StoryTab } from './components/Story'
 import { Talk } from './components/Talk'
 import { Verdict } from './components/Verdict'
-import { IconAddHome, IconBook, IconCamera, IconClose, IconDaily, IconDownload, IconLetter, IconReset, IconSave, IconShare, IconShuffle, IconStory, IconTrash } from './components/icons'
+import { IconAddHome, IconBook, IconCamera, IconClose, IconDaily, IconDownload, IconLetter, IconReset, IconSave, IconShare, IconShuffle, IconStory } from './components/icons'
 import { dailyFor, dateLabel, dayKey, scoreDaily, type Daily } from './data/daily'
 import { ITEM, ITEMS, REQUIRED, SCENES, SETS, nameOf, wholeSet, type Item } from './data/items'
 import { STAGES, type FullStage } from './data/story'
@@ -280,12 +281,7 @@ export function App() {
             ) : (
               <div className="looks">
                 {w.looks.map((l) => (
-                  <figure key={l.id} className="look">
-                    <button className="look-wear" onClick={() => { w.wear(l.outfit, l.scene, l.effects); setBook(false) }} aria-label={t.wear(nameOf(l.outfit, lang))}>
-                      <img src={l.image} alt="" style={{ backgroundImage: `url(${SCENES.find((s) => s.id === l.scene)?.thumb})` }} />
-                    </button>
-                    <figcaption>{nameOf(l.outfit, lang)}<button onClick={() => w.removeLook(l.id)} aria-label={t.remove(nameOf(l.outfit, lang))}><IconTrash /></button></figcaption>
-                  </figure>
+                  <LookCard key={l.id} look={l} onWear={() => { w.wear(l.outfit, l.scene, l.effects); setBook(false) }} onRename={(name) => w.renameLook(l.id, name)} onRemove={() => w.removeLook(l.id)} />
                 ))}
               </div>
             )}

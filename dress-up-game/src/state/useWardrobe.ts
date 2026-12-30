@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 import { DEFAULT_OUTFIT, DEFAULT_SCENE, ITEM, ITEMS, REQUIRED, SCENES, type Outfit, type Slot } from '../data/items'
 import { EFFECT_IDS, type EffectId } from '../engine/effects'
 
-export interface Look { id: string; outfit: Outfit; scene: string; effects?: EffectId[]; image: string }
+/** `name` is what the player called it; without one it goes by the name of its dress. */
+export interface Look { id: string; name?: string; outfit: Outfit; scene: string; effects?: EffectId[]; image: string }
 const KEY = 'moonlit-atelier/v1'
 const MAX_LOOKS = 12
 
@@ -71,5 +72,6 @@ export function useWardrobe() {
   }, [])
   const saveLook = useCallback((look: Omit<Look, 'id'>) => setState((s) => ({ ...s, looks: [{ ...look, id: String(Date.now()) }, ...s.looks].slice(0, MAX_LOOKS) })), [])
   const removeLook = useCallback((id: string) => setState((s) => ({ ...s, looks: s.looks.filter((l) => l.id !== id) })), [])
-  return { ...state, stored, toggle, toggleEffect, setScene, wear, reset, shuffle, saveLook, removeLook }
+  const renameLook = useCallback((id: string, name: string) => setState((s) => ({ ...s, looks: s.looks.map((l) => (l.id === id ? { ...l, name: name || undefined } : l)) })), [])
+  return { ...state, stored, toggle, toggleEffect, setScene, wear, reset, shuffle, saveLook, renameLook, removeLook }
 }

@@ -21,6 +21,7 @@ export const IconReset = () => <P><path d="M4.500 12a7.500 7.500 0 1 0 2.400-5.5
 export const IconCamera = () => <P><path d="M3 8.500h4L8.700 6h6.600L17 8.500h4v11H3Z" /><circle cx="12" cy="13.700" r="3.500" /></P>
 export const IconBook = () => <P><path d="M12 6.500C10 4.800 7 4.300 3.500 4.500v14c3.500-.2 6.500.3 8.500 2 2-1.700 5-2.200 8.500-2v-14c-3.500-.2-6.500.3-8.500 2Z" /><path d="M12 6.500v14" /></P>
 export const IconClose = () => <P><path d="m6 6 12 12M18 6 6 18" /></P>
+export const IconPen = () => <P><path d="M15.500 4.500 19.500 8.500 8.700 19.300 4 20l.700-4.700Z" /><path d="m13 7 4 4" /></P>
 export const IconTrash = () => <P><path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l.9 13h9.200l.9-13" /></P>
 export const IconDownload = () => <P><path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M4.500 20h15" /></P>
 export const IconShare = () => <P><path d="M12 14.500V3.500M8.200 7 12 3.200 15.800 7" /><path d="M8 10.500H5.500v10h13v-10H16" /></P>
