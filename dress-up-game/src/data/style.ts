@@ -29,6 +29,17 @@ const STYLE: Record<string, Style> = {
   hair_violet: s('purple', { mystic: 2, regal: 2, romantic: 2, modern: 2 }),
   hair_lilac: s('purple', { dreamy: 3, sweet: 2, fresh: 2, modern: 2 }),
 
+  hair_sakura: s('pink', { sweet: 3, dreamy: 2, fresh: 1 }),
+  hair_sunny: s('gold', { elegant: 2, romantic: 3, modern: 2 }),
+  hair_ice: s('blue', { dreamy: 3, mystic: 3 }),
+  hair_hime: s('black', { classical: 3, elegant: 3 }),
+  hair_latte: s('gold', { modern: 3, sweet: 3, fresh: 2 }),
+  hair_wine: s('red', { romantic: 3, regal: 3, mystic: 1 }),
+  hair_bunbun: s('white', { sweet: 3, fresh: 2, modern: 2 }),
+  hair_ink: s('black', { classical: 2, elegant: 2, modern: 2, mystic: 1 }),
+  hair_mint: s('green', { fresh: 3, dreamy: 2, sweet: 2 }),
+  hair_frost: s('white', { romantic: 3, dreamy: 2, classical: 1 }),
+
   dress_peony: s('pink', { romantic: 3, dreamy: 2 }),
   dress_phoenix: s('red', { classical: 3, regal: 3 }),
   dress_midnight: s('blue', { mystic: 3, elegant: 2 }),
@@ -48,6 +59,19 @@ const STYLE: Record<string, Style> = {
   dress_greek: s('white', { elegant: 3, classical: 2, fresh: 1 }),
   dress_jk: s('blue', { modern: 3, fresh: 2, sweet: 2 }),
   dress_sailor: s('blue', { modern: 2, fresh: 3, sweet: 2 }),
+
+  dress_bride: s('white', { romantic: 3, elegant: 3, regal: 1 }),
+  dress_blackswan: s('black', { elegant: 3, mystic: 3 }),
+  dress_mermaid: s('green', { dreamy: 3, mystic: 2, regal: 1 }),
+  dress_kitsune: s('red', { mystic: 3, classical: 3 }),
+  dress_moonfairy: s('blue', { dreamy: 3, classical: 3, mystic: 2 }),
+  dress_sakura: s('pink', { classical: 3, sweet: 2, fresh: 2 }),
+  dress_parfait: s('pink', { sweet: 3, dreamy: 2, romantic: 1 }),
+  dress_vampire: s('purple', { mystic: 3, regal: 3 }),
+  dress_forest: s('green', { fresh: 3, dreamy: 3 }),
+  dress_dancer: s('red', { regal: 3, romantic: 2, mystic: 1 }),
+  dress_idol: s('pink', { modern: 3, sweet: 2, dreamy: 1 }),
+  dress_rainy: s('blue', { fresh: 3, romantic: 2, modern: 2 }),
 
   shoes_glass: s('white', { elegant: 3, dreamy: 2 }),
   shoes_rose: s('pink', { romantic: 3, sweet: 3 }),
@@ -73,6 +97,14 @@ const STYLE: Record<string, Style> = {
   makeup_cool: s('white', { elegant: 3, mystic: 2, modern: 2 }),
   makeup_devil: s('red', { mystic: 3, regal: 2, romantic: 1 }),
 
+  makeup_hetero: s('blue', { dreamy: 3, mystic: 3 }),
+  makeup_goldslit: s('gold', { mystic: 3, regal: 3 }),
+  makeup_icemole: s('blue', { elegant: 3, dreamy: 2, mystic: 2, classical: 1 }),
+  makeup_serene: s('pink', { elegant: 2, romantic: 2, classical: 3 }),
+  makeup_heart: s('pink', { sweet: 3, romantic: 2, modern: 2 }),
+  makeup_frost: s('white', { mystic: 3, elegant: 2, dreamy: 2 }),
+  makeup_tipsy: s('red', { romantic: 3, sweet: 2, modern: 1 }),
+
   acc_tiara: s('white', { regal: 3, elegant: 3 }),
   acc_phoenixpin: s('gold', { classical: 3, regal: 3 }),
   acc_garland: s('pink', { fresh: 3, sweet: 2, romantic: 1 }),
@@ -86,6 +118,16 @@ const STYLE: Record<string, Style> = {
   acc_lotus: s('gold', { regal: 3, mystic: 2, classical: 1 }),
   acc_spring: s('pink', { sweet: 3, modern: 3 }),
   acc_clover: s('green', { fresh: 3, sweet: 2, modern: 2 }),
+  acc_veil: s('white', { romantic: 3, elegant: 3 }),
+  acc_crystal: s('blue', { regal: 3, dreamy: 2, mystic: 1 }),
+  acc_antlers: s('gold', { fresh: 3, mystic: 2, dreamy: 1 }),
+  acc_bunnyears: s('white', { sweet: 3, dreamy: 1, fresh: 1 }),
+  acc_bigbow: s('red', { sweet: 3, romantic: 2, modern: 1 }),
+  acc_moonbrow: s('gold', { classical: 3, mystic: 2, dreamy: 2 }),
+  acc_huadian: s('red', { classical: 3, romantic: 2 }),
+  acc_glasses: s('gold', { modern: 3, elegant: 3 }),
+  acc_fairymask: s('purple', { mystic: 3, regal: 1, romantic: 2 }),
+  acc_elfears: s(null, { fresh: 2, dreamy: 3, mystic: 1 }),
   acc_crossear: s('white', { mystic: 2, elegant: 2, modern: 2 }),
   acc_pearlear: s('white', { elegant: 3, sweet: 1, modern: 1 }),
   acc_jadeear: s('green', { classical: 3, fresh: 2 }),
@@ -99,6 +141,13 @@ const STYLE: Record<string, Style> = {
   acc_staff: s('purple', { mystic: 3, dreamy: 1, classical: 1 }),
   acc_bouquet: s('pink', { romantic: 3, sweet: 2, fresh: 2 }),
   acc_book: s('purple', { mystic: 3, classical: 2, elegant: 1 }),
+  acc_paperbrella: s('pink', { classical: 3, fresh: 2, romantic: 1 }),
+  acc_clearbrella: s(null, { fresh: 3, modern: 3 }),
+  acc_plush: s('white', { sweet: 3, modern: 1, fresh: 1 }),
+  acc_mic: s('pink', { modern: 3, sweet: 2 }),
+  acc_stockings: s('white', { elegant: 2, sweet: 2, romantic: 2 }),
+  acc_ballet: s('pink', { elegant: 3, romantic: 2 }),
+  acc_moonback: s('gold', { mystic: 3, regal: 3, dreamy: 2 }),
   acc_angelwings: s('white', { dreamy: 3, elegant: 2, romantic: 1 }),
   acc_demonwings: s('black', { mystic: 3, regal: 2 }),
   acc_wings: s('blue', { dreamy: 3, sweet: 1 }),
@@ -142,7 +191,7 @@ export interface Score { total: number; grade: Grade; parts: Record<Part, number
 export type Tip = { kind: 'perfect' | 'rule' | 'many' | 'extras' | 'colour' | 'bare' } | { kind: 'piece'; slot: Slot }
 
 const CORE: [Slot, number][] = [['dress', 0.42], ['hair', 0.22], ['makeup', 0.2], ['shoes', 0.16]]
-export const EXTRAS: Slot[] = ['head', 'clip', 'ears', 'neck', 'hand', 'back']
+export const EXTRAS: Slot[] = ['head', 'clip', 'brow', 'mask', 'ears', 'elf', 'neck', 'hand', 'back', 'legs']
 const LOUD: Hue[] = ['green', 'blue', 'purple']
 
 export const extrasOf = (o: Outfit) => EXTRAS.flatMap((x) => o[x] ?? [])

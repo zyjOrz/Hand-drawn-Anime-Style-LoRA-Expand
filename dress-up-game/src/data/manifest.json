@@ -5,7 +5,7 @@
  },
  "body": [
   {
-   "src": "/assets/body.png",
+   "src": "/assets/body.webp",
    "z": 20,
    "x": 455,
    "y": 206,
@@ -13,7 +13,7 @@
    "h": 1083
   },
   {
-   "src": "/assets/feet.png",
+   "src": "/assets/feet.webp",
    "z": 21,
    "x": 569,
    "y": 1547,
@@ -31,7 +31,7 @@
    "tag": "upperarm"
   },
   {
-   "src": "/assets/forearm.png",
+   "src": "/assets/forearm.webp",
    "z": 21,
    "x": 358,
    "y": 638,
@@ -58,7 +58,7 @@
    "tag": "hand"
   },
   {
-   "src": "/assets/shin.png",
+   "src": "/assets/shin.webp",
    "z": 20,
    "x": 521,
    "y": 1274,
@@ -67,7 +67,7 @@
    "tag": "shin"
   },
   {
-   "src": "/assets/slip.png",
+   "src": "/assets/slip.webp",
    "z": 21,
    "x": 455,
    "y": 536,
@@ -89,7 +89,7 @@
      "tag": "fill"
     },
     {
-     "src": "/assets/dress_peony.png",
+     "src": "/assets/dress_peony.webp",
      "z": 30,
      "x": 68,
      "y": 526,
@@ -105,7 +105,7 @@
   "dress_phoenix": {
    "layers": [
     {
-     "src": "/assets/dress_phoenix.png",
+     "src": "/assets/dress_phoenix.webp",
      "z": 30,
      "x": 117,
      "y": 439,
@@ -124,7 +124,7 @@
   "shoes_glass": {
    "layers": [
     {
-     "src": "/assets/shoes_glass.png",
+     "src": "/assets/shoes_glass.webp",
      "z": 25,
      "x": 551,
      "y": 1547,
@@ -140,7 +140,7 @@
   "hair_raven": {
    "layers": [
     {
-     "src": "/assets/hair_raven_back.png",
+     "src": "/assets/hair_raven_back.webp",
      "z": 10,
      "x": 241,
      "y": 193,
@@ -148,7 +148,7 @@
      "h": 1221
     },
     {
-     "src": "/assets/hair_raven.png",
+     "src": "/assets/hair_raven.webp",
      "z": 50,
      "x": 333,
      "y": 160,
@@ -161,7 +161,7 @@
   "hair_silver": {
    "layers": [
     {
-     "src": "/assets/hair_silver_back.png",
+     "src": "/assets/hair_silver_back.webp",
      "z": 10,
      "x": 312,
      "y": 193,
@@ -169,7 +169,7 @@
      "h": 1259
     },
     {
-     "src": "/assets/hair_silver.png",
+     "src": "/assets/hair_silver.webp",
      "z": 50,
      "x": 382,
      "y": 179,
@@ -182,7 +182,7 @@
   "hair_rose": {
    "layers": [
     {
-     "src": "/assets/hair_rose_back.png",
+     "src": "/assets/hair_rose_back.webp",
      "z": 10,
      "x": 256,
      "y": 193,
@@ -190,7 +190,7 @@
      "h": 888
     },
     {
-     "src": "/assets/hair_rose.png",
+     "src": "/assets/hair_rose.webp",
      "z": 50,
      "x": 488,
      "y": 140,
@@ -203,7 +203,7 @@
   "hair_honey": {
    "layers": [
     {
-     "src": "/assets/hair_honey_back.png",
+     "src": "/assets/hair_honey_back.webp",
      "z": 10,
      "x": 523,
      "y": 193,
@@ -211,7 +211,7 @@
      "h": 632
     },
     {
-     "src": "/assets/hair_honey.png",
+     "src": "/assets/hair_honey.webp",
      "z": 50,
      "x": 525,
      "y": 182,
@@ -224,7 +224,7 @@
   "hair_updo": {
    "layers": [
     {
-     "src": "/assets/hair_updo_back.png",
+     "src": "/assets/hair_updo_back.webp",
      "z": 10,
      "x": 465,
      "y": 86,
@@ -232,7 +232,7 @@
      "h": 764
     },
     {
-     "src": "/assets/hair_updo.png",
+     "src": "/assets/hair_updo.webp",
      "z": 50,
      "x": 491,
      "y": 86,
@@ -245,7 +245,7 @@
   "hair_lilac": {
    "layers": [
     {
-     "src": "/assets/hair_lilac_back.png",
+     "src": "/assets/hair_lilac_back.webp",
      "z": 10,
      "x": 485,
      "y": 193,
@@ -253,7 +253,7 @@
      "h": 285
     },
     {
-     "src": "/assets/hair_lilac.png",
+     "src": "/assets/hair_lilac.webp",
      "z": 50,
      "x": 490,
      "y": 155,
@@ -266,7 +266,7 @@
   "dress_midnight": {
    "layers": [
     {
-     "src": "/assets/dress_midnight_back.png",
+     "src": "/assets/dress_midnight_back.webp",
      "z": 15,
      "x": 467,
      "y": 958,
@@ -274,7 +274,7 @@
      "h": 791
     },
     {
-     "src": "/assets/dress_midnight.png",
+     "src": "/assets/dress_midnight.webp",
      "z": 30,
      "x": 92,
      "y": 501,
@@ -290,7 +290,7 @@
   "dress_lavender": {
    "layers": [
     {
-     "src": "/assets/dress_lavender_back.png",
+     "src": "/assets/dress_lavender_back.webp",
      "z": 15,
      "x": 506,
      "y": 923,
@@ -298,7 +298,7 @@
      "h": 881
     },
     {
-     "src": "/assets/dress_lavender.png",
+     "src": "/assets/dress_lavender.webp",
      "z": 30,
      "x": 104,
      "y": 489,
@@ -314,7 +314,7 @@
   "dress_jade": {
    "layers": [
     {
-     "src": "/assets/dress_jade.png",
+     "src": "/assets/dress_jade.webp",
      "z": 30,
      "x": 181,
      "y": 450,
@@ -333,7 +333,7 @@
   "dress_gold": {
    "layers": [
     {
-     "src": "/assets/dress_gold.png",
+     "src": "/assets/dress_gold.webp",
      "z": 30,
      "x": 168,
      "y": 465,
@@ -366,7 +366,7 @@
      "h": 139
     },
     {
-     "src": "/assets/dress_swan.png",
+     "src": "/assets/dress_swan.webp",
      "z": 30,
      "x": 276,
      "y": 533,
@@ -391,7 +391,7 @@
      "tag": "fill"
     },
     {
-     "src": "/assets/dress_tea.png",
+     "src": "/assets/dress_tea.webp",
      "z": 30,
      "x": 369,
      "y": 466,
@@ -407,7 +407,7 @@
   "shoes_rose": {
    "layers": [
     {
-     "src": "/assets/shoes_rose.png",
+     "src": "/assets/shoes_rose.webp",
      "z": 25,
      "x": 538,
      "y": 1547,
@@ -423,7 +423,7 @@
   "shoes_phoenix": {
    "layers": [
     {
-     "src": "/assets/shoes_phoenix.png",
+     "src": "/assets/shoes_phoenix.webp",
      "z": 25,
      "x": 556,
      "y": 1547,
@@ -439,7 +439,7 @@
   "shoes_midnight": {
    "layers": [
     {
-     "src": "/assets/shoes_midnight.png",
+     "src": "/assets/shoes_midnight.webp",
      "z": 25,
      "x": 567,
      "y": 1547,
@@ -455,12 +455,12 @@
   "shoes_gold": {
    "layers": [
     {
-     "src": "/assets/shoes_gold.png",
+     "src": "/assets/shoes_gold.webp",
      "z": 25,
      "x": 534,
      "y": 1547,
      "w": 205,
-     "h": 260,
+     "h": 256,
      "hides": [
       "feet"
      ]
@@ -471,7 +471,7 @@
   "acc_fan": {
    "layers": [
     {
-     "src": "/assets/acc_fan.png",
+     "src": "/assets/acc_fan.webp",
      "z": 70,
      "x": 788,
      "y": 806,
@@ -497,7 +497,7 @@
   "acc_phoenixpin": {
    "layers": [
     {
-     "src": "/assets/acc_phoenixpin.png",
+     "src": "/assets/acc_phoenixpin.webp",
      "z": 60,
      "x": 491,
      "y": 101,
@@ -510,7 +510,7 @@
   "acc_garland": {
    "layers": [
     {
-     "src": "/assets/acc_garland.png",
+     "src": "/assets/acc_garland.webp",
      "z": 60,
      "x": 518,
      "y": 175,
@@ -588,7 +588,7 @@
   "acc_lantern": {
    "layers": [
     {
-     "src": "/assets/acc_lantern.png",
+     "src": "/assets/acc_lantern.webp",
      "z": 70,
      "x": 230,
      "y": 989,
@@ -601,7 +601,7 @@
   "acc_wings": {
    "layers": [
     {
-     "src": "/assets/acc_wings.png",
+     "src": "/assets/acc_wings.webp",
      "z": 5,
      "x": 36,
      "y": 212,
@@ -614,7 +614,7 @@
   "hair_violet": {
    "layers": [
     {
-     "src": "/assets/hair_violet_back.png",
+     "src": "/assets/hair_violet_back.webp",
      "z": 10,
      "x": 521,
      "y": 54,
@@ -622,7 +622,7 @@
      "h": 1243
     },
     {
-     "src": "/assets/hair_violet.png",
+     "src": "/assets/hair_violet.webp",
      "z": 50,
      "x": 507,
      "y": 86,
@@ -973,7 +973,7 @@
   "acc_scarf": {
    "layers": [
     {
-     "src": "/assets/acc_scarf.png",
+     "src": "/assets/acc_scarf.webp",
      "z": 51,
      "x": 535,
      "y": 406,
@@ -1028,7 +1028,7 @@
   "dress_plaid": {
    "layers": [
     {
-     "src": "/assets/dress_plaid_legs.png",
+     "src": "/assets/dress_plaid_legs.webp",
      "z": 21,
      "x": 462,
      "y": 978,
@@ -1045,7 +1045,7 @@
      "tag": "hand_l"
     },
     {
-     "src": "/assets/dress_plaid.png",
+     "src": "/assets/dress_plaid.webp",
      "z": 30,
      "x": 347,
      "y": 449,
@@ -1064,7 +1064,7 @@
   "dress_tweed": {
    "layers": [
     {
-     "src": "/assets/dress_tweed_legs.png",
+     "src": "/assets/dress_tweed_legs.webp",
      "z": 21,
      "x": 459,
      "y": 954,
@@ -1081,7 +1081,7 @@
      "tag": "hand_l"
     },
     {
-     "src": "/assets/dress_tweed.png",
+     "src": "/assets/dress_tweed.webp",
      "z": 30,
      "x": 398,
      "y": 449,
@@ -1100,7 +1100,7 @@
   "dress_coat": {
    "layers": [
     {
-     "src": "/assets/dress_coat_back.png",
+     "src": "/assets/dress_coat_back.webp",
      "z": 15,
      "x": 467,
      "y": 950,
@@ -1125,7 +1125,7 @@
      "tag": "hand_l"
     },
     {
-     "src": "/assets/dress_coat.png",
+     "src": "/assets/dress_coat.webp",
      "z": 30,
      "x": 354,
      "y": 449,
@@ -1144,7 +1144,7 @@
   "acc_foxtail": {
    "layers": [
     {
-     "src": "/assets/acc_foxtail.png",
+     "src": "/assets/acc_foxtail.webp",
      "z": 5,
      "x": 626,
      "y": 478,
@@ -1154,7 +1154,7 @@
    ],
    "alt": [
     {
-     "src": "/assets/acc_foxtail_l.png",
+     "src": "/assets/acc_foxtail_l.webp",
      "z": 5,
      "x": 24,
      "y": 478,
@@ -1167,7 +1167,7 @@
   "acc_cattail": {
    "layers": [
     {
-     "src": "/assets/acc_cattail.png",
+     "src": "/assets/acc_cattail.webp",
      "z": 5,
      "x": 684,
      "y": 367,
@@ -1177,7 +1177,7 @@
    ],
    "alt": [
     {
-     "src": "/assets/acc_cattail_l.png",
+     "src": "/assets/acc_cattail_l.webp",
      "z": 5,
      "x": 159,
      "y": 367,
@@ -1190,7 +1190,7 @@
   "acc_ninetails": {
    "layers": [
     {
-     "src": "/assets/acc_ninetails.png",
+     "src": "/assets/acc_ninetails.webp",
      "z": 5,
      "x": 32,
      "y": 34,
@@ -1203,7 +1203,7 @@
   "shoes_boots": {
    "layers": [
     {
-     "src": "/assets/shoes_boots.png",
+     "src": "/assets/shoes_boots.webp",
      "z": 25,
      "x": 502,
      "y": 1263,
@@ -1289,157 +1289,10 @@
    ],
    "thumb": "/assets/thumbs/acc_halo.png"
   },
-  "makeup_natural": {
-   "layers": [],
-   "thumb": "/assets/thumbs/makeup_natural.webp"
-  },
-  "makeup_teal": {
-   "layers": [
-    {
-     "src": "/assets/makeup_teal.png",
-     "z": 22,
-     "x": 560,
-     "y": 310,
-     "w": 142,
-     "h": 92
-    }
-   ],
-   "thumb": "/assets/thumbs/makeup_teal.webp"
-  },
-  "makeup_violet": {
-   "layers": [
-    {
-     "src": "/assets/makeup_violet.png",
-     "z": 22,
-     "x": 560,
-     "y": 310,
-     "w": 141,
-     "h": 92
-    }
-   ],
-   "thumb": "/assets/thumbs/makeup_violet.webp"
-  },
-  "makeup_red": {
-   "layers": [
-    {
-     "src": "/assets/makeup_red.png",
-     "z": 22,
-     "x": 560,
-     "y": 310,
-     "w": 141,
-     "h": 92
-    }
-   ],
-   "thumb": "/assets/thumbs/makeup_red.webp"
-  },
-  "makeup_smile": {
-   "layers": [
-    {
-     "src": "/assets/makeup_smile.png",
-     "z": 22,
-     "x": 556,
-     "y": 296,
-     "w": 148,
-     "h": 128
-    }
-   ],
-   "thumb": "/assets/thumbs/makeup_smile.webp"
-  },
-  "makeup_wink": {
-   "layers": [
-    {
-     "src": "/assets/makeup_wink.png",
-     "z": 22,
-     "x": 556,
-     "y": 296,
-     "w": 148,
-     "h": 128
-    }
-   ],
-   "thumb": "/assets/thumbs/makeup_wink.webp"
-  },
-  "makeup_shy": {
-   "layers": [
-    {
-     "src": "/assets/makeup_shy.png",
-     "z": 22,
-     "x": 556,
-     "y": 296,
-     "w": 148,
-     "h": 128
-    }
-   ],
-   "thumb": "/assets/thumbs/makeup_shy.webp"
-  },
-  "makeup_star": {
-   "layers": [
-    {
-     "src": "/assets/makeup_star.png",
-     "z": 22,
-     "x": 556,
-     "y": 296,
-     "w": 148,
-     "h": 128
-    }
-   ],
-   "thumb": "/assets/thumbs/makeup_star.webp"
-  },
-  "makeup_pout": {
-   "layers": [
-    {
-     "src": "/assets/makeup_pout.png",
-     "z": 22,
-     "x": 556,
-     "y": 296,
-     "w": 148,
-     "h": 128
-    }
-   ],
-   "thumb": "/assets/thumbs/makeup_pout.webp"
-  },
-  "makeup_tear": {
-   "layers": [
-    {
-     "src": "/assets/makeup_tear.png",
-     "z": 22,
-     "x": 558,
-     "y": 296,
-     "w": 146,
-     "h": 126
-    }
-   ],
-   "thumb": "/assets/thumbs/makeup_tear.webp"
-  },
-  "makeup_cool": {
-   "layers": [
-    {
-     "src": "/assets/makeup_cool.png",
-     "z": 22,
-     "x": 556,
-     "y": 296,
-     "w": 148,
-     "h": 128
-    }
-   ],
-   "thumb": "/assets/thumbs/makeup_cool.webp"
-  },
-  "makeup_devil": {
-   "layers": [
-    {
-     "src": "/assets/makeup_devil.png",
-     "z": 22,
-     "x": 556,
-     "y": 296,
-     "w": 148,
-     "h": 128
-    }
-   ],
-   "thumb": "/assets/thumbs/makeup_devil.webp"
-  },
   "acc_witchhat": {
    "layers": [
     {
-     "src": "/assets/acc_witchhat.png",
+     "src": "/assets/acc_witchhat.webp",
      "z": 60,
      "x": 417,
      "y": 9,
@@ -1507,7 +1360,7 @@
   "acc_sword": {
    "layers": [
     {
-     "src": "/assets/acc_sword.png",
+     "src": "/assets/acc_sword.webp",
      "z": 28,
      "x": 256,
      "y": 323,
@@ -1531,7 +1384,7 @@
   "acc_wand": {
    "layers": [
     {
-     "src": "/assets/acc_wand.png",
+     "src": "/assets/acc_wand.webp",
      "z": 28,
      "x": 188,
      "y": 441,
@@ -1555,7 +1408,7 @@
   "acc_staff": {
    "layers": [
     {
-     "src": "/assets/acc_staff.png",
+     "src": "/assets/acc_staff.webp",
      "z": 28,
      "x": 196,
      "y": 331,
@@ -1579,7 +1432,7 @@
   "acc_bouquet": {
    "layers": [
     {
-     "src": "/assets/acc_bouquet.png",
+     "src": "/assets/acc_bouquet.webp",
      "z": 70,
      "x": 808,
      "y": 804,
@@ -1592,7 +1445,7 @@
   "acc_book": {
    "layers": [
     {
-     "src": "/assets/acc_book.png",
+     "src": "/assets/acc_book.webp",
      "z": 70,
      "x": 816,
      "y": 955,
@@ -1605,7 +1458,7 @@
   "acc_angelwings": {
    "layers": [
     {
-     "src": "/assets/acc_angelwings.png",
+     "src": "/assets/acc_angelwings.webp",
      "z": 5,
      "x": 47,
      "y": 309,
@@ -1618,7 +1471,7 @@
   "acc_demonwings": {
    "layers": [
     {
-     "src": "/assets/acc_demonwings.png",
+     "src": "/assets/acc_demonwings.webp",
      "z": 5,
      "x": 29,
      "y": 106,
@@ -1640,7 +1493,7 @@
      "tag": "fill"
     },
     {
-     "src": "/assets/dress_demon_back.png",
+     "src": "/assets/dress_demon_back.webp",
      "z": 15,
      "x": 462,
      "y": 944,
@@ -1648,7 +1501,7 @@
      "h": 784
     },
     {
-     "src": "/assets/dress_demon.png",
+     "src": "/assets/dress_demon.webp",
      "z": 30,
      "x": 114,
      "y": 490,
@@ -1664,7 +1517,7 @@
   "dress_angel": {
    "layers": [
     {
-     "src": "/assets/dress_angel_back.png",
+     "src": "/assets/dress_angel_back.webp",
      "z": 15,
      "x": 479,
      "y": 947,
@@ -1672,7 +1525,7 @@
      "h": 254
     },
     {
-     "src": "/assets/dress_angel.png",
+     "src": "/assets/dress_angel.webp",
      "z": 30,
      "x": 183,
      "y": 487,
@@ -1688,7 +1541,7 @@
   "dress_jk": {
    "layers": [
     {
-     "src": "/assets/dress_jk_legs.png",
+     "src": "/assets/dress_jk_legs.webp",
      "z": 21,
      "x": 428,
      "y": 998,
@@ -1705,7 +1558,7 @@
      "tag": "hand_l"
     },
     {
-     "src": "/assets/dress_jk.png",
+     "src": "/assets/dress_jk.webp",
      "z": 30,
      "x": 353,
      "y": 449,
@@ -1724,7 +1577,7 @@
   "dress_egypt": {
    "layers": [
     {
-     "src": "/assets/dress_egypt_back.png",
+     "src": "/assets/dress_egypt_back.webp",
      "z": 15,
      "x": 477,
      "y": 890,
@@ -1732,7 +1585,7 @@
      "h": 856
     },
     {
-     "src": "/assets/dress_egypt.png",
+     "src": "/assets/dress_egypt.webp",
      "z": 30,
      "x": 351,
      "y": 448,
@@ -1748,7 +1601,7 @@
   "dress_greek": {
    "layers": [
     {
-     "src": "/assets/dress_greek.png",
+     "src": "/assets/dress_greek.webp",
      "z": 30,
      "x": 237,
      "y": 464,
@@ -1781,7 +1634,7 @@
      "h": 144
     },
     {
-     "src": "/assets/dress_mage.png",
+     "src": "/assets/dress_mage.webp",
      "z": 30,
      "x": 35,
      "y": 497,
@@ -1799,7 +1652,7 @@
   "shoes_loafer": {
    "layers": [
     {
-     "src": "/assets/shoes_loafer.png",
+     "src": "/assets/shoes_loafer.webp",
      "z": 25,
      "x": 515,
      "y": 1263,
@@ -1816,7 +1669,7 @@
   "shoes_sandal": {
    "layers": [
     {
-     "src": "/assets/shoes_sandal.png",
+     "src": "/assets/shoes_sandal.webp",
      "z": 25,
      "x": 530,
      "y": 1263,
@@ -1850,7 +1703,7 @@
      "tag": "hand_l"
     },
     {
-     "src": "/assets/dress_sailor.png",
+     "src": "/assets/dress_sailor.webp",
      "z": 30,
      "x": 386,
      "y": 449,
@@ -1865,6 +1718,1216 @@
     }
    ],
    "thumb": "/assets/thumbs/dress_sailor.png"
+  },
+  "acc_glasses": {
+   "layers": [
+    {
+     "src": "/assets/acc_glasses.png",
+     "z": 45,
+     "x": 553,
+     "y": 314,
+     "w": 154,
+     "h": 51
+    },
+    {
+     "src": "/assets/acc_glasses_chain.png",
+     "z": 52,
+     "x": 524,
+     "y": 326,
+     "w": 212,
+     "h": 145
+    }
+   ],
+   "thumb": "/assets/thumbs/acc_glasses.png"
+  },
+  "acc_moonbrow": {
+   "layers": [
+    {
+     "src": "/assets/acc_moonbrow.png",
+     "z": 55,
+     "x": 544,
+     "y": 253,
+     "w": 175,
+     "h": 54
+    }
+   ],
+   "thumb": "/assets/thumbs/acc_moonbrow.png"
+  },
+  "acc_moonback": {
+   "layers": [
+    {
+     "src": "/assets/acc_moonback.webp",
+     "z": 5,
+     "x": 76,
+     "y": 76,
+     "w": 1111,
+     "h": 1013
+    }
+   ],
+   "thumb": "/assets/thumbs/acc_moonback.png"
+  },
+  "acc_veil": {
+   "layers": [
+    {
+     "src": "/assets/acc_veil.png",
+     "z": 60,
+     "x": 534,
+     "y": 153,
+     "w": 196,
+     "h": 79
+    },
+    {
+     "src": "/assets/acc_veil_front.webp",
+     "z": 56,
+     "x": 355,
+     "y": 183,
+     "w": 554,
+     "h": 654
+    },
+    {
+     "src": "/assets/acc_veil_back.webp",
+     "z": 9,
+     "x": 48,
+     "y": 175,
+     "w": 1167,
+     "h": 1640
+    }
+   ],
+   "thumb": "/assets/thumbs/acc_veil.png"
+  },
+  "acc_clearbrella": {
+   "layers": [
+    {
+     "src": "/assets/acc_clearbrella.png",
+     "z": 28,
+     "x": 298,
+     "y": 313,
+     "w": 158,
+     "h": 811
+    },
+    {
+     "src": "/assets/acc_clearbrella_top.webp",
+     "z": 6,
+     "x": 100,
+     "y": 36,
+     "w": 677,
+     "h": 621
+    },
+    {
+     "src": "/assets/grip.png",
+     "z": 29,
+     "x": 332,
+     "y": 916,
+     "w": 84,
+     "h": 97,
+     "hides": [
+      "hand_l"
+     ]
+    }
+   ],
+   "thumb": "/assets/thumbs/acc_clearbrella.png"
+  },
+  "acc_paperbrella": {
+   "layers": [
+    {
+     "src": "/assets/acc_paperbrella.png",
+     "z": 28,
+     "x": 329,
+     "y": 313,
+     "w": 127,
+     "h": 881
+    },
+    {
+     "src": "/assets/acc_paperbrella_top.webp",
+     "z": 6,
+     "x": 103,
+     "y": 36,
+     "w": 687,
+     "h": 625
+    },
+    {
+     "src": "/assets/grip.png",
+     "z": 29,
+     "x": 332,
+     "y": 916,
+     "w": 84,
+     "h": 97,
+     "hides": [
+      "hand_l"
+     ]
+    }
+   ],
+   "thumb": "/assets/thumbs/acc_paperbrella.png"
+  },
+  "acc_stockings": {
+   "layers": [
+    {
+     "src": "/assets/acc_stockings.webp",
+     "z": 26,
+     "x": 494,
+     "y": 1099,
+     "w": 246,
+     "h": 671,
+     "tag": "on_bare"
+    },
+    {
+     "src": "/assets/acc_stockings_glass.webp",
+     "z": 26,
+     "x": 494,
+     "y": 1099,
+     "w": 246,
+     "h": 650,
+     "tag": "on_glass"
+    },
+    {
+     "src": "/assets/acc_stockings_gold.webp",
+     "z": 26,
+     "x": 494,
+     "y": 1099,
+     "w": 246,
+     "h": 701,
+     "tag": "on_gold"
+    },
+    {
+     "src": "/assets/acc_stockings_midnight.webp",
+     "z": 26,
+     "x": 494,
+     "y": 1099,
+     "w": 246,
+     "h": 649,
+     "tag": "on_midnight"
+    },
+    {
+     "src": "/assets/acc_stockings_phoenix.webp",
+     "z": 26,
+     "x": 494,
+     "y": 1099,
+     "w": 246,
+     "h": 636,
+     "tag": "on_phoenix"
+    },
+    {
+     "src": "/assets/acc_stockings_rose.webp",
+     "z": 26,
+     "x": 494,
+     "y": 1099,
+     "w": 246,
+     "h": 667,
+     "tag": "on_rose"
+    },
+    {
+     "src": "/assets/acc_stockings_sandal.webp",
+     "z": 26,
+     "x": 494,
+     "y": 1099,
+     "w": 253,
+     "h": 675,
+     "tag": "on_sandal"
+    },
+    {
+     "src": "/assets/acc_stockings_boots.webp",
+     "z": 26,
+     "x": 494,
+     "y": 1099,
+     "w": 246,
+     "h": 361,
+     "tag": "on_boots"
+    },
+    {
+     "src": "/assets/acc_stockings_loafer.webp",
+     "z": 26,
+     "x": 494,
+     "y": 1099,
+     "w": 246,
+     "h": 465,
+     "tag": "on_loafer"
+    }
+   ],
+   "thumb": "/assets/thumbs/acc_stockings.png"
+  },
+  "acc_ballet": {
+   "layers": [
+    {
+     "src": "/assets/acc_ballet.webp",
+     "z": 26,
+     "x": 499,
+     "y": 1344,
+     "w": 256,
+     "h": 419,
+     "tag": "on_bare"
+    },
+    {
+     "src": "/assets/acc_ballet_glass.webp",
+     "z": 26,
+     "x": 499,
+     "y": 1344,
+     "w": 256,
+     "h": 359,
+     "tag": "on_glass"
+    },
+    {
+     "src": "/assets/acc_ballet_gold.webp",
+     "z": 26,
+     "x": 499,
+     "y": 1344,
+     "w": 256,
+     "h": 359,
+     "tag": "on_gold"
+    },
+    {
+     "src": "/assets/acc_ballet_midnight.webp",
+     "z": 26,
+     "x": 499,
+     "y": 1344,
+     "w": 256,
+     "h": 355,
+     "tag": "on_midnight"
+    },
+    {
+     "src": "/assets/acc_ballet_phoenix.webp",
+     "z": 26,
+     "x": 499,
+     "y": 1344,
+     "w": 256,
+     "h": 359,
+     "tag": "on_phoenix"
+    },
+    {
+     "src": "/assets/acc_ballet_rose.webp",
+     "z": 26,
+     "x": 499,
+     "y": 1344,
+     "w": 256,
+     "h": 359,
+     "tag": "on_rose"
+    },
+    {
+     "src": "/assets/acc_ballet_sandal.webp",
+     "z": 26,
+     "x": 536,
+     "y": 1346,
+     "w": 210,
+     "h": 340,
+     "tag": "on_sandal"
+    },
+    {
+     "src": "/assets/acc_ballet_boots.png",
+     "z": 26,
+     "x": 519,
+     "y": 1346,
+     "w": 206,
+     "h": 85,
+     "tag": "on_boots"
+    },
+    {
+     "src": "/assets/acc_ballet_loafer.webp",
+     "z": 26,
+     "x": 499,
+     "y": 1344,
+     "w": 256,
+     "h": 220,
+     "tag": "on_loafer"
+    }
+   ],
+   "thumb": "/assets/thumbs/acc_ballet.png"
+  },
+  "acc_huadian": {
+   "layers": [
+    {
+     "src": "/assets/acc_huadian.png",
+     "z": 44,
+     "x": 608,
+     "y": 246,
+     "w": 47,
+     "h": 55
+    }
+   ],
+   "thumb": "/assets/thumbs/acc_huadian.png"
+  },
+  "acc_crystal": {
+   "layers": [
+    {
+     "src": "/assets/acc_crystal.png",
+     "z": 60,
+     "x": 535,
+     "y": 77,
+     "w": 195,
+     "h": 159
+    }
+   ],
+   "thumb": "/assets/thumbs/acc_crystal.png"
+  },
+  "acc_fairymask": {
+   "layers": [
+    {
+     "src": "/assets/acc_fairymask.webp",
+     "z": 51,
+     "x": 508,
+     "y": 253,
+     "w": 247,
+     "h": 139
+    }
+   ],
+   "thumb": "/assets/thumbs/acc_fairymask.png"
+  },
+  "acc_mic": {
+   "layers": [
+    {
+     "src": "/assets/acc_mic.png",
+     "z": 28,
+     "x": 291,
+     "y": 743,
+     "w": 96,
+     "h": 320
+    },
+    {
+     "src": "/assets/grip.png",
+     "z": 29,
+     "x": 332,
+     "y": 916,
+     "w": 84,
+     "h": 97,
+     "hides": [
+      "hand_l"
+     ]
+    }
+   ],
+   "thumb": "/assets/thumbs/acc_mic.png"
+  },
+  "dress_kitsune": {
+   "layers": [
+    {
+     "src": "/assets/dress_kitsune.webp",
+     "z": 30,
+     "x": 62,
+     "y": 431,
+     "w": 1154,
+     "h": 1352,
+     "hides": [
+      "slip",
+      "upperarm",
+      "forearm"
+     ]
+    }
+   ],
+   "thumb": "/assets/thumbs/dress_kitsune.png"
+  },
+  "dress_blackswan": {
+   "layers": [
+    {
+     "src": "/assets/dress_blackswan.webp",
+     "z": 30,
+     "x": 228,
+     "y": 455,
+     "w": 793,
+     "h": 828,
+     "hides": [
+      "slip"
+     ]
+    },
+    {
+     "src": "/assets/dress_blackswan_fill.png",
+     "z": 31,
+     "x": 326,
+     "y": 926,
+     "w": 98,
+     "h": 129,
+     "tag": "fill"
+    }
+   ],
+   "thumb": "/assets/thumbs/dress_blackswan.png"
+  },
+  "dress_vampire": {
+   "layers": [
+    {
+     "src": "/assets/dress_vampire.webp",
+     "z": 30,
+     "x": 64,
+     "y": 421,
+     "w": 1142,
+     "h": 1363,
+     "hides": [
+      "slip",
+      "upperarm",
+      "forearm"
+     ]
+    }
+   ],
+   "thumb": "/assets/thumbs/dress_vampire.png"
+  },
+  "dress_forest": {
+   "layers": [
+    {
+     "src": "/assets/dress_forest.webp",
+     "z": 30,
+     "x": 251,
+     "y": 464,
+     "w": 741,
+     "h": 898,
+     "hides": [
+      "slip"
+     ]
+    },
+    {
+     "src": "/assets/dress_forest_fill.png",
+     "z": 31,
+     "x": 323,
+     "y": 929,
+     "w": 92,
+     "h": 114,
+     "tag": "fill"
+    }
+   ],
+   "thumb": "/assets/thumbs/dress_forest.png"
+  },
+  "dress_idol": {
+   "layers": [
+    {
+     "src": "/assets/dress_idol.webp",
+     "z": 30,
+     "x": 299,
+     "y": 419,
+     "w": 663,
+     "h": 860,
+     "hides": [
+      "slip"
+     ]
+    },
+    {
+     "src": "/assets/dress_idol_fill.png",
+     "z": 31,
+     "x": 349,
+     "y": 929,
+     "w": 69,
+     "h": 116,
+     "tag": "fill"
+    },
+    {
+     "src": "/assets/dress_idol_back.png",
+     "z": 15,
+     "x": 479,
+     "y": 1031,
+     "w": 307,
+     "h": 191
+    }
+   ],
+   "thumb": "/assets/thumbs/dress_idol.png"
+  },
+  "dress_bride": {
+   "layers": [
+    {
+     "src": "/assets/dress_bride.webp",
+     "z": 30,
+     "x": 32,
+     "y": 431,
+     "w": 1201,
+     "h": 1365,
+     "hides": [
+      "slip",
+      "upperarm",
+      "forearm"
+     ]
+    }
+   ],
+   "thumb": "/assets/thumbs/dress_bride.png"
+  },
+  "dress_parfait": {
+   "layers": [
+    {
+     "src": "/assets/dress_parfait.webp",
+     "z": 30,
+     "x": 291,
+     "y": 464,
+     "w": 660,
+     "h": 623,
+     "hides": [
+      "slip"
+     ]
+    },
+    {
+     "src": "/assets/dress_parfait_fill.png",
+     "z": 31,
+     "x": 331,
+     "y": 986,
+     "w": 69,
+     "h": 53,
+     "tag": "fill"
+    }
+   ],
+   "thumb": "/assets/thumbs/dress_parfait.png"
+  },
+  "dress_rainy": {
+   "layers": [
+    {
+     "src": "/assets/dress_rainy.webp",
+     "z": 30,
+     "x": 330,
+     "y": 431,
+     "w": 606,
+     "h": 624,
+     "hides": [
+      "slip",
+      "upperarm",
+      "forearm"
+     ]
+    }
+   ],
+   "thumb": "/assets/thumbs/dress_rainy.png"
+  },
+  "dress_moonfairy": {
+   "layers": [
+    {
+     "src": "/assets/dress_moonfairy.webp",
+     "z": 30,
+     "x": 0,
+     "y": 431,
+     "w": 1230,
+     "h": 1346,
+     "hides": [
+      "slip",
+      "upperarm",
+      "forearm",
+      "hand"
+     ]
+    },
+    {
+     "src": "/assets/dress_moonfairy_hand.png",
+     "z": 30,
+     "x": 254,
+     "y": 903,
+     "w": 76,
+     "h": 131,
+     "tag": "open"
+    },
+    {
+     "src": "/assets/dress_moonfairy_shawl.webp",
+     "z": 31,
+     "x": 23,
+     "y": 697,
+     "w": 1216,
+     "h": 1109
+    },
+    {
+     "src": "/assets/dress_moonfairy_shawlback.webp",
+     "z": 8,
+     "x": 225,
+     "y": 54,
+     "w": 813,
+     "h": 717
+    }
+   ],
+   "thumb": "/assets/thumbs/dress_moonfairy.png"
+  },
+  "dress_mermaid": {
+   "layers": [
+    {
+     "src": "/assets/dress_mermaid.webp",
+     "z": 30,
+     "x": 102,
+     "y": 504,
+     "w": 1016,
+     "h": 1315,
+     "hides": [
+      "slip"
+     ]
+    },
+    {
+     "src": "/assets/dress_mermaid_shells.webp",
+     "z": 31,
+     "x": 491,
+     "y": 547,
+     "w": 282,
+     "h": 401
+    },
+    {
+     "src": "/assets/dress_mermaid_fins.webp",
+     "z": 13,
+     "x": 32,
+     "y": 621,
+     "w": 1199,
+     "h": 760
+    }
+   ],
+   "thumb": "/assets/thumbs/dress_mermaid.png"
+  },
+  "dress_sakura": {
+   "layers": [
+    {
+     "src": "/assets/dress_sakura.webp",
+     "z": 30,
+     "x": 292,
+     "y": 430,
+     "w": 702,
+     "h": 1350,
+     "hides": [
+      "slip",
+      "upperarm",
+      "forearm"
+     ]
+    },
+    {
+     "src": "/assets/dress_sakura_bow.webp",
+     "z": 14,
+     "x": 76,
+     "y": 510,
+     "w": 1111,
+     "h": 955
+    }
+   ],
+   "thumb": "/assets/thumbs/dress_sakura.png"
+  },
+  "dress_dancer": {
+   "layers": [
+    {
+     "src": "/assets/dress_dancer.webp",
+     "z": 30,
+     "x": 166,
+     "y": 425,
+     "w": 932,
+     "h": 1395,
+     "hides": [
+      "slip"
+     ]
+    }
+   ],
+   "thumb": "/assets/thumbs/dress_dancer.png"
+  },
+  "hair_sakura": {
+   "layers": [
+    {
+     "src": "/assets/hair_sakura_back.webp",
+     "z": 10,
+     "x": 180,
+     "y": 119,
+     "w": 916,
+     "h": 1138
+    },
+    {
+     "src": "/assets/hair_sakura.webp",
+     "z": 50,
+     "x": 491,
+     "y": 119,
+     "w": 281,
+     "h": 319
+    }
+   ],
+   "thumb": "/assets/thumbs/hair_sakura.png"
+  },
+  "hair_sunny": {
+   "layers": [
+    {
+     "src": "/assets/hair_sunny_back.webp",
+     "z": 10,
+     "x": 214,
+     "y": 193,
+     "w": 852,
+     "h": 1097
+    },
+    {
+     "src": "/assets/hair_sunny.webp",
+     "z": 50,
+     "x": 475,
+     "y": 154,
+     "w": 299,
+     "h": 433
+    }
+   ],
+   "thumb": "/assets/thumbs/hair_sunny.png"
+  },
+  "hair_ice": {
+   "layers": [
+    {
+     "src": "/assets/hair_ice_back.webp",
+     "z": 10,
+     "x": 38,
+     "y": 193,
+     "w": 1169,
+     "h": 1582
+    },
+    {
+     "src": "/assets/hair_ice.webp",
+     "z": 50,
+     "x": 497,
+     "y": 132,
+     "w": 277,
+     "h": 1145
+    }
+   ],
+   "thumb": "/assets/thumbs/hair_ice.png"
+  },
+  "hair_hime": {
+   "layers": [
+    {
+     "src": "/assets/hair_hime_back.webp",
+     "z": 10,
+     "x": 381,
+     "y": 193,
+     "w": 529,
+     "h": 1048
+    },
+    {
+     "src": "/assets/hair_hime.webp",
+     "z": 50,
+     "x": 480,
+     "y": 147,
+     "w": 294,
+     "h": 692
+    }
+   ],
+   "thumb": "/assets/thumbs/hair_hime.png"
+  },
+  "hair_latte": {
+   "layers": [
+    {
+     "src": "/assets/hair_latte_back.webp",
+     "z": 10,
+     "x": 532,
+     "y": 193,
+     "w": 196,
+     "h": 300
+    },
+    {
+     "src": "/assets/hair_latte.webp",
+     "z": 50,
+     "x": 518,
+     "y": 122,
+     "w": 233,
+     "h": 328
+    }
+   ],
+   "thumb": "/assets/thumbs/hair_latte.png"
+  },
+  "hair_wine": {
+   "layers": [
+    {
+     "src": "/assets/hair_wine_back.webp",
+     "z": 10,
+     "x": 269,
+     "y": 193,
+     "w": 770,
+     "h": 891
+    },
+    {
+     "src": "/assets/hair_wine.webp",
+     "z": 50,
+     "x": 488,
+     "y": 154,
+     "w": 286,
+     "h": 310
+    }
+   ],
+   "thumb": "/assets/thumbs/hair_wine.png"
+  },
+  "hair_bunbun": {
+   "layers": [
+    {
+     "src": "/assets/hair_bunbun_back.webp",
+     "z": 10,
+     "x": 437,
+     "y": 75,
+     "w": 388,
+     "h": 460
+    },
+    {
+     "src": "/assets/hair_bunbun.webp",
+     "z": 50,
+     "x": 488,
+     "y": 86,
+     "w": 286,
+     "h": 409
+    }
+   ],
+   "thumb": "/assets/thumbs/hair_bunbun.png"
+  },
+  "hair_mint": {
+   "layers": [
+    {
+     "src": "/assets/hair_mint_back.webp",
+     "z": 10,
+     "x": 356,
+     "y": 193,
+     "w": 548,
+     "h": 562
+    },
+    {
+     "src": "/assets/hair_mint.webp",
+     "z": 50,
+     "x": 488,
+     "y": 167,
+     "w": 286,
+     "h": 331
+    }
+   ],
+   "thumb": "/assets/thumbs/hair_mint.png"
+  },
+  "hair_ink": {
+   "layers": [
+    {
+     "src": "/assets/hair_ink_back.webp",
+     "z": 10,
+     "x": 281,
+     "y": 53,
+     "w": 490,
+     "h": 1230
+    },
+    {
+     "src": "/assets/hair_ink.webp",
+     "z": 50,
+     "x": 492,
+     "y": 86,
+     "w": 278,
+     "h": 320
+    }
+   ],
+   "thumb": "/assets/thumbs/hair_ink.png"
+  },
+  "hair_frost": {
+   "layers": [
+    {
+     "src": "/assets/hair_frost_back.webp",
+     "z": 10,
+     "x": 486,
+     "y": 193,
+     "w": 242,
+     "h": 587
+    },
+    {
+     "src": "/assets/hair_frost.webp",
+     "z": 50,
+     "x": 489,
+     "y": 134,
+     "w": 261,
+     "h": 661
+    }
+   ],
+   "thumb": "/assets/thumbs/hair_frost.png"
+  },
+  "makeup_natural": {
+   "layers": [],
+   "thumb": "/assets/thumbs/makeup_natural.webp"
+  },
+  "makeup_teal": {
+   "layers": [
+    {
+     "src": "/assets/makeup_teal.png",
+     "z": 22,
+     "x": 560,
+     "y": 310,
+     "w": 142,
+     "h": 92
+    }
+   ],
+   "thumb": "/assets/thumbs/makeup_teal.webp"
+  },
+  "makeup_violet": {
+   "layers": [
+    {
+     "src": "/assets/makeup_violet.png",
+     "z": 22,
+     "x": 560,
+     "y": 310,
+     "w": 141,
+     "h": 92
+    }
+   ],
+   "thumb": "/assets/thumbs/makeup_violet.webp"
+  },
+  "makeup_red": {
+   "layers": [
+    {
+     "src": "/assets/makeup_red.png",
+     "z": 22,
+     "x": 560,
+     "y": 310,
+     "w": 141,
+     "h": 92
+    }
+   ],
+   "thumb": "/assets/thumbs/makeup_red.webp"
+  },
+  "makeup_smile": {
+   "layers": [
+    {
+     "src": "/assets/makeup_smile.webp",
+     "z": 22,
+     "x": 556,
+     "y": 296,
+     "w": 148,
+     "h": 128
+    }
+   ],
+   "thumb": "/assets/thumbs/makeup_smile.webp"
+  },
+  "makeup_wink": {
+   "layers": [
+    {
+     "src": "/assets/makeup_wink.webp",
+     "z": 22,
+     "x": 556,
+     "y": 296,
+     "w": 148,
+     "h": 128
+    }
+   ],
+   "thumb": "/assets/thumbs/makeup_wink.webp"
+  },
+  "makeup_shy": {
+   "layers": [
+    {
+     "src": "/assets/makeup_shy.webp",
+     "z": 22,
+     "x": 556,
+     "y": 296,
+     "w": 148,
+     "h": 128
+    }
+   ],
+   "thumb": "/assets/thumbs/makeup_shy.webp"
+  },
+  "makeup_star": {
+   "layers": [
+    {
+     "src": "/assets/makeup_star.webp",
+     "z": 22,
+     "x": 556,
+     "y": 296,
+     "w": 148,
+     "h": 128
+    }
+   ],
+   "thumb": "/assets/thumbs/makeup_star.webp"
+  },
+  "makeup_pout": {
+   "layers": [
+    {
+     "src": "/assets/makeup_pout.webp",
+     "z": 22,
+     "x": 556,
+     "y": 296,
+     "w": 148,
+     "h": 128
+    }
+   ],
+   "thumb": "/assets/thumbs/makeup_pout.webp"
+  },
+  "makeup_tear": {
+   "layers": [
+    {
+     "src": "/assets/makeup_tear.webp",
+     "z": 22,
+     "x": 558,
+     "y": 296,
+     "w": 146,
+     "h": 126
+    }
+   ],
+   "thumb": "/assets/thumbs/makeup_tear.webp"
+  },
+  "makeup_cool": {
+   "layers": [
+    {
+     "src": "/assets/makeup_cool.png",
+     "z": 22,
+     "x": 556,
+     "y": 296,
+     "w": 148,
+     "h": 128
+    }
+   ],
+   "thumb": "/assets/thumbs/makeup_cool.webp"
+  },
+  "makeup_devil": {
+   "layers": [
+    {
+     "src": "/assets/makeup_devil.webp",
+     "z": 22,
+     "x": 556,
+     "y": 296,
+     "w": 148,
+     "h": 128
+    }
+   ],
+   "thumb": "/assets/thumbs/makeup_devil.webp"
+  },
+  "makeup_hetero": {
+   "layers": [
+    {
+     "src": "/assets/makeup_hetero.png",
+     "z": 22,
+     "x": 560,
+     "y": 289,
+     "w": 140,
+     "h": 125
+    }
+   ],
+   "thumb": "/assets/thumbs/makeup_hetero.webp"
+  },
+  "makeup_goldslit": {
+   "layers": [
+    {
+     "src": "/assets/makeup_goldslit.webp",
+     "z": 22,
+     "x": 556,
+     "y": 296,
+     "w": 148,
+     "h": 128
+    }
+   ],
+   "thumb": "/assets/thumbs/makeup_goldslit.webp"
+  },
+  "makeup_icemole": {
+   "layers": [
+    {
+     "src": "/assets/makeup_icemole.webp",
+     "z": 22,
+     "x": 556,
+     "y": 296,
+     "w": 148,
+     "h": 128
+    }
+   ],
+   "thumb": "/assets/thumbs/makeup_icemole.webp"
+  },
+  "makeup_serene": {
+   "layers": [
+    {
+     "src": "/assets/makeup_serene.webp",
+     "z": 22,
+     "x": 556,
+     "y": 296,
+     "w": 148,
+     "h": 128
+    }
+   ],
+   "thumb": "/assets/thumbs/makeup_serene.webp"
+  },
+  "makeup_heart": {
+   "layers": [
+    {
+     "src": "/assets/makeup_heart.webp",
+     "z": 22,
+     "x": 560,
+     "y": 296,
+     "w": 144,
+     "h": 128
+    }
+   ],
+   "thumb": "/assets/thumbs/makeup_heart.webp"
+  },
+  "makeup_frost": {
+   "layers": [
+    {
+     "src": "/assets/makeup_frost.webp",
+     "z": 22,
+     "x": 556,
+     "y": 296,
+     "w": 148,
+     "h": 128
+    }
+   ],
+   "thumb": "/assets/thumbs/makeup_frost.webp"
+  },
+  "makeup_tipsy": {
+   "layers": [
+    {
+     "src": "/assets/makeup_tipsy.webp",
+     "z": 22,
+     "x": 556,
+     "y": 296,
+     "w": 148,
+     "h": 128
+    }
+   ],
+   "thumb": "/assets/thumbs/makeup_tipsy.webp"
+  },
+  "acc_bigbow": {
+   "layers": [
+    {
+     "src": "/assets/acc_bigbow.webp",
+     "z": 60,
+     "x": 481,
+     "y": 48,
+     "w": 319,
+     "h": 168
+    }
+   ],
+   "thumb": "/assets/thumbs/acc_bigbow.png"
+  },
+  "acc_bunnyears": {
+   "layers": [
+    {
+     "src": "/assets/acc_bunnyears.png",
+     "z": 9,
+     "x": 502,
+     "y": 9,
+     "w": 82,
+     "h": 206
+    },
+    {
+     "src": "/assets/acc_bunnyears_r.png",
+     "z": 9,
+     "x": 675,
+     "y": 13,
+     "w": 87,
+     "h": 199
+    }
+   ],
+   "thumb": "/assets/thumbs/acc_bunnyears.png"
+  },
+  "acc_antlers": {
+   "layers": [
+    {
+     "src": "/assets/acc_antlers.webp",
+     "z": 9,
+     "x": 415,
+     "y": 4,
+     "w": 176,
+     "h": 205
+    },
+    {
+     "src": "/assets/acc_antlers_r.webp",
+     "z": 9,
+     "x": 674,
+     "y": 5,
+     "w": 170,
+     "h": 206
+    }
+   ],
+   "thumb": "/assets/thumbs/acc_antlers.png"
+  },
+  "acc_elfears": {
+   "layers": [
+    {
+     "src": "/assets/acc_elfears.png",
+     "z": 52,
+     "x": 473,
+     "y": 286,
+     "w": 102,
+     "h": 98
+    },
+    {
+     "src": "/assets/acc_elfears_r.png",
+     "z": 52,
+     "x": 681,
+     "y": 286,
+     "w": 99,
+     "h": 98
+    }
+   ],
+   "thumb": "/assets/thumbs/acc_elfears.png"
+  },
+  "acc_plush": {
+   "layers": [
+    {
+     "src": "/assets/acc_plush.webp",
+     "z": 70,
+     "x": 788,
+     "y": 943,
+     "w": 242,
+     "h": 262
+    }
+   ],
+   "thumb": "/assets/thumbs/acc_plush.png"
   }
  },
  "scenes": {

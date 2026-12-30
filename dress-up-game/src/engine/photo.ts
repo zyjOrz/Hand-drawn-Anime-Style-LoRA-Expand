@@ -2,6 +2,7 @@ import { dateLabel, type Daily } from '../data/daily'
 import { TAGS, type Score } from '../data/style'
 import { text, type Lang } from '../i18n'
 import { loadImage } from './Compositor'
+import type { Rect } from './effects'
 
 const W = 1080
 const H = 1920
@@ -18,8 +19,11 @@ const faces = () => {
   return { display: (px: number) => `${css.getPropertyValue('--display-w')} ${px}px ${css.getPropertyValue('--display')}`, plain: (px: number, w = 500) => `${w} ${px}px ${css.getPropertyValue('--text') || "'Noto Serif SC', serif"}` }
 }
 
+/** Paints the running effects on the picture, behind her and in front of her. */
+export type Air = (c: CanvasRenderingContext2D, w: number, h: number, fig: Rect, behind: boolean) => void
+
 /** The scene with her standing in it, inside a thin gold frame. */
-async function backdrop(figure: HTMLCanvasElement, sceneSrc: string, fh: number, fy: number) {
+async function backdrop(figure: HTMLCanvasElement, sceneSrc: string, fh: number, fy: number, air?: Air) {
   const el = document.createElement('canvas')
   el.width = W
   el.height = H
@@ -35,7 +39,10 @@ async function backdrop(figure: HTMLCanvasElement, sceneSrc: string, fh: number,
   c.fillStyle = shadow
   c.fillRect(0, -320, W, 640)
   c.restore()
+  const at = { x: fx, y: fy, w: fw, h: fh }
+  air?.(c, W, H, at, true)
   c.drawImage(figure, fx, fy, fw, fh)
+  air?.(c, W, H, at, false)
   const veil = c.createLinearGradient(0, H - 330, 0, H)
   veil.addColorStop(0, 'rgba(48,28,66,0)')
   veil.addColorStop(1, 'rgba(48,28,66,.78)')
@@ -50,8 +57,8 @@ async function backdrop(figure: HTMLCanvasElement, sceneSrc: string, fh: number,
 }
 
 /** Full-size portrait: scene, figure and a gold-leaf caption. */
-export async function takePhoto(figure: HTMLCanvasElement, sceneSrc: string, caption: string): Promise<Blob> {
-  const { el, c } = await backdrop(figure, sceneSrc, 1640, 118)
+export async function takePhoto(figure: HTMLCanvasElement, sceneSrc: string, caption: string, air?: Air): Promise<Blob> {
+  const { el, c } = await backdrop(figure, sceneSrc, 1640, 118, air)
   const t = text(), f = faces(), big = f.display(66), small = "500 32px 'Noto Serif SC', serif"
   // The font is split into character ranges, so ask for exactly these glyphs.
   await Promise.all([document.fonts.load(big, caption), document.fonts.load(small, t.title)]).catch(() => {})
@@ -85,8 +92,8 @@ function wrap(c: CanvasRenderingContext2D, s: string, width: number, lang: Lang)
 }
 
 /** The day's theme, her look and the stamp, ready to send to a friend. */
-export async function dailyCard(figure: HTMLCanvasElement, sceneSrc: string, day: Daily, score: Score, lang: Lang): Promise<Blob> {
-  const { el, c } = await backdrop(figure, sceneSrc, 1300, 366)
+export async function dailyCard(figure: HTMLCanvasElement, sceneSrc: string, day: Daily, score: Score, lang: Lang, air?: Air): Promise<Blob> {
+  const { el, c } = await backdrop(figure, sceneSrc, 1300, 366, air)
   const t = text(), f = faces()
   const head = `${t.daily} · ${dateLabel(day.date, lang)}`, title = day.title[lang], limit = `${t.cardLimit}${lang === 'zh' ? '：' : ': '}${day.limit.label[lang]}`
   const foot = `${t.title} · yuexiayifang.github.io`, tags = day.theme.map((x) => TAGS[x][lang]).join('  ·  '), points = `${score.total} ${t.points}`

@@ -298,17 +298,29 @@ def portrait(layers):
 
 
 def one(k):
-    from pieces import cut_dress, cut_hair, cut_modern, cut_shoes
+    from pieces import cut_dress, cut_hair, cut_laid, cut_modern, cut_shoes
     cv2.setNumThreads(2)
     c, kind = CFG["items"][k], k.split("_")[0]
-    if kind == "acc":
+    if c.get("drawn"):  # drawn with code on the figure's own canvas (drawn.py, shawl.py, veil.py): nothing to cut
+        load = lambda n: np.asarray(Image.open(OUT / f"acc/{n}.png").convert("RGBA")).astype("f4") / 255
+        layers = [layer(load(d["src"]), k if not i else f"{k}_{d.get('as', i)}", d["z"], **({"tag": d["tag"]} if d.get("tag") else {})) for i, d in enumerate(c["drawn"])]
+        art = np.zeros((SIZE[1], SIZE[0], 4), "f4")
+        for d in sorted((d for d in c["drawn"] if d.get("shelf", True)), key=lambda d: d["z"]):
+            a = load(d["src"])
+            o = a[..., 3:] + art[..., 3:] * (1 - a[..., 3:])
+            art[..., :3] = np.where(o > 1e-4, (a[..., :3] * a[..., 3:] + art[..., :3] * art[..., 3:] * (1 - a[..., 3:])) / np.maximum(o, 1e-4), 0)
+            art[..., 3:] = o
+        if c.get("grip"):
+            import grip
+            layers.append(layer(grip.fist(), "grip", 29, hides=["hand_l"]))
+    elif kind == "acc":
         back = None
         if c.get("cutout"):
             from headgear import cutout
             arr, back, art = cutout(c)
         else:
             arr, art = place(c)
-        z = c.get("z", Z[c["slot"]])
+        z = c.get("z", Z.get(c["slot"]))
         if c.get("split"):  # one layer per ear, so they can close in on a narrower hairstyle
             half = round(421 * K)
             l, r = arr.copy(), arr.copy()
@@ -339,7 +351,7 @@ def one(k):
             art[..., :3] = np.clip((art[..., :3] - 0.5) * 1.25 + 0.42, 0, 1)
             art = pair(art, 0.03)
     else:
-        layers, art = dict(hair=cut_hair, dress=cut_modern if c.get("modern") else cut_dress, shoes=cut_shoes)[kind](CFG, k, c, layer)
+        layers, art = dict(hair=cut_hair, dress=cut_modern if c.get("modern") else cut_laid if c.get("laid") else cut_dress, shoes=cut_shoes)[kind](CFG, k, c, layer)
     (WEB / "thumbs").mkdir(parents=True, exist_ok=True)
     if kind == "hair":  # hair is shown worn: a small portrait that melts away below the shoulders
         art = np.asarray(portrait(layers)).astype("f4") / 255

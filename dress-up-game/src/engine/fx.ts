@@ -1,4 +1,6 @@
-/** Ambient petals and swap sparkles, drawn on one overlay canvas. */
+import { Effects, type EffectId, type Rect } from './effects'
+
+/** Ambient petals, swap sparkles and the effects the player has switched on. One canvas lies in front of her, one behind. */
 interface Petal { x: number; y: number; s: number; r: number; vr: number; vx: number; vy: number; ph: number; k: number; a: number }
 interface Spark { x: number; y: number; vx: number; vy: number; life: number; max: number; s: number; r: number; gold: boolean }
 
@@ -76,9 +78,13 @@ export class Fx {
   private w = 1
   private h = 1
   private calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+  private effects = new Effects(this.calm)
+  private back: CanvasRenderingContext2D
+  private wiped = true
 
-  constructor(private canvas: HTMLCanvasElement) {
+  constructor(private canvas: HTMLCanvasElement, private behind: HTMLCanvasElement, private figure: () => Rect) {
     this.ctx = canvas.getContext('2d')!
+    this.back = behind.getContext('2d')!
     this.resize()
     if (!this.calm) for (let i = 0; i < 18; i++) this.petals.push(this.petal(true))
     this.raf = requestAnimationFrame(this.frame)
@@ -88,10 +94,16 @@ export class Fx {
     const dpr = Math.min(devicePixelRatio || 1, 2)
     this.w = this.canvas.clientWidth || 1
     this.h = this.canvas.clientHeight || 1
-    this.canvas.width = Math.round(this.w * dpr)
-    this.canvas.height = Math.round(this.h * dpr)
-    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    for (const [el, c] of [[this.canvas, this.ctx], [this.behind, this.back]] as const) {
+      el.width = Math.round(this.w * dpr)
+      el.height = Math.round(this.h * dpr)
+      c.setTransform(dpr, 0, 0, dpr, 0, 0)
+    }
   }
+
+  setEffects(ids: readonly EffectId[]) { this.effects.set(ids) }
+  /** The same moment again on a photo: `fig` is where she stands there. */
+  paint(c: CanvasRenderingContext2D, w: number, h: number, fig: Rect, behind: boolean) { this.effects.draw(c, w, h, Math.min(w / 390, h / 760), fig, behind) }
 
   private petal(anywhere = false): Petal {
     const near = Math.random() < 0.2
@@ -131,7 +143,10 @@ export class Fx {
     const { ctx } = this
     ctx.clearRect(0, 0, this.w, this.h)
     this.petals = this.petals.filter((p) => p.y < this.h + 40)
-    if (!this.calm) while (this.petals.length < 18) this.petals.push(this.petal())
+    const { effects } = this
+    effects.step(dt)
+    // The chosen effects have the air to themselves; only snow keeps falling with them.
+    if (!this.calm && (effects.idle || this.snow)) while (this.petals.length < 18) this.petals.push(this.petal())
     for (const p of this.petals) {
       p.ph += dt * 1.5; p.r += p.vr * dt
       p.x += (p.vx + Math.sin(p.ph) * 20) * dt; p.y += p.vy * dt
@@ -142,6 +157,14 @@ export class Fx {
       ctx.globalAlpha = p.a
       ctx.drawImage(this.snow ? this.flakes[p.k === 2 && p.s < 18 ? 0 : p.k] : this.art[p.k], -p.s / 2, -p.s / 2, p.s, p.s)
       ctx.restore()
+    }
+    if (!effects.idle || !this.wiped) {
+      const { back } = this
+      back.clearRect(0, 0, this.w, this.h)
+      this.wiped = effects.idle
+      const fig = effects.circling ? this.figure() : { x: 0, y: 0, w: 0, h: 0 }, u = Math.min(this.w / 390, this.h / 760)
+      effects.draw(back, this.w, this.h, u, fig, true)
+      effects.draw(ctx, this.w, this.h, u, fig, false)
     }
     ctx.globalCompositeOperation = 'lighter'
     this.sparks = this.sparks.filter((s) => (s.life += dt) < s.max)

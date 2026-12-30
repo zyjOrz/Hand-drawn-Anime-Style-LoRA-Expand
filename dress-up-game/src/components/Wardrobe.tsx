@@ -1,18 +1,23 @@
 import { useEffect, useRef, useState, type ComponentType, type PointerEvent } from 'react'
-import { ACCESSORY_SLOTS, CATEGORIES, ITEMS, SCENES, categoryOf, type Category, type Outfit, type Slot } from '../data/items'
+import { CATEGORIES, EFFECT_NAMES, GROUPS, ITEMS, SCENES, SIGNATURE, categoryOf, type Category, type Group, type Outfit, type Slot } from '../data/items'
 import { TAGS, tagsOf } from '../data/style'
+import { EFFECT_IDS, effectIcon, type EffectId } from '../engine/effects'
 import { useLang, useText } from '../i18n'
-import { IconAccessory, IconChevron, IconDress, IconHair, IconMakeup, IconScene, IconShoes } from './icons'
+import { IconAccessory, IconChevron, IconDress, IconEffect, IconHair, IconMakeup, IconScene, IconShoes } from './icons'
 
-const ICON: Record<Category, ComponentType> = { hair: IconHair, makeup: IconMakeup, dress: IconDress, shoes: IconShoes, accessory: IconAccessory, scene: IconScene }
+const ICON: Record<Category, ComponentType> = { hair: IconHair, makeup: IconMakeup, dress: IconDress, shoes: IconShoes, accessory: IconAccessory, scene: IconScene, effect: IconEffect }
+const icons = new Map<EffectId, string>()
+const iconOf = (id: EffectId) => { if (!icons.has(id)) icons.set(id, effectIcon(id)); return icons.get(id) }
 
 interface Props {
   outfit: Outfit
   scene: string
+  effects: readonly EffectId[]
   open: boolean
   onOpen: (open: boolean) => void
   onItem: (id: string) => void
   onScene: (id: string) => void
+  onEffect: (id: EffectId) => void
   /** While playing a stage the cards show styles instead of stars, and the scene is given. */
   playing: boolean
   /** Put away while a story is being told. */
@@ -21,14 +26,14 @@ interface Props {
   onNear: (near: boolean) => void
 }
 
-export function Wardrobe({ outfit, scene, open, onOpen, onItem, onScene, playing, stowed, onNear }: Props) {
+export function Wardrobe({ outfit, scene, effects, open, onOpen, onItem, onScene, onEffect, playing, stowed, onNear }: Props) {
   const t = useText()
   const lang = useLang()
   const [picked, setCat] = useState<Category>('dress')
   const cat = playing && picked === 'scene' ? 'dress' : picked
-  const [slot, setSlot] = useState<Slot | 'all'>('all')
+  const [group, setGroup] = useState<Group | 'all'>('all')
   const drag = useRef<{ y: number; moved: boolean } | null>(null)
-  const items = ITEMS.filter((i) => categoryOf(i.slot) === cat && (cat !== 'accessory' || slot === 'all' || i.slot === slot))
+  const items = ITEMS.filter((i) => categoryOf(i.slot) === cat && (cat !== 'accessory' || group === 'all' || (GROUPS[group] as readonly Slot[]).includes(i.slot)))
   const worn = new Set(Object.values(outfit))
   const shelf = useRef<HTMLDivElement>(null)
 
@@ -41,9 +46,9 @@ export function Wardrobe({ outfit, scene, open, onOpen, onItem, onScene, playing
     const c = card.getBoundingClientRect()
     // Only the shelf itself may move: scrollIntoView would also push the clipped stage around it.
     box.scrollBy(c.left + c.width / 2 - b.left - b.width / 2, open ? c.top + c.height / 2 - b.top - b.height / 2 : 0)
-  }, [cat, slot, open])
+  }, [cat, group, open])
 
-  useEffect(() => onNear(cat === 'makeup' || (cat === 'accessory' && slot === 'clip')), [cat, slot, onNear])
+  useEffect(() => onNear(cat === 'makeup' || (cat === 'accessory' && (group === 'clip' || group === 'face'))), [cat, group, onNear])
 
   const down = (e: PointerEvent) => {
     drag.current = { y: e.clientY, moved: false }
@@ -84,12 +89,12 @@ export function Wardrobe({ outfit, scene, open, onOpen, onItem, onScene, playing
       </div>
       {cat === 'accessory' && (
         <div className="chips">
-          {(['all', ...ACCESSORY_SLOTS] as const).map((s) => (
-            <button key={s} className="chip" aria-pressed={slot === s} onClick={() => setSlot(s)}>{t[s]}</button>
+          {(['all', ...Object.keys(GROUPS) as Group[]] as const).map((s) => (
+            <button key={s} className="chip" aria-pressed={group === s} onClick={() => setGroup(s)}>{t[s]}</button>
           ))}
         </div>
       )}
-      <div className={`shelf ${cat === 'scene' ? 'shelf-scenes' : ''}`} key={cat + slot} ref={shelf}
+      <div className={`shelf ${cat === 'scene' ? 'shelf-scenes' : ''}`} key={cat + group} ref={shelf}
         onWheel={(e) => !open && (e.currentTarget.scrollLeft += e.deltaY)}>
         {cat === 'scene'
           ? SCENES.map((s) => (
@@ -98,9 +103,17 @@ export function Wardrobe({ outfit, scene, open, onOpen, onItem, onScene, playing
                 <span className="card-name">{s.name[lang]}</span>
               </button>
             ))
+          : cat === 'effect'
+          ? EFFECT_IDS.map((e) => (
+              <button key={e} className="card" aria-pressed={effects.includes(e)} onClick={() => onEffect(e)}>
+                <span className="card-art card-effect"><img src={iconOf(e)} alt="" draggable={false} /></span>
+                <span className="card-state">{effects.includes(e) ? t.on : t.off}</span>
+                <span className="card-name">{EFFECT_NAMES[e][lang]}</span>
+              </button>
+            ))
           : items.map((i) => (
               <button key={i.id} className="card" data-stars={i.stars} aria-pressed={worn.has(i.id)} onClick={() => onItem(i.id)} title={i.note[lang]}>
-                <span className="card-art"><img src={i.thumb} alt="" draggable={false} /></span>
+                <span className={`card-art ${i.id === SIGNATURE ? 'card-star' : ''}`}><img src={i.thumb} alt="" draggable={false} /></span>
                 {playing
                   ? <span className="card-tags">{tagsOf(i.id).map((x) => <i key={x}>{TAGS[x][lang]}</i>)}</span>
                   : <span className="card-stars" aria-label={t.stars(i.stars)}>{'★'.repeat(i.stars)}</span>}

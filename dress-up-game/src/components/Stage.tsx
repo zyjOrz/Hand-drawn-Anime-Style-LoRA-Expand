@@ -1,22 +1,32 @@
 import { useEffect, useImperativeHandle, useRef, type Ref } from 'react'
 import { Compositor } from '../engine/Compositor'
+import type { EffectId, Rect } from '../engine/effects'
 import { Fx } from '../engine/fx'
 import { FIGURE, layersFor, type Outfit } from '../data/items'
 import { useText } from '../i18n'
 
-export interface StageHandle { snapshot: () => HTMLCanvasElement | null; celebrate: () => void }
+export interface StageHandle {
+  snapshot: () => HTMLCanvasElement | null
+  celebrate: () => void
+  /** The running effects, painted onto a photo in which she stands at `fig`. */
+  effects: (c: CanvasRenderingContext2D, w: number, h: number, fig: Rect, behind: boolean) => void
+}
 
-export function Stage({ outfit, snow, handle, onReady, onError }: { outfit: Outfit; snow: boolean; handle: Ref<StageHandle>; onReady: () => void; onError: (m: string) => void }) {
+export function Stage({ outfit, snow, effects, handle, onReady, onError }: { outfit: Outfit; snow: boolean; effects: readonly EffectId[]; handle: Ref<StageHandle>; onReady: () => void; onError: (m: string) => void }) {
   const t = useText()
   const figure = useRef<HTMLCanvasElement>(null)
   const overlay = useRef<HTMLCanvasElement>(null)
+  const behind = useRef<HTMLCanvasElement>(null)
   const comp = useRef<Compositor>(null)
   const fx = useRef<Fx>(null)
   const first = useRef(true)
 
   useEffect(() => {
     const c = new Compositor(figure.current!, FIGURE.w, FIGURE.h)
-    const f = new Fx(overlay.current!)
+    const f = new Fx(overlay.current!, behind.current!, () => {
+      const r = figure.current!.getBoundingClientRect(), o = overlay.current!.getBoundingClientRect()
+      return { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height }
+    })
     let burstFor = -1
     c.onSweep = (y, top, bottom) => {
       const r = figure.current!.getBoundingClientRect()
@@ -55,6 +65,7 @@ export function Stage({ outfit, snow, handle, onReady, onError }: { outfit: Outf
   }, [outfit, onReady, onError])
 
   useEffect(() => { fx.current!.snow = snow }, [snow])
+  useEffect(() => fx.current!.setEffects(effects), [effects])
 
   useImperativeHandle(handle, () => ({
     snapshot: () => comp.current?.settle() ?? null,
@@ -62,10 +73,12 @@ export function Stage({ outfit, snow, handle, onReady, onError }: { outfit: Outf
       const o = overlay.current!
       fx.current?.burst(o.clientWidth / 2, o.clientHeight * 0.42, o.clientWidth * 0.4, o.clientHeight * 0.3, 44)
     },
+    effects: (c, w, h, fig, back) => fx.current?.paint(c, w, h, fig, back),
   }))
 
   return (
     <>
+      <canvas ref={behind} className="fx fx-behind" aria-hidden="true" />
       <div className="figure">
         <canvas ref={figure} role="img" aria-label={t.figure} />
       </div>

@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).parent))
 import cut
 from masks import ROOT, poly
-BOX = dict(top=(260, 0, 580, 290), head=(300, 60, 540, 350), neck=(300, 200, 540, 490), hand=(120, 560, 360, 850))
+BOX = dict(top=(260, 0, 580, 290), head=(300, 60, 540, 350), neck=(300, 200, 540, 490), hand=(120, 560, 360, 850), bow=(221, 0, 621, 298.667), crown=(260, 0, 580, 288))
 
 
 def disk(r):

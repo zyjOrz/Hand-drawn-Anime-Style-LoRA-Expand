@@ -1,0 +1,14 @@
+[
+ {
+  "id": "scene/sky_hi",
+  "mode": "tile",
+  "init": "out/scene/sky12.png",
+  "prompt": "no humans, scenery, ancient greek temple in the sky, white marble columns on the left and right, open marble terrace, wide polished marble floor in the center, sea of clouds behind, morning light, pale blue and gold sky, soft sun rays, white roses, ivy on columns, holy, airy, depth of field, painterly background, visual novel background",
+  "neg": "1girl, 1boy, people, person, crowd, silhouette, animal, car, text, sign, letters, frame, border, split screen, statue, ",
+  "scale": 1.5,
+  "tile": 1024,
+  "strength": 0.28,
+  "seed": 3,
+  "steps": 26
+ }
+]

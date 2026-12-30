@@ -50,8 +50,24 @@ def cutout(c):
         g = cut.grab(np.ascontiguousarray(a[b]), cv2.erode(m, disk(r))[b] > 0, cv2.dilate(m, disk(r))[b] == 0, m[b] > 0, 3)
         m = np.zeros_like(m)
         m[b] = g > .5
-    al = np.clip((cv2.GaussianBlur(m.astype("f4"), (0, 0), 1.7) - .42) * 2.4, 0, 1)
-    core = cv2.erode(m, disk(3))
+    if c.get("key"):  # the outline is only rough: inside it the backdrop's own colour is what goes
+        L = cut.lab(cv2.GaussianBlur(a, (0, 0), .7))
+        flat = np.median(L[:30, :60].reshape(-1, 3), 0)
+        g = (m & (np.linalg.norm((L - flat) * [.7, 1.5, 1.5], axis=-1) > c["key"])).astype("u1")
+        n, lb, st, _ = cv2.connectedComponentsWithStats((1 - g) * m, connectivity=4)
+        g[np.isin(lb, [i for i in range(1, n) if st[i, cv2.CC_STAT_AREA] < c.get("close", 60)])] = 1
+        n, lb, st, _ = cv2.connectedComponentsWithStats(g)
+        m = np.isin(lb, [i for i in range(1, n) if st[i, cv2.CC_STAT_AREA] > c.get("least", 200)]).astype("u1")
+    for q, tone in c.get("under", []):  # what the painting left open is closed underneath
+        w = shape([q]) & (1 - m)
+        a = np.where(cv2.dilate(w, disk(1))[..., None] * (1 - cv2.erode(m, disk(2)))[..., None] > 0, np.array(tone, "f4"), a).astype("f4")
+        m |= w
+    if c.get("soft"):  # fine lace: a thinner rim
+        al = np.clip((cv2.GaussianBlur(m.astype("f4"), (0, 0), c["soft"]) - .4) * 2.2, 0, 1)
+        core = cv2.erode(m, disk(1))
+    else:
+        al = np.clip((cv2.GaussianBlur(m.astype("f4"), (0, 0), 1.7) - .42) * 2.4, 0, 1)
+        core = cv2.erode(m, disk(3))
     rgb = np.where((core > 0)[..., None], a, bleed(a, core, 1.2))
     L = cut.lab(rgb)
     if c.get("ink"):  # rims where the backdrop shimmered through: dark horn again

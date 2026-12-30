@@ -106,6 +106,13 @@ def expression(body, c):
         smooth = cv2.GaussianBlur(cv2.medianBlur(np.round(new * 255).astype("u1"), 21).astype("f4") / 255, (0, 0), 2)
         w = cv2.GaussianBlur(w, (0, 0), 1.2)[..., None]
         new = new * (1 - w) + smooth * w
+    if c.get("cover"):  # a thick lock in front of the cheek: bare skin from around it
+        w = np.zeros(new.shape[:2], "f4")
+        cv2.fillPoly(w, [here(q) for q in c["cover"]], 1.0)
+        lit = ((new @ np.array([.299, .587, .114], "f4") > .87) & (new[..., 0] > new[..., 2]) & (w < .5)).astype("f4")
+        f = cv2.GaussianBlur(np.dstack([new * lit[..., None], lit]).astype("f4"), (0, 0), 9)
+        w = cv2.GaussianBlur(w, (0, 0), 1.0)[..., None]
+        new = new * (1 - w) + f[..., :3] / np.maximum(f[..., 3:], 1e-3) * w
     for x, y, rx, ry in c.get("crimson", []):  # pink irises turn red
         yy, xx = np.mgrid[0:new.shape[0], 0:new.shape[1]]
         L = cv2.cvtColor(new, cv2.COLOR_RGB2LAB)

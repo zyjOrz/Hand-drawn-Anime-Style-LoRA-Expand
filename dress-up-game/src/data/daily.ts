@@ -31,16 +31,16 @@ const five = (o: Outfit) => Object.values(o).some((id) => id && ITEM.get(id)?.st
 const quiet = (o: Outfit) => [...huesOf(o)].filter((h) => h !== 'white' && h !== 'black').length
 const LIMITS: ((letter: string) => Rule)[] = [
   () => ({ label: w('不穿任何五星单品', 'No five-star pieces'), ok: (o) => !five(o) }),
-  () => ({ label: w('全程光脚', 'Barefoot the whole time'), ok: (o) => !o.shoes }),
+  () => ({ label: w('全程光脚', 'Barefoot the whole time'), ok: (o) => !o.shoes && o.legs !== 'acc_stockings' }),
   (c) => ({ label: w(`戴上今天的幸运字母 ${c}`, `Wear today’s lucky letter: ${c}`), ok: (o) => o.clip === `clip_${c.toLowerCase()}` }),
   () => ({ label: w('饰品最多两件', 'Two extras at most'), ok: (o) => extrasOf(o).length <= 2 }),
   () => ({ label: w('不能用原版妆面', 'Any makeup except the original'), ok: (o) => o.makeup !== 'makeup_natural' }),
   () => ({ label: w('身上不能有粉色', 'Nothing pink'), ok: (o) => !huesOf(o).has('pink') }),
   () => ({ label: w('手里必须拿着东西', 'She must be holding something'), ok: (o) => !!o.hand }),
   () => ({ label: w('全身最多两种颜色（黑白不算）', 'Two colors at most (black and white are free)'), ok: (o) => quiet(o) <= 2 }),
-  () => ({ label: w('背后带着羽翼或尾巴', 'Wings or a tail, your pick'), ok: (o) => !!o.back }),
+  () => ({ label: w('背后带着羽翼、尾巴或弯月', 'Wings, a tail or the moon behind her'), ok: (o) => !!o.back }),
   () => ({ label: w('头上什么都不戴', 'Nothing on her head'), ok: (o) => !o.head && !o.clip }),
-  () => ({ label: w('不戴耳饰和颈饰', 'No earrings, no necklace'), ok: (o) => !o.ears && !o.neck }),
+  () => ({ label: w('不戴耳饰和颈饰', 'No earrings, no necklace'), ok: (o) => !o.ears && !o.elf && !o.neck }),
 ]
 export const TOPIC_COUNT = TOPICS.length
 export const LIMIT_COUNT = LIMITS.length

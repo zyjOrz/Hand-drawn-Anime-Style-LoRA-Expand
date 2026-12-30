@@ -10,7 +10,7 @@ import { Talk } from './components/Talk'
 import { Verdict } from './components/Verdict'
 import { IconAddHome, IconBook, IconCamera, IconClose, IconDaily, IconDownload, IconLetter, IconReset, IconSave, IconShare, IconShuffle, IconStory, IconTrash } from './components/icons'
 import { dailyFor, dateLabel, dayKey, scoreDaily, type Daily } from './data/daily'
-import { ITEM, ITEMS, REQUIRED, SCENES, nameOf, type Item } from './data/items'
+import { ITEM, ITEMS, REQUIRED, SCENES, SETS, nameOf, wholeSet, type Item } from './data/items'
 import { STAGES, type FullStage } from './data/story'
 import { PASS, TAGS, score, tagsOf, type Score } from './data/style'
 import { dailyCard, lookThumb, takePhoto } from './engine/photo'
@@ -61,7 +61,7 @@ export function App() {
   }, [toast])
   useEffect(() => {
     if (!caption) return
-    const timer = setTimeout(() => setCaption(null), 3000)
+    const timer = setTimeout(() => setCaption(null), SETS[caption.item.id] ? 6000 : 3000)
     return () => clearTimeout(timer)
   }, [caption])
   useEffect(() => {
@@ -78,6 +78,12 @@ export function App() {
     const takingOff = w.outfit[item.slot] === id && !REQUIRED.includes(item.slot)
     setCaption(takingOff ? null : { item, key: Date.now() })
     w.toggle(id)
+  }
+  /** Everything that was designed to go with a dress, its scene and its effect included. */
+  const wearSet = (dress: string) => {
+    const { scene, effect } = SETS[dress]
+    w.wear(wholeSet(dress)!, scene, effect ? [effect] : [])
+    setCaption(null)
   }
   // Once the first look is on screen, quietly download the rest so every tap answers at once.
   useEffect(() => {
@@ -96,7 +102,7 @@ export function App() {
   const save = () => {
     const fig = stage.current?.snapshot()
     if (!fig) return
-    w.saveLook({ outfit: w.outfit, scene: w.scene, image: lookThumb(fig) })
+    w.saveLook({ outfit: w.outfit, scene: w.scene, effects: w.effects, image: lookThumb(fig) })
     stage.current?.celebrate()
     say(t.saved)
   }
@@ -105,7 +111,7 @@ export function App() {
     if (!fig || !scene || busy) return
     setBusy(true)
     try {
-      const blob = await takePhoto(fig, scene.src, title)
+      const blob = await takePhoto(fig, scene.src, title, stage.current?.effects)
       setPhoto({ url: URL.createObjectURL(blob), name: t.photoFile(title), blob })
     } catch (e) {
       say((e as Error).message)
@@ -157,7 +163,7 @@ export function App() {
     if (!fig || !scene || busy || play?.mode !== 'daily' || !play.result) return
     setBusy(true)
     try {
-      const blob = await dailyCard(fig, scene.src, play.day, play.result.score, lang)
+      const blob = await dailyCard(fig, scene.src, play.day, play.result.score, lang, stage.current?.effects)
       setPhoto({ url: URL.createObjectURL(blob), name: t.cardFile(dateLabel(play.day.date, lang)), blob, card: true })
     } catch (e) {
       say((e as Error).message)
@@ -181,7 +187,7 @@ export function App() {
           {SCENES.map((s) => <div key={s.id} className={`scene ${s.id === scene?.id ? 'on' : ''}`} style={{ backgroundImage: `url(${s.src})` }} />)}
           <div className="scene-light" />
         </div>
-        <Stage outfit={w.outfit} snow={scene.id === 'scene_snow'} handle={stage} onReady={onReady} onError={onError} />
+        <Stage outfit={w.outfit} snow={scene.id === 'scene_snow'} effects={w.effects} handle={stage} onReady={onReady} onError={onError} />
 
         {!chosen ? <Welcome /> : <>
         {!play && <><header className="top">
@@ -255,13 +261,14 @@ export function App() {
           </Verdict>
         )}
 
-        <Wardrobe outfit={w.outfit} scene={w.scene} open={open} onOpen={setOpen} onItem={wearItem} onScene={w.setScene} playing={!!play} stowed={!dressing} onNear={setNear} />
+        <Wardrobe outfit={w.outfit} scene={w.scene} effects={w.effects} open={open} onOpen={setOpen} onItem={wearItem} onScene={w.setScene} onEffect={w.toggleEffect} playing={!!play} stowed={!dressing} onNear={setNear} />
         </>}
 
         {caption && (
-          <div className="caption" key={caption.key} data-stars={caption.item.stars} aria-live="polite">
+          <div className={`caption ${!play && SETS[caption.item.id] ? 'has-set' : ''}`} key={caption.key} data-stars={caption.item.stars} aria-live="polite">
             <b>{caption.item.name[lang]}</b>
             {play ? <span className="tags">{tagsOf(caption.item.id).map((x) => <i key={x}>{TAGS[x][lang]}</i>)}</span> : <span>{caption.item.note[lang]}</span>}
+            {!play && SETS[caption.item.id] && <button className="set-btn" onClick={() => wearSet(caption.item.id)}>{t.wholeSet}</button>}
           </div>
         )}
 
@@ -274,7 +281,7 @@ export function App() {
               <div className="looks">
                 {w.looks.map((l) => (
                   <figure key={l.id} className="look">
-                    <button className="look-wear" onClick={() => { w.wear(l.outfit, l.scene); setBook(false) }} aria-label={t.wear(nameOf(l.outfit, lang))}>
+                    <button className="look-wear" onClick={() => { w.wear(l.outfit, l.scene, l.effects); setBook(false) }} aria-label={t.wear(nameOf(l.outfit, lang))}>
                       <img src={l.image} alt="" style={{ backgroundImage: `url(${SCENES.find((s) => s.id === l.scene)?.thumb})` }} />
                     </button>
                     <figcaption>{nameOf(l.outfit, lang)}<button onClick={() => w.removeLook(l.id)} aria-label={t.remove(nameOf(l.outfit, lang))}><IconTrash /></button></figcaption>
